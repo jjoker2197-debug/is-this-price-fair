@@ -30,7 +30,7 @@ PHOTON = "https://photon.komoot.io"
 # User-Agent, cache the answers. https://operations.osmfoundation.org/policies/nominatim/
 NOMINATIM = "https://nominatim.openstreetmap.org"
 NOMINATIM_GAP = 1.1  # seconds between requests
-USER_AGENT = "IsThisPriceFair/0.2 (+https://github.com/jjoker2197-debug/is-this-price-fair)"
+USER_AGENT = "IsThisPriceFair/0.2.1 (+https://github.com/jjoker2197-debug/is-this-price-fair)"
 PHOTON_LANGS = {"en", "de", "fr"}  # other languages get the local name of each place
 
 SETTLEMENTS = {"city", "town", "village", "hamlet", "isolated_dwelling", "farm", "suburb", "quarter",
