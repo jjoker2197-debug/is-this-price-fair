@@ -16,7 +16,7 @@ tools/     Generators for Android strings, web translations, web icons and graph
 
 | Part | Where | Cost |
 |---|---|---|
-| Price server (`backend/`) | Render free web service, set up by `render.yaml` | Free. Sleeps after ~15 min idle; the first check then takes up to a minute |
+| Price server (`backend/`) | Render free web service, set up by `render.yaml` | Free. Rebuilds by itself on every push to `main` (Render GitHub app, this repo only). Sleeps after ~15 min idle; the first check then takes up to a minute |
 | iPhone / browser app (`web/`) | GitHub Pages, published by `.github/workflows/pages.yml` | Free |
 | Android app | GitHub Releases, built by `.github/workflows/android.yml` on every `v*` tag | Free |
 
