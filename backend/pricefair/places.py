@@ -30,7 +30,7 @@ PHOTON = "https://photon.komoot.io"
 # User-Agent, cache the answers. https://operations.osmfoundation.org/policies/nominatim/
 NOMINATIM = "https://nominatim.openstreetmap.org"
 NOMINATIM_GAP = 1.1  # seconds between requests
-USER_AGENT = "IsThisPriceFair/0.2.1 (+https://github.com/jjoker2197-debug/is-this-price-fair)"
+USER_AGENT = "IsThisPriceFair/0.3.0 (+https://github.com/jjoker2197-debug/is-this-price-fair)"
 PHOTON_LANGS = {"en", "de", "fr"}  # other languages get the local name of each place
 
 SETTLEMENTS = {"city", "town", "village", "hamlet", "isolated_dwelling", "farm", "suburb", "quarter",
@@ -41,7 +41,7 @@ DISTRICTS = {"county", "district"}
 KINDS = SETTLEMENTS | STATES | DISTRICTS | {"country", "place"}
 
 # Price level of a place relative to the area above it (a starting guess until local bills arrive).
-ADJUST = {"city": 1.1, "town": 1.0, "village": 0.85, "hamlet": 0.85, "isolated_dwelling": 0.85, "farm": 0.85}
+ADJUST = {"city": 1.1, "town": 1.0, "village": 0.9, "hamlet": 0.9, "isolated_dwelling": 0.9, "farm": 0.9}
 
 _PART_MAX = 60
 _ID_RE = re.compile(r"^geo:([a-z_]+):([A-Z]{2})((?:\|[^|]{1,60}){0,4})$")
@@ -49,7 +49,7 @@ _ID_RE = re.compile(r"^geo:([a-z_]+):([A-Z]{2})((?:\|[^|]{1,60}){0,4})$")
 # ISO 3166 country -> ISO 4217 currency, for setting the currency when a place is picked.
 CURRENCY = dict(item.split(":") for item in """
 AD:EUR AE:AED AF:AFN AG:XCD AI:XCD AL:ALL AM:AMD AO:AOA AR:ARS AS:USD AT:EUR AU:AUD AW:AWG AX:EUR AZ:AZN
-BA:BAM BB:BBD BD:BDT BE:EUR BF:XOF BG:BGN BH:BHD BI:BIF BJ:XOF BL:EUR BM:BMD BN:BND BO:BOB BQ:USD BR:BRL
+BA:BAM BB:BBD BD:BDT BE:EUR BF:XOF BG:EUR BH:BHD BI:BIF BJ:XOF BL:EUR BM:BMD BN:BND BO:BOB BQ:USD BR:BRL
 BS:BSD BT:BTN BW:BWP BY:BYN BZ:BZD CA:CAD CC:AUD CD:CDF CF:XAF CG:XAF CH:CHF CI:XOF CK:NZD CL:CLP CM:XAF
 CN:CNY CO:COP CR:CRC CU:CUP CV:CVE CW:ANG CX:AUD CY:EUR CZ:CZK DE:EUR DJ:DJF DK:DKK DM:XCD DO:DOP DZ:DZD
 EC:USD EE:EUR EG:EGP EH:MAD ER:ERN ES:EUR ET:ETB FI:EUR FJ:FJD FK:FKP FM:USD FO:DKK FR:EUR GA:XAF GB:GBP

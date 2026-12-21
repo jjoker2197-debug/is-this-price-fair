@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS price_points (
     observed_on TEXT NOT NULL,          -- ISO date
     price_minor INTEGER NOT NULL CHECK (price_minor > 0),
     currency TEXT NOT NULL,
-    source_type TEXT NOT NULL,          -- user_bill_confirmed | user_quote | official | survey | catalogue | demo
+    source_type TEXT NOT NULL,          -- user_bill_confirmed | user_quote | published | official | survey | catalogue | demo
     trust REAL NOT NULL,
     quality REAL NOT NULL DEFAULT 1.0,
     contributor TEXT,                   -- one-way hash, never a name or phone number
@@ -45,6 +45,28 @@ CREATE TABLE IF NOT EXISTS checks (
     total_minor INTEGER,
     verdict TEXT
 );
+CREATE TABLE IF NOT EXISTS price_refs (   -- where a published price came from, shown to the user
+    item_code TEXT NOT NULL,
+    region_id TEXT NOT NULL,
+    source TEXT NOT NULL,
+    url TEXT,
+    checked_on TEXT
+);
+CREATE TABLE IF NOT EXISTS price_levels (  -- World Bank price level: a rupee's worth of spending in local money
+    country_code TEXT PRIMARY KEY,
+    currency TEXT NOT NULL,
+    per_rupee REAL NOT NULL,
+    year INTEGER
+);
+CREATE TABLE IF NOT EXISTS pending_lines (  -- a checked bill's prices, kept 2 days in case the person says "I paid this"
+    check_id TEXT NOT NULL,
+    item_code TEXT NOT NULL,
+    quality_tier TEXT NOT NULL,
+    region_id TEXT NOT NULL,
+    price_minor INTEGER NOT NULL,
+    currency TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS outcomes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     check_id TEXT NOT NULL REFERENCES checks(id),
@@ -59,6 +81,7 @@ SOURCE_TRUST = {
     "official": 0.9,
     "survey": 0.9,
     "partner": 0.9,
+    "published": 0.9,   # a price posted online by a shop, clinic or service (real_prices.csv)
     "catalogue": 0.7,
     "user_quote": 0.6,
     "demo": 0.8,
@@ -116,8 +139,8 @@ def add_point(
     )
 
 
-def _points(conn, item_code, region_id, currency, today, window_days, quality_tier) -> list[PricePoint]:
-    sql = """SELECT price_minor, observed_on, trust, quality, contributor FROM price_points
+def _points(conn, item_code, region_id, currency, today, window_days, quality_tier, sources: set | None = None) -> list[PricePoint]:
+    sql = """SELECT price_minor, observed_on, trust, quality, contributor, source_type FROM price_points
              WHERE item_code = ? AND region_id = ? AND currency = ? AND excluded = 0
                AND julianday(?) - julianday(observed_on) BETWEEN 0 AND ?"""
     args: list = [item_code, region_id, currency, today.isoformat(), window_days]
@@ -128,6 +151,8 @@ def _points(conn, item_code, region_id, currency, today, window_days, quality_ti
     for row in conn.execute(sql, args):
         age = (today - date.fromisoformat(row["observed_on"])).days
         out.append(PricePoint(row["price_minor"], age, row["trust"], row["quality"], row["contributor"]))
+        if sources is not None:
+            sources.add(row["source_type"])
     return out
 
 
@@ -136,34 +161,102 @@ class CellEstimate:
     range: FairRange
     local_n: int
     borrowed_n_eff: float  # effective points that came from parent regions
+    sources: frozenset = frozenset()  # source types behind the range; "estimate" = converted from India's prices
+    country: str | None = None        # the area whose published sources back the range (for showing the links)
+
+    @property
+    def kind(self) -> str:
+        """What the range rests on, for the label next to it: demo | local | estimate | real."""
+        if "demo" in self.sources:
+            return "demo"
+        if any(s.startswith("user_") for s in self.sources):
+            return "local"
+        if "estimate" in self.sources:
+            return "estimate"
+        return "real"
+
+
+# A price converted from another country is a rough guide: widen it so a fair price is not called high.
+ESTIMATE_LOW, ESTIMATE_HIGH = 0.7, 1.5
+ESTIMATE_WEIGHT = 0.8  # the converted prices count a little less than the same prices at home
+HOME = "geo:in"
+POSTED_BAND = (0.10, 0.90)  # quantiles for prices posted online by many shops (see engine.fair_range)        # the country with collected prices; others are converted from it
+
+
+def _converted(conn, item_code: str, top_region: str, currency: str, today: date, window_days: int) -> CellEstimate | None:
+    """India's range for an item, turned into another country's money by the World Bank price level."""
+    if not top_region.startswith("geo:") or top_region == HOME or "/" in top_region:
+        return None
+    level = conn.execute("SELECT currency, per_rupee FROM price_levels WHERE country_code = ?",
+                         (top_region[4:].upper(),)).fetchone()
+    if level is None or level["currency"] != currency:
+        return None
+    home = estimate(conn, item_code, HOME, "INR", today, window_days, convert=False)
+    if home is None:
+        return None
+    r, f = home.range, level["per_rupee"]
+    rng = FairRange(r.low * f * ESTIMATE_LOW, r.typical * f, r.high * f * ESTIMATE_HIGH, 0, 0.0, r.spread)
+    sources = {"estimate"} | ({"demo"} if "demo" in home.sources else set())
+    return CellEstimate(rng, 0, (r.n_eff + home.borrowed_n_eff) * ESTIMATE_WEIGHT, frozenset(sources), HOME)
 
 
 def estimate(
     conn: sqlite3.Connection, item_code: str, region_id: str, currency: str,
-    today: date | None = None, window_days: int = 180, quality_tier: str = "unknown",
+    today: date | None = None, window_days: int = 180, quality_tier: str = "unknown", convert: bool = True,
 ) -> CellEstimate | None:
-    """Fair range for an item in a region, blending up the region chain (blueprint section 10.5)."""
+    """Fair range for an item in a region, blending up the region chain (blueprint section 10.5).
+
+    A country with no prices of its own starts from India's prices converted by its price level, and every
+    bill people share there pulls the range toward what is really paid.
+    """
     today = today or date.today()
     chain = region_chain(conn, region_id)
     if not chain:
         return None
     top_down = list(reversed(chain))
+    sources: set = set()
     parent_range: FairRange | None = None
     borrowed = 0.0
+    backing = None
+    if convert:
+        start = _converted(conn, item_code, top_down[0]["id"], currency, today, window_days)
+        if start is not None:
+            parent_range, borrowed, backing = start.range, start.borrowed_n_eff, start.country
+            sources |= start.sources
     # Walk from the top region down to the local one, blending at each level.
     # A region's `adjust` is its price level relative to its parent (for example 0.8 for a village).
     for idx, region in enumerate(top_down):
-        local = fair_range(_points(conn, item_code, region["id"], currency, today, window_days, quality_tier))
+        found: set = set()
+        pts = _points(conn, item_code, region["id"], currency, today, window_days, quality_tier, found)
+        local = fair_range(pts, *(POSTED_BAND if found == {"published"} else (0.25, 0.75)))
+        sources |= found
+        if "published" in found:
+            backing = region["id"]
         adjust = region["adjust"] if idx > 0 else 1.0
         blended = blend(local, parent_range, adjust=adjust)
         if idx == len(top_down) - 1:
             if blended is None:
                 return None
-            return CellEstimate(range=blended, local_n=local.n if local else 0, borrowed_n_eff=borrowed)
+            return CellEstimate(range=blended, local_n=local.n if local else 0, borrowed_n_eff=borrowed,
+                                sources=frozenset(sources), country=backing)
         if local is not None:
             borrowed += local.n_eff
         parent_range = blended
     return None
+
+
+def refs(conn, item_code: str, region_id: str | None, limit: int = 3) -> list[dict]:
+    """Up to `limit` published sources for an item, for the 'where this comes from' links."""
+    if not region_id:
+        return []
+    rows = conn.execute("SELECT source, url, checked_on FROM price_refs WHERE item_code = ? AND region_id = ? LIMIT ?",
+                        (item_code, region_id, limit))
+    return [dict(r) for r in rows]
+
+
+def set_price_levels(conn, rows: list[tuple[str, str, float, int]]) -> None:
+    conn.execute("DELETE FROM price_levels")
+    conn.executemany("INSERT INTO price_levels (country_code, currency, per_rupee, year) VALUES (?, ?, ?, ?)", rows)
 
 
 def save_check(conn, check_id: str, region_id: str, currency: str, total_minor: int, verdict: str) -> None:
@@ -182,6 +275,34 @@ def save_outcome(conn, check_id: str, final_paid_minor: int | None, satisfaction
         "INSERT INTO outcomes (check_id, final_paid_minor, satisfaction, created_at) VALUES (?, ?, ?, ?)",
         (check_id, final_paid_minor, satisfaction, datetime.now(timezone.utc).isoformat()),
     )
+
+
+def add_pending(conn, check_id: str, item_code: str, quality_tier: str, region_id: str, price_minor: int, currency: str) -> None:
+    conn.execute("INSERT INTO pending_lines VALUES (?, ?, ?, ?, ?, ?, ?)",
+                 (check_id, item_code, quality_tier, region_id, price_minor, currency, datetime.now(timezone.utc).isoformat()))
+
+
+def share_paid(conn, check_id: str, contributor: str) -> list[dict]:
+    """The person paid this bill and agreed to share it: its prices become confirmed points. Returns them."""
+    if conn.execute("SELECT 1 FROM price_points WHERE check_id = ?", (check_id,)).fetchone():
+        return []  # shared already (sharing was on, or the button was pressed twice)
+    rows = conn.execute("SELECT * FROM pending_lines WHERE check_id = ?", (check_id,)).fetchall()
+    added = []
+    for r in rows:
+        add_point(conn, item_code=r["item_code"], region_id=r["region_id"], price_minor=r["price_minor"],
+                  currency=r["currency"], source_type="user_bill_confirmed", quality_tier=r["quality_tier"],
+                  contributor=contributor, check_id=check_id)
+    conn.execute("DELETE FROM pending_lines WHERE check_id = ?", (check_id,))
+    return points_of_check(conn, check_id)
+
+
+def points_of_check(conn, check_id: str) -> list[dict]:
+    cols = "item_code, quality_tier, region_id, observed_on, price_minor, currency, source_type, trust, quality, contributor, check_id"
+    return [dict(r) for r in conn.execute(f"SELECT {cols} FROM price_points WHERE check_id = ?", (check_id,))]
+
+
+def forget_old_pending(conn, days: int = 2) -> None:
+    conn.execute("DELETE FROM pending_lines WHERE julianday('now') - julianday(created_at) > ?", (days,))
 
 
 def confirm_quote_points(conn, check_id: str) -> int:

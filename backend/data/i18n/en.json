@@ -132,6 +132,15 @@
     "location_denied": "Location is off. Search for your place instead.",
     "places_credit": "Places © OpenStreetMap contributors",
     "no_prices_place": "We don't have prices for this place yet. Telling us what you paid helps build them.",
-    "verdict_pick": "Which one?"
+    "verdict_pick": "Which one?",
+    "basis_real": "Real price · posted online in India",
+    "basis_estimate": "Estimate · India's prices × World Bank price level",
+    "basis_demo": "Demo price · made up for testing, not real",
+    "basis_local": "Includes prices people near you shared",
+    "paid_share": "I paid this · share these prices (no photo, no name)",
+    "be_first": "Be the first to add a price here: after you pay, tap the button at the bottom.",
+    "note_estimate": "Prices here are estimates until people near you share what they paid.",
+    "note_demo": "Lines marked demo use made-up prices for testing. Don't rely on them.",
+    "sources": "Sources"
   }
 }

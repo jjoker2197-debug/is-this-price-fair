@@ -1,6 +1,6 @@
 /* Keeps the app's own files on the phone so it opens fast and works with a weak signal.
  * Price checks always go to the server; nothing about a bill is stored here. */
-const CACHE = "pricefair-v2";
+const CACHE = "pricefair-v3";
 const SHELL = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "icon-192.png", "fonts/plus_jakarta_sans.ttf",
   "i18n/languages.json", "i18n/en.json"];
 

@@ -91,6 +91,7 @@ import com.pricefair.app.data.Place
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -850,7 +851,20 @@ private fun ResultScreen(screen: Screen.Result, vm: CheckViewModel) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Illustration("ill_no_data", Modifier.size(72.dp))
                         Spacer(Modifier.width(12.dp))
-                        Text(stringResource(R.string.no_prices_place), style = MaterialTheme.typography.bodyMedium)
+                        Column {
+                            Text(stringResource(R.string.be_first), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.no_prices_place), style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
+                }
+            }
+        }
+        // Say plainly when a range is made up for testing, or only an estimate for this country.
+        listOf("demo" to R.string.note_demo, "estimate" to R.string.note_estimate).forEach { (kind, text) ->
+            if (kind in result.basisKinds) {
+                item(key = "note_$kind") {
+                    AppCard(border = Palette.Orange.copy(alpha = 0.6f)) {
+                        Text(stringResource(text), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }
@@ -904,8 +918,10 @@ private fun ResultScreen(screen: Screen.Result, vm: CheckViewModel) {
                         Text(stringResource(R.string.thanks_outcome))
                     }
                 }
-            } else {
-                OutlinePill(stringResource(R.string.paid_this), onClick = vm::reportPaidAsQuoted, modifier = Modifier.fillMaxWidth())
+            } else if (result.shareableLines > 0) {
+                // One tap is the yes: this bill's prices are added for this place (no photo, no name).
+                PillButton(stringResource(R.string.paid_share), icon = R.drawable.ic_shield, onClick = vm::reportPaidAsQuoted,
+                    modifier = Modifier.fillMaxWidth())
             }
         }
         item { PillButton(stringResource(R.string.check_another), icon = R.drawable.ic_camera, onClick = vm::goHome, modifier = Modifier.fillMaxWidth()) }
@@ -951,6 +967,32 @@ private fun VerdictCard(result: CheckResult) {
     }
 }
 
+/** What a fair range rests on: real posted prices (with their pages), an estimate, demo prices or shared bills. */
+@Composable
+private fun BasisTag(line: LineResult) {
+    val (text, color) = when (line.basisKind) {
+        "real" -> R.string.basis_real to Palette.Lime
+        "estimate" -> R.string.basis_estimate to Palette.Orange
+        "demo" -> R.string.basis_demo to Palette.Coral
+        "local" -> R.string.basis_local to Palette.Lime
+        else -> return
+    }
+    Text(stringResource(text), style = MaterialTheme.typography.labelSmall, color = color, fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.border(1.dp, color, RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 4.dp))
+    if (line.sources.isNotEmpty()) {
+        val context = LocalContext.current
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.sources) + ":", style = MutedText)
+            line.sources.forEach { src ->
+                Text(src.name, style = MutedText, color = Palette.Soft, textDecoration = TextDecoration.Underline,
+                    modifier = Modifier.clickable {
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(src.url))) }
+                    })
+            }
+        }
+    }
+}
+
 @Composable
 private fun LineCard(line: LineResult, currency: String, onAnswer: (Int, String) -> Unit) {
     var open by rememberSaveable(line.lineNo) { mutableStateOf(false) }
@@ -985,6 +1027,7 @@ private fun LineCard(line: LineResult, currency: String, onAnswer: (Int, String)
                     stringResource(confidenceLabel(line.confidenceLabel))),
                 style = MutedText,
             )
+            BasisTag(line)
         } else if (line.clarifyOptions.isEmpty()) {
             Text(stringResource(R.string.no_data_yet), style = MutedText)
         }

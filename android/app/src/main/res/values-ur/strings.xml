@@ -84,4 +84,13 @@
     <string name="places_credit">جگہیں © OpenStreetMap معاونین</string>
     <string name="no_prices_place">اس جگہ کی قیمتیں ابھی ہمارے پاس نہیں ہیں۔ آپ نے کتنا دیا، یہ بتانے سے قیمتیں بنتی ہیں۔</string>
     <string name="verdict_pick">کون سا؟</string>
+    <string name="basis_real">اصل قیمت · بھارت میں آن لائن دی گئی</string>
+    <string name="basis_estimate">اندازہ · بھارت کی قیمتیں × عالمی بینک قیمت کی سطح</string>
+    <string name="basis_demo">ڈیمو قیمت · جانچ کے لیے بنائی گئی، اصل نہیں</string>
+    <string name="basis_local">اس میں آس پاس کے لوگوں کی بتائی قیمتیں بھی ہیں</string>
+    <string name="paid_share">میں نے یہ دیا · یہ قیمتیں شیئر کریں (نہ تصویر، نہ نام)</string>
+    <string name="be_first">یہاں پہلی قیمت آپ شامل کریں: ادائیگی کے بعد نیچے والا بٹن دبائیں۔</string>
+    <string name="note_estimate">جب تک آس پاس کے لوگ ادا کی گئی قیمتیں نہ بتائیں، یہاں کی قیمتیں اندازہ ہیں۔</string>
+    <string name="note_demo">ڈیمو لکھی لائنوں میں جانچ کے لیے بنائی گئی قیمتیں ہیں۔ ان پر بھروسہ نہ کریں۔</string>
+    <string name="sources">ذرائع</string>
 </resources>

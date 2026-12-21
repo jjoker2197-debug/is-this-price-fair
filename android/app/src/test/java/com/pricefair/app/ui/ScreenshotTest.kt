@@ -81,19 +81,23 @@ class ScreenshotTest {
 
     private companion object {
         fun line(no: Int, name: String, bill: String, paid: Long, fair: FairRange?, verdict: String,
-                 options: List<ClarifyOption> = emptyList()) = LineResult(
+                 options: List<ClarifyOption> = emptyList(), basis: String? = null,
+                 sources: List<com.pricefair.app.data.PriceSource> = emptyList()) = LineResult(
             lineNo = no, description = bill, plainName = name, itemCode = null, qty = 1.0, unitPriceMinor = paid * 100,
             lineTotalMinor = paid * 100, fair = fair, confidenceLabel = "medium", verdict = verdict,
             whatItIs = "Demo explanation of the part.", whyNeeded = "", optional = "", clarify = null,
             reason = if (options.isEmpty()) null else "ambiguous", clarifyOptions = options,
+            basisKind = basis, sources = sources,
         )
 
         val SAMPLE = CheckResult(
             checkId = "demo", currency = "INR", verdict = "high",
             summary = "2 of 4 lines look higher than usual for your area.", totalMinor = 760000, overpayMinor = 115000,
             lines = listOf(
-                line(1, "Car periodic service labour", "Service labour", 1800, FairRange(150000, 180000, 210000), "fair"),
-                line(2, "Car brake pads front", "Brk pad frnt", 4200, FairRange(219000, 245000, 273400), "very_high"),
+                line(1, "Car periodic service labour", "Service labour", 1800, FairRange(150000, 180000, 210000), "fair",
+                    basis = "real", sources = listOf(com.pricefair.app.data.PriceSource("Spinny", "https://example.com"),
+                        com.pricefair.app.data.PriceSource("Autocar India", "https://example.com"))),
+                line(2, "Car brake pads front", "Brk pad frnt", 4200, FairRange(219000, 245000, 273400), "very_high", basis = "demo"),
                 line(3, "Wheel alignment", "Alignment", 650, FairRange(61500, 69000, 76800), "fair"),
                 line(4, "Screen replacement", "Screen repl", 950, null, "unknown",
                     listOf(ClarifyOption("Screen replacement", "electronics.phone"), ClarifyOption("Laptop screen replacement", "electronics.laptop"))),
@@ -102,6 +106,7 @@ class ScreenshotTest {
             questions = listOf("Can I see the old brake pads?", "Is this the price for original parts?"),
             negotiationMessage = "Hello, I checked the usual prices nearby. Could you look at the brake pad price again?",
             disclaimer = "Demo prices: examples only, not real market data.",
+            basisKinds = listOf("demo", "real"), shareableLines = 3,
         )
     }
 }

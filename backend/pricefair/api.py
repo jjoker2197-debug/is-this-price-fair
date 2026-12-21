@@ -16,7 +16,8 @@ from .checker import CheckRequest, check_bill
 from .explain import Explainer
 from .i18n import Translations
 from .places import CURRENCY, PlaceSearch, PlaceSearchUnavailable, ensure_area, make_id
-from .seed import seed_demo
+from .persist import Persist
+from .seed import seed_all
 from .taxonomy import Catalogue, subcategory_hints
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -50,9 +51,13 @@ class OutcomeIn(BaseModel):
     final_paid_minor: int | None = Field(default=None, ge=0)
     satisfaction: int | None = Field(default=None, ge=1, le=5)
     paid_as_quoted: bool = False
+    # "I paid this, share these prices": the person's clear yes to adding this bill's prices (no photo, no name).
+    share: bool = False
+    device_id: str | None = Field(default=None, max_length=64)
 
 
-def create_app(db_path: str | None = None, demo: bool | None = None, place_search: PlaceSearch | None = None) -> FastAPI:
+def create_app(db_path: str | None = None, demo: bool | None = None, place_search: PlaceSearch | None = None,
+               persist: Persist | None = None) -> FastAPI:
     db_path = db_path or os.environ.get("PRICEFAIR_DB", str(Path(__file__).resolve().parent.parent / "pricefair.db"))
     demo = demo if demo is not None else os.environ.get("PRICEFAIR_SEED_DEMO", "1") == "1"
 
@@ -62,10 +67,11 @@ def create_app(db_path: str | None = None, demo: bool | None = None, place_searc
     translations = Translations(DATA_DIR / "i18n")
     explainer = Explainer(DATA_DIR, translations)
     places = place_search or PlaceSearch()
-    if demo and conn.execute("SELECT COUNT(*) FROM price_points").fetchone()[0] == 0:
-        seed_demo(conn, DATA_DIR / "demo_base_prices.csv")
+    seeded = seed_all(conn, DATA_DIR, demo=demo)  # real prices, price levels and demo placeholders
+    keeper = persist or Persist(os.environ.get("DATABASE_URL"))
+    reloaded = keeper.load_into(conn)  # prices people shared before the last restart
 
-    app = FastAPI(title="Is This Price Fair? API", version="0.1.0")
+    app = FastAPI(title="Is This Price Fair? API", version="0.3.0")
     # The iPhone web app runs on another address (GitHub Pages) and calls this API from the browser.
     # No cookies or logins are used, so any site may call it; PRICEFAIR_CORS can narrow this down.
     app.add_middleware(
@@ -77,7 +83,9 @@ def create_app(db_path: str | None = None, demo: bool | None = None, place_searc
 
     @app.get("/health")
     def health() -> dict:
-        return {"ok": True, "demo_data": demo}
+        return {"ok": True, "demo_data": demo, "real_prices": seeded["published"] > 0,
+                "countries_estimated": seeded["price_levels"], "shared_prices_kept": keeper.on,
+                "shared_prices": reloaded}
 
     @app.get("/v1/languages")
     def languages() -> list[dict]:
@@ -141,7 +149,10 @@ def create_app(db_path: str | None = None, demo: bool | None = None, place_searc
                 contribute=body.contribute, device_id=body.device_id, language=body.language,
                 line_categories=dict(body.line_categories),
             )
-            return check_bill(conn, catalogue, explainer, req)
+            store.forget_old_pending(conn)
+            result = check_bill(conn, catalogue, explainer, req)
+            keeper.save(store.points_of_check(conn, result["check_id"]))  # only when sharing is on
+            return result
 
     @app.post("/v1/checks/{check_id}/outcome")
     def outcome(check_id: str, body: OutcomeIn) -> dict:
@@ -150,8 +161,14 @@ def create_app(db_path: str | None = None, demo: bool | None = None, place_searc
                 raise HTTPException(404, detail="Unknown check.")
             store.save_outcome(conn, check_id, body.final_paid_minor, body.satisfaction)
             upgraded = store.confirm_quote_points(conn, check_id) if body.paid_as_quoted else 0
+            if upgraded:
+                keeper.confirm(check_id, store.SOURCE_TRUST["user_bill_confirmed"])
+            shared = []
+            if body.paid_as_quoted and body.share and body.device_id:
+                shared = store.share_paid(conn, check_id, store.hash_contributor(body.device_id))
+                keeper.save(shared)
             conn.commit()
-        return {"ok": True, "confirmed_points": upgraded}
+        return {"ok": True, "confirmed_points": upgraded + len(shared), "shared": len(shared)}
 
     @app.get("/v1/prices/search")
     def price_search(
@@ -167,6 +184,7 @@ def create_app(db_path: str | None = None, demo: bool | None = None, place_searc
             if not store.region_exists(conn, region_id):
                 raise HTTPException(404, detail=f"Unknown region '{region_id}'.")
             est = store.estimate(conn, match.item.code, region_id, currency)
+            sources = store.refs(conn, match.item.code, est.country) if est and est.kind in ("real", "estimate") else []
         result = {"item_code": match.item.code, "name_en": match.item.name_en,
                   "name": match.item.display_name(translations.resolve(language)), "unit": match.item.unit,
                   "map_confidence": match.confidence, "fair": None, "confidence": 0}
@@ -176,6 +194,7 @@ def create_app(db_path: str | None = None, demo: bool | None = None, place_searc
             result["confidence_label"] = engine.confidence_label(score)
             if score >= engine.NO_VERDICT_BELOW:
                 result["fair"] = est.range.as_minor()
+                result["basis"] = {"kind": est.kind, "sources": sources}
         return result
 
     return app

@@ -1,0 +1,182 @@
+# Real prices posted online in India (rupees, one row per source: lowest and highest price that source showed).
+# Collected by hand from public price lists, shop listings and guides. Each row keeps its link and the date it was checked.
+item_code,low,high,source,url,checked_on
+APP-AC-001,449,619,Urban Company,https://www.urbancompany.com/kolkata-ac-service-repair-alipore,2026-12-21
+APP-AC-001,499,599,Urban Company Delhi NCR,https://www.urbancompany.com/delhi-ncr-ac-repair,2026-12-21
+APP-AC-002,2200,3000,NoBroker 2026 guide (1.5 ton),https://www.nobroker.in/ac-services/ac-gas-filling-charges-acprd,2026-12-21
+APP-AC-002,2319,2749,NoBroker city prices,https://www.nobroker.in/ac-services/ac-gas-filling-services-in-delhi-acprd,2026-12-21
+APP-AC-002,2500,4500,Bajaj Finserv guide,https://www.bajajfinserv.in/how-much-gas-is-in-a-1-5-ton-ac,2026-12-21
+APP-AC-002,2300,2600,NoBroker forum (typical paid),https://www.nobroker.in/forum/what-are-the-ifb-ac-gas-refilling-charges,2026-12-21
+APP-ANY-001,199,299,Urban Company inspection,https://www.urbancompany.com/hyderabad-washing-machine-repair-chandrayangutta,2026-12-21
+APP-ANY-001,300,600,Mannubhai guide (metro visit charge),https://www.mannubhai.com/blog/fridge-repair-cost-india,2026-12-21
+APP-ANY-001,249,249,Urban Company geyser check-up,https://www.urbancompany.com/ar/ahmedabad-geyser-reapir-vikram-nagar,2026-12-21
+APP-ANY-001,160,160,Urban Company chimney check-up,https://urbancompany.com/bangalore-chimney-and-hob-repair-2nd-stage-nagarbhavi,2026-12-21
+APP-CH-001,599,599,Urban Company basic chimney cleaning,https://urbancompany.com/chennai-chimney-and-hob-repair-villivakkam,2026-12-21
+APP-CH-001,1498,1898,Urban Company chimney deep cleaning combo,https://urbancompany.com/chennai-chimney-and-hob-repair-pudupakkam-royapettah,2026-12-21
+APP-FR-001,1200,2500,Mannubhai fridge repair guide,https://www.mannubhai.com/blog/fridge-repair-cost-india,2026-12-21
+APP-GY-002,429,499,NoBroker / Urban Company installation,https://www.nobroker.in/appliance-services/geyser/hyderabad,2026-12-21
+APP-GY-003,569,599,Urban Company / NoBroker,https://www.urbancompany.com/mumbai-geyser-reapir-ram-krishna-nagar-khar-west,2026-12-21
+APP-TV-002,349,699,Urban Company wall mounting,https://www.urbancompany.com/hyderabad-tv-repair,2026-12-21
+APP-WP-001,1000,2000,RO filter set guide,https://www.plumint.com/blog-details/ro-service-cost-in-india-2025,2026-12-21
+APP-WP-001,500,1200,Mannubhai RO guide,https://www.mannubhai.com/blog/ro-repair-cost-india,2026-12-21
+APP-WP-002,1500,3500,Mannubhai RO guide,https://www.mannubhai.com/blog/ro-repair-cost-india,2026-12-21
+APP-WP-003,300,800,Mannubhai RO guide (visit),https://www.mannubhai.com/blog/ro-service-charges-india,2026-12-21
+ELE-LP-001,2500,5000,Laptop Repair World (FHD panel),https://www.laptoprepairworld.com/blog/laptop-screen-replacement-cost-by-panel/,2026-12-21
+ELE-LP-001,3000,6000,Acer screen replacement guide,https://pctech.co.in/blog/acer-laptop-screen-replacement-cost,2026-12-21
+ELE-LP-002,1200,4500,Laptop Repair World battery guide,https://www.laptoprepairworld.com/blog/laptop-battery-replacement-cost-india/,2026-12-21
+ELE-LP-002,2000,5500,Edify (local shops),https://edify.club/blog/?p=6012,2026-12-21
+ELE-PH-001,1499,2599,Budget Redmi screens (Smartprix / Buzzmeeh),https://www.smartprix.com/bytes/screen-replacement-cost-of-samsung-xiaomi-and-other-popular-mobiles-in-india,2026-12-21
+ELE-PH-001,4299,5299,Redmi Note 11 series screen,https://www.getdroidtips.com/redmi-note-11-pro-11s-screen-replacement-cost/,2026-12-21
+ELE-PH-001,4500,6430,Samsung mid-range screens,https://www.smartprix.com/bytes/screen-replacement-cost-of-samsung-xiaomi-and-other-popular-mobiles-in-india,2026-12-21
+ELE-PH-002,499,999,Xiaomi India battery programme,https://www.digit.in/news/mobile-phones/xiaomi-offers-battery-replacement-starting-from-rs-499-63988.html,2026-12-21
+ELE-PH-002,944,2999,Smartprix battery cost list,https://www.smartprix.com/bytes/battery-replacement-cost-of-various-phones-in-india/?amp,2026-12-21
+ELE-PH-003,999,2499,Cashify charging jack repair,https://www.cashify.in/vivo-x200-pro-charging-jack-problem-charging-not-working-fix-repair-cost,2026-12-21
+ELE-PH-003,699,2499,Buzzmeeh charging repair,https://buzzmeeh.com/how-much-is-the-repair-cost-of-the-samsung-galaxy-s21-ultra-5g-charging-in-india,2026-12-21
+HLT-CL-001,200,700,DocIndia guide,https://www.docindia.org/guides/how-to-set-consultation-fees/,2026-12-21
+HLT-CL-001,150,700,Bajaj Finserv Health listings,https://www.bajajfinservhealth.in/doctor/kheda/general-practitioner?page=2,2026-12-21
+HLT-CL-001,350,500,Apollo 24|7 listings,https://www.apollo247.com/doctors?page=12,2026-12-21
+HLT-CL-001,400,500,DocIndia Gurgaon listings,https://www.docindia.org/procedure/general-physician-consultation/doctors/hr/gurgaon,2026-12-21
+HLT-CL-002,400,2500,DocIndia guide,https://docindia.org/guides/online-doctor-consultation-cost-india/,2026-12-21
+HLT-CL-002,500,1500,Apollo 24|7 listings,https://www.apollo247.com/doctors?page=59,2026-12-21
+HLT-DN-001,800,3000,Clove Dental,https://clovedental.in/teeth-cleaning-cost-in-india,2026-12-21
+HLT-DN-001,1690,1690,Clove Dental scaling,https://clovedental.in/cost/teeth-cleaning-cost,2026-12-21
+HLT-DN-001,1000,5000,WhatClinic listings,https://whatclinic.com/dentists/india/scaling-root-planing,2026-12-21
+HLT-DN-001,800,3500,Delhi dental clinic,https://gsraisingh0.github.io/dentist/dental-cleaning.html,2026-12-21
+HLT-DN-002,1000,3000,Medicover guide,https://www.medicoverhospitals.in/surgery-cost/dental-filling-cost,2026-12-21
+HLT-DN-002,1500,2500,Policybazaar guide,https://www.policybazaar.com/health-wellness/diseases/tooth-decay/treatment-cost/,2026-12-21
+HLT-DN-002,850,2450,Clove Dental,https://clovedental.in/cost/dental-filling-cost,2026-12-21
+HLT-DN-003,2000,12000,Star Health guide,https://www.starhealth.in/answers/what-is-the-average-cost-of-a-root-canal-treatment,2026-12-21
+HLT-DN-003,3000,12000,Medicover guide,https://www.medicoverhospitals.in/surgery-cost/root-canal-treatment,2026-12-21
+HLT-DN-003,3000,7000,Policybazaar guide,https://www.policybazaar.com/health-wellness/diseases/tooth-decay/treatment-cost/,2026-12-21
+HLT-DN-004,500,2500,Bajaj Finserv Health,https://www.bajajfinservhealth.in/surgeries/cost/tooth-extraction-cost-in-india,2026-12-21
+HLT-DN-004,1890,6390,Clove Dental,https://clovedental.in/?p=29033,2026-12-21
+HLT-DN-005,3700,9490,Clove Dental,https://clovedental.in/cost/dental-crown-cost,2026-12-21
+HLT-DN-005,3000,14500,WhatClinic listings,https://whatclinic.com/dentists/india/dental-crowns,2026-12-21
+HLT-EY-001,200,1500,Vasan Eye Care,https://vasaneye.com/blog/eye-treatment-cost-in-india-for-diabetic-patients/,2026-12-21
+HLT-EY-001,201,201,Delhi optical store,https://www.whatclinic.com/eye-clinics/india/new-delhi/i-care-opticals,2026-12-21
+HLT-IM-001,150,450,LabsAdvisor,https://www.labsadvisor.com/cost-of-x-ray-chest-ap-view-in-india,2026-12-21
+HLT-IM-001,200,800,Bajaj Finserv Health guide,https://www.bajajfinservhealth.in/lab-tests/guide/x-ray-scan-guide,2026-12-21
+HLT-IM-001,100,500,Bajaj Finserv Health chest guide,https://www.bajajfinservhealth.in/lab-tests/guide/chest-tests-comprehensive-guide,2026-12-21
+HLT-IM-002,665,1104,Tata 1mg,https://www.1mg.com/labs/test/Ultrasound-Whole-Abdomen-3184,2026-12-21
+HLT-IM-002,500,1000,LabsAdvisor,https://www.labsadvisor.com/cost-of-ultrasound-whole-abdomen-in-india,2026-12-21
+HLT-IM-002,800,1500,Bajaj Finserv Health guide,https://www.bajajfinservhealth.in/lab-tests/guide/abdominal-ultrasound-test,2026-12-21
+HLT-IM-003,150,500,Niva Bupa guide,https://www.nivabupa.com/disease-articles/electrocardiogram-ekg-test-price.html,2026-12-21
+HLT-IM-003,250,600,Manipal Cigna,https://www.manipalcigna.com/cost-of-treatment/ecg-test-cost-in-india,2026-12-21
+HLT-IM-003,350,450,Metropolis,https://www.metropolisindia.com/parameter/delhi/ecg-test-in-rohini,2026-12-21
+HLT-IM-004,1500,5000,PolicyX guide,https://www.policyx.com/health-insurance/articles/ct-scan-cost-in-india/,2026-12-21
+HLT-IM-004,931,3000,LabsAdvisor,https://www.labsadvisor.com/cost-of-ct-scan-brain-in-india,2026-12-21
+HLT-IM-004,5000,12000,Medicover guide,https://www.medicoverhospitals.in/diagnostics-pathology-tests/ct-brain-test,2026-12-21
+HLT-IM-005,5000,12000,PolicyX guide,https://www.policyx.com/health-insurance/articles/mri-scan-cost-in-india/,2026-12-21
+HLT-IM-005,6500,12000,Medicover guide,https://www.medicoverhospitals.in/articles/mri-scan-cost-in-india,2026-12-21
+HLT-IM-005,3150,12000,Bajaj Finserv Health guide,https://www.bajajfinservhealth.in/lab-tests/guide/mri-scan-india-cost-procedure-guide,2026-12-21
+HLT-LB-001,279,299,Redcliffe Labs,https://redcliffelabs.com/cbc-test-delhi,2026-12-21
+HLT-LB-001,312,349,Tata 1mg,https://www.1mg.com/labs/test/CBC-(Complete-Blood-Count)-1717,2026-12-21
+HLT-LB-001,252,353,Healthians,https://www.bajajfinservhealth.in/lab-tests/chandigarh/complete-blood-count-cbc-2,2026-12-21
+HLT-LB-001,150,600,Apollo 24|7 guide,https://www.apollo247.com/diagnostic-health-topics/complete-blood-count-cbc/cbc-test-cost-india-what-is-included,2026-12-21
+HLT-LB-002,50,50,Max Lab,https://www.maxlab.co.in/lab-tests/fasting-blood-sugar-fbs-test,2026-12-21
+HLT-LB-002,180,180,Orange Health,https://orangehealth.in/fbs-test,2026-12-21
+HLT-LB-002,89,329,PharmEasy,https://pharmeasy.in/diagnostics/test/31?src=dPdp,2026-12-21
+HLT-LB-002,100,300,Medicover guide,https://www.medicoverhospitals.in/diagnostics-pathology-tests/fasting-blood-sugar,2026-12-21
+HLT-LB-003,349,769,PharmEasy,https://pharmeasy.in/diagnostics/profile/hba1c-glycosylated-hemoglobin-1998/chennai-123,2026-12-21
+HLT-LB-003,489,610,Apollo 24|7,https://www.apollo247.com/lab-tests/hba1c-glycated-hemoglobin-c-delhi,2026-12-21
+HLT-LB-003,490,490,Orange Health,https://www.orangehealth.in/hba1c-test?p=5652,2026-12-21
+HLT-LB-003,260,260,Healthians,https://www.bajajfinservhealth.in/lab-tests/central-delhi/hba1c,2026-12-21
+HLT-LB-004,230,490,Tata 1mg,https://www.1mg.com/labs/test/thyroid-profile-total-t3-t4-tsh-2571/rangareddy/price,2026-12-21
+HLT-LB-004,480,480,Metropolis,https://www.metropolisindia.com/parameter/delhi/thyroid-panel-t3-t4-tsh,2026-12-21
+HLT-LB-004,500,500,Orange Health,https://www.orangehealth.in/thyroid-function-test?p=5652,2026-12-21
+HLT-LB-004,549,549,Thyrocare,https://www.bloodtestsathome.in/package/jaanch-thyroid-profile-basic,2026-12-21
+HLT-LB-004,400,800,Apollo 24|7 guide,https://apollo247.com/lab-tests-queries/how-much-does-thyroid-health-blood-test-cost_ltu,2026-12-21
+HLT-LB-005,349,879,PharmEasy,https://pharmeasy.in:443/diagnostics/profile/lipid-profile-105,2026-12-21
+HLT-LB-005,280,540,Tata 1mg,https://1mg.com/labs/test/lipid-profile-1909/new-delhi/price,2026-12-21
+HLT-LB-005,550,550,Orange Health,https://orangehealth.in/lipid-profile-test,2026-12-21
+HLT-LB-005,350,800,Metropolis,https://www.metropolisindia.com/parameter/gurgaon/lipid-profile-mini,2026-12-21
+HLT-LB-006,308,500,Tata 1mg,https://www.1mg.com/labs/test/liver-function-test-2562,2026-12-21
+HLT-LB-006,399,499,PharmEasy,https://pharmeasy.in/diagnostics/profile/liver-function-test-lft-254/delhi-127,2026-12-21
+HLT-LB-006,400,1200,PharmEasy guide,https://pharmeasy.in:443/diagnostics/profile/liver-function-test-lft-254,2026-12-21
+HLT-LB-007,375,935,PharmEasy,https://pharmeasy.in/diagnostics/profile/renalkidney-function-test-rftkft-364,2026-12-21
+HLT-LB-007,389,389,Redcliffe Labs,https://redcliffelabs.com/bangalore/package/kidney-function-test-kft,2026-12-21
+HLT-LB-007,700,1300,Metropolis,https://www.metropolisindia.com/parameter/delhi/kidney-function-test-in-lajpat-nagar,2026-12-21
+HLT-LB-007,700,1050,Orange Health,https://orangehealth.in/kidney-function-test,2026-12-21
+HLT-LB-008,100,350,Medicover guide,https://www.medicoverhospitals.in/diagnostics-pathology-tests/urine-routine,2026-12-21
+HLT-LB-008,140,230,Metropolis,https://www.metropolisindia.com/parameter/delhi/urine-routine-examination,2026-12-21
+HLT-LB-008,180,250,Orange Health,https://www.orangehealth.in/urine-routine-test,2026-12-21
+HLT-LB-009,294,294,Healthians,https://bajajfinservhealth.in/lab-tests/central-delhi/vitamin-d-total-25-hydroxy,2026-12-21
+HLT-LB-009,388,649,Tata 1mg,https://www.1mg.com/labs/test/vitamin-d-25-hydroxy-1972/pune/price,2026-12-21
+HLT-LB-009,900,930,Metropolis,https://www.metropolisindia.com/parameter/delhi/vitamin-d-blood-test,2026-12-21
+HLT-LB-009,990,990,Orange Health,https://orangehealth.in/vitamin-d-test,2026-12-21
+HLT-LB-010,359,680,Tata 1mg,https://www.1mg.com/labs/test/vitamin-b12-1388/new-delhi/price,2026-12-21
+HLT-LB-010,990,990,Orange Health,https://www.orangehealth.in/vitamin-b12-test?p=5652,2026-12-21
+HLT-LB-010,1100,1350,Metropolis,https://www.metropolisindia.com/parameter/delhi/vitamin-b-12,2026-12-21
+HLT-LB-010,900,900,Manipal Cigna average,https://www.manipalcigna.com/cost-of-treatment/vitamin-b12-test-cost-in-india,2026-12-21
+HOM-CL-001,3199,4399,Urban Company Bangalore,https://www.urbancompany.com/bangalore-professional-home-cleaning-ulsoor,2026-12-21
+HOM-CL-001,4499,4499,Urban Company Chandigarh premium,https://urbancompany.com/chandigarh-professional-home-cleaning,2026-12-21
+HOM-PA-001,10,14,Houseyog painting rates 2026,https://www.houseyog.com/blog/wall-painting-cost-per-sq-ft-in-india-interior-exterior/,2026-12-21
+HOM-PA-001,8,25,NoBroker painting guide,https://www.nobroker.in/blog/cost-of-painting-a-house-per-square-foot-in-india,2026-12-21
+HOM-PA-001,6,10,Housegyan 2026,https://www.housegyan.com/blog/what-is-the-cost-of-painting-your-home-per-sq-ft-in-2026,2026-12-21
+PER-LA-001,200,380,Chotu dry cleaning guide,https://chotu.com/local/blog/blog-dry-cleaning-price-list-2026-updated-guide-easy-booking-on-chotu/,2026-12-21
+PER-LA-001,200,220,Delhi dry cleaners (IndiaMART),https://dir.indiamart.com/delhi/dry-cleaning.html,2026-12-21
+PER-LA-002,280,480,Chotu dry cleaning guide,https://chotu.com/local/blog/blog-dry-cleaning-price-list-2026-updated-guide-easy-booking-on-chotu/,2026-12-21
+PER-LA-002,700,1500,Tumbledry guide,https://tumbledry.in/?p=241161,2026-12-21
+PER-TA-001,190,350,Powai tailor (LBB),https://lbb.in/mumbai/mallika-tailor-powai,2026-12-21
+PER-TA-001,500,650,Bangalore boutique (LBB),https://lbb.in/bangalore/dee-boutique-btm-layout,2026-12-21
+PER-TA-001,350,550,Chandigarh boutiques (IndiaMART),https://dir.indiamart.com/chandigarh/blouse-stitching-service.html,2026-12-21
+PER-TA-004,200,500,Ladies tailoring report,https://shardaassociates.in/?p=17739,2026-12-21
+PER-TA-004,300,800,Barkha Boutique,https://barkhaboutique.com/blog/best-ladies-tailor-kishangarh,2026-12-21
+PER-TA-004,900,1200,Bandra tailor (LBB),https://lbb.in/delhi/last-minute-tailor,2026-12-21
+PER-TA-005,100,300,Ladies tailoring report,https://shardaassociates.in/?p=17739,2026-12-21
+PER-TA-005,100,300,Barkha Boutique,https://barkhaboutique.com/blog/best-ladies-tailor-kishangarh,2026-12-21
+VEH-2W-001,150,250,xBhp owner reports,https://www.xbhp.com/talkies/universal-threads/21367-bike-two-wheeler-servicing-cost-pan-india?p=1167132,2026-12-21
+VEH-2W-001,450,1000,Ride N Repair guide,https://www.ridenrepair.com/blog-details/bike-service-cost-in-india-2026-complete-price-guide,2026-12-21
+VEH-2W-002,376,443,Castrol Activ (Flipkart),https://www.flipkart.com/castrol-active-4t-20w-40-1l-synthetic-technology-engine-oil/p/itm473190a995717,2026-12-21
+VEH-2W-002,349,349,Motul 3000 (Flipkart),https://www.flipkart.com/motul-3000-4t-plus-10w-30hc-tech-hc-tech-mineral-engine-oil/p/itmfc1d9cb525efb,2026-12-21
+VEH-2W-002,220,225,Hero 10W30 (IndiaMART),https://m.indiamart.com/impcat/hero-engine-oil.html,2026-12-21
+VEH-2W-006,339,359,Retail listings (Flipkart / indianbikesspares),https://indianbikesspares.com/?p=68891,2026-12-21
+VEH-2W-006,80,205,Trade listings (IndiaMART),https://m.indiamart.com/vasusbrakesindia,2026-12-21
+VEH-2W-007,339,359,Retail listings (Flipkart / indianbikesspares),https://flipkart.com/rng-activa-brake-shoe-front-all-model-rear/p/itm61c15d218dd92,2026-12-21
+VEH-2W-007,80,205,Trade listings (IndiaMART),https://m.indiamart.com/gabapartstradingco-hapur,2026-12-21
+VEH-2W-010,709,737,Hero genuine kit,https://shop.heromotocorp.com/product/kit-chain-sprocket-20k211s,2026-12-21
+VEH-2W-010,1200,1557,Splendor kit (Amazon price history),https://price-history.in/product/splendor-plus-bs6-drive-chain-kit-60HPjrmb,2026-12-21
+VEH-2W-010,1373,1790,Rolon kit Pulsar 200,https://eauto.co.in/collections/online-bajaj-bike-spare-parts-at-best-price/products/rolon-chain-sprocket-kit-for-bajaj-pulsar-200-ns-200-as,2026-12-21
+VEH-2W-014,599,1300,Exide 2.5-5 Ah (Flipkart / IndiaMART),https://m.indiamart.com/impcat/exide-two-wheeler-battery.html,2026-12-21
+VEH-2W-014,1750,2200,Exide 8-9 Ah (IndiaMART),https://m.indiamart.com/impcat/vrla-battery.html,2026-12-21
+VEH-2W-014,995,1560,GeM 12V 5Ah,https://org.gem.gov.in/cart/cart_global/describe_items/671112,2026-12-21
+VEH-2W-016,1550,1625,MRF Nylogrip Plus 2.75-18,https://tyres.cardekho.com/mrf/rib,2026-12-21
+VEH-2W-016,1750,1950,CEAT Gripp 2.75-18,https://www.pricedekho.com/tyres/ceat+tyres-price-list.html,2026-12-21
+VEH-2W-016,1700,2301,Tubeless 2.75-18 (Moglix / Flipkart),https://www.moglix.com/ceat-milaze-275-18-48p-tubeless-rear-bike-tyre-102976/mp/msnz526r42nw9x,2026-12-21
+VEH-2W-018,100,200,Ride N Repair guide (tyre shop),https://www.ridenrepair.com/blog-details/bike-puncture-repair-cost-india-2026-price-guide,2026-12-21
+VEH-2W-018,80,300,Scooter puncture guide,https://www.ridenrepair.com/blog-details/scooty-puncture-repair-near-me-complete-2026-guide,2026-12-21
+VEH-2W-018,50,70,Team-BHP owner report,https://www.team-bhp.com/forum/tyre-alloy-wheel-section/7136-punctures-tubeless-tyres-4.html,2026-12-21
+VEH-2W-027,100,200,Apna Mechanic basic wash,https://www.apnamechanic.com/bikes/?p=178166,2026-12-21
+VEH-2W-027,200,200,Team-BHP owner report,https://www.team-bhp.com/forum/street-experiences/101982-how-much-do-you-pay-car-cleaner-10.html,2026-12-21
+VEH-CAR-001,1000,1300,Spinny (Maruti labour),https://www.spinny.com/blog/?p=524073,2026-12-21
+VEH-CAR-001,2000,2000,Spinny (Swift labour),https://www.spinny.com/blog/?p=524130,2026-12-21
+VEH-CAR-001,2620,2879,Autocar India (Hyundai flat labour),https://autocarindia.com/car-news/car-maintenance-cost-comparison-part-9-mid-range-hatchbacks-419024,2026-12-21
+VEH-CAR-002,485,485,Castrol Magnatec 5W-30 3.5L (Flipkart),https://www.flipkart.com/castrol-3416662-engine-oil/p/itmfhf3gbpr8hqep,2026-12-21
+VEH-CAR-002,450,450,Shell Helix HX6 launch price,https://www.autocarpro.in/news/shell-launches-new-range-of-synthetic-5w-30-oils-for-passenger-cars-offering-unbeatable-protection-and-longer-engine-life-115313?amp=1,2026-12-21
+VEH-CAR-002,493,581,Shell Helix Extra (Amazon roundup),https://zoutons.com/news/amazon-engine-oil-price-per-litre-november-2026,2026-12-21
+VEH-CAR-003,99,390,Maruti genuine parts,https://www.marutisuzuki.com/genuine-parts/swift/periodic-maintenance,2026-12-21
+VEH-CAR-003,389,389,CarDekho Swift parts,https://www.cardekho.com/maruti/swift-2021-2024/spare-parts-price,2026-12-21
+VEH-CAR-004,245,320,Maruti genuine parts,https://www.marutisuzuki.com/genuine-parts/air-filter/13780m83k00,2026-12-21
+VEH-CAR-004,300,300,CarDekho Swift parts,https://www.cardekho.com/maruti/swift-2021-2024/spare-parts-price,2026-12-21
+VEH-CAR-007,1530,1580,Swift front pads (CarDekho),https://www.cardekho.com/maruti/swift-2021-2024/spare-parts-price,2026-12-21
+VEH-CAR-007,838,1205,Motherson i20 pads (Moglix),https://www.moglix.com/motherson-bp-hy024fc-front-brake-pads-for-hyundai-i20-i20-elite-verna-fluidic-mot-sc74je/mp/msnvk13jwevj91,2026-12-21
+VEH-CAR-007,1007,1105,Bosch pads (Industrybuying),https://www.industrybuying.com/automotive-brake-pads-bosch-AUT.AUT.95636712/,2026-12-21
+VEH-CAR-011,3577,4779,Amaron 35Ah (Flipkart),https://www.flipkart.com/amaron-40b20l-35-ah-battery-car/p/itm23dd1d6274bb7,2026-12-21
+VEH-CAR-011,3800,4200,Amaron dealers Delhi / Bengaluru (IndiaMART),https://m.indiamart.com/city/new-delhi/amaron-car-batteries.html?biz=40,2026-12-21
+VEH-CAR-011,4000,4500,Exide 35Ah (GeM),https://org.gem.gov.in/cart/cart_global/directBuy/920906,2026-12-21
+VEH-CAR-011,4500,7500,Ride N Repair guide (hatchback),https://www.ridenrepair.com/blog-details/car-battery-replacement-cost-in-india-2026,2026-12-21
+VEH-CAR-012,500,800,Ride N Repair (2-wheel alignment),https://www.ridenrepair.com/blog-details/car-wheel-alignment-cost-india-2026-price-guide,2026-12-21
+VEH-CAR-012,300,500,Cars24,https://www.cars24.com/blog/wheel-alignment/,2026-12-21
+VEH-CAR-012,400,1000,Square Insurance,https://www.squareinsurance.in/blog/bike-insurance-news/difference-between-wheel-alignment-and-balancing,2026-12-21
+VEH-CAR-013,600,1200,Balancing 4 wheels at 150-300 each,https://ecozaar.in/blog/wheel-alignment-balancing-cost-bangalore-chennai/,2026-12-21
+VEH-CAR-013,500,1500,4-wheel balancing package,https://vahanbazaar.in/tips/wheel-alignment-vs-balancing-india-vahanbazaar,2026-12-21
+VEH-CAR-014,3969,5615,Tyremarket 185/65 R15,https://www.tyremarket.com/Search/Car-Tyres/185-65-R15,2026-12-21
+VEH-CAR-014,5200,5721,Apollo 185/65 R15,https://flipkart.com/apollo-4g-life-185-65-r15-88t-tubeless-car-tyre-4-wheeler/p/itm74e0dbd473438,2026-12-21
+VEH-CAR-014,4299,6198,MRF 185/65 R15,https://www.flipkart.com/mrf-185-65-r15-4-wheeler-tyre/p/itma1f25f37ee128,2026-12-21
+VEH-CAR-017,1800,3500,Vahan Bazaar,https://vahanbazaar.in/news/car-ac-refrigerant-recharge-cost-india-2026,2026-12-21
+VEH-CAR-017,1999,4500,Ride N Repair,https://www.ridenrepair.com/car-ac-gas-refilling-cost,2026-12-21
+VEH-CAR-026,700,1200,Vahan Bazaar (pre-summer AC service),https://vahanbazaar.in/news/car-ac-refrigerant-recharge-cost-india-2026,2026-12-21
+VEH-CAR-026,1999,1999,Ride N Repair,https://www.ridenrepair.com/blog-details/car-ac-repair-cost-in-india-2026,2026-12-21
+VEH-CAR-027,250,550,OkCredit car wash guide,https://okcredit.in/blog/how-to-start-car-wash-business-in-india/,2026-12-21
+VEH-CAR-027,100,300,Car wash project report,https://shardaassociates.in/pr-samples/car-wash/,2026-12-21
+VEH-CAR-027,399,399,Heygoldie,https://book.heygoldie.com/Home-Car-Spa-Guwahati/checkout,2026-12-21

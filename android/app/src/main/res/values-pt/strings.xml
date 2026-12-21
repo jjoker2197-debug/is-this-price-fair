@@ -84,4 +84,13 @@
     <string name="places_credit">Lugares © colaboradores do OpenStreetMap</string>
     <string name="no_prices_place">Ainda não temos preços para este lugar. Contar quanto você pagou ajuda a criá-los.</string>
     <string name="verdict_pick">Qual é?</string>
+    <string name="basis_real">Preço real · publicado na internet na Índia</string>
+    <string name="basis_estimate">Estimativa · preços da Índia × nível de preços do Banco Mundial</string>
+    <string name="basis_demo">Preço de demonstração · inventado para testes, não é real</string>
+    <string name="basis_local">Inclui preços partilhados por pessoas perto de si</string>
+    <string name="paid_share">Paguei isto · partilhar estes preços (sem foto, sem nome)</string>
+    <string name="be_first">Seja o primeiro a adicionar um preço aqui: depois de pagar, toque no botão em baixo.</string>
+    <string name="note_estimate">Os preços aqui são estimativas até pessoas perto de si partilharem o que pagaram.</string>
+    <string name="note_demo">As linhas marcadas como demonstração usam preços inventados. Não confie nelas.</string>
+    <string name="sources">Fontes</string>
 </resources>

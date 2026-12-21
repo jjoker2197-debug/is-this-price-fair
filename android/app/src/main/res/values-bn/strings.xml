@@ -84,4 +84,13 @@
     <string name="places_credit">জায়গা © OpenStreetMap অবদানকারীরা</string>
     <string name="no_prices_place">এই জায়গার দাম এখনও আমাদের কাছে নেই। আপনি কত দিলেন জানালে দাম তৈরি হয়।</string>
     <string name="verdict_pick">কোনটি?</string>
+    <string name="basis_real">আসল দাম · ভারতে অনলাইনে দেওয়া দাম</string>
+    <string name="basis_estimate">আনুমানিক · ভারতের দাম × বিশ্বব্যাংকের মূল্যস্তর</string>
+    <string name="basis_demo">ডেমো দাম · পরীক্ষার জন্য বানানো, আসল নয়</string>
+    <string name="basis_local">আশপাশের মানুষের জানানো দামও আছে</string>
+    <string name="paid_share">আমি এটা দিয়েছি · এই দাম শেয়ার করুন (ছবি নয়, নাম নয়)</string>
+    <string name="be_first">এখানে প্রথম দাম যোগ করুন: টাকা দেওয়ার পর নিচের বোতামে চাপুন।</string>
+    <string name="note_estimate">আশপাশের মানুষ যতদিন না দেওয়া দাম জানান, এখানকার দাম আনুমানিক।</string>
+    <string name="note_demo">ডেমো লেখা লাইনের দাম পরীক্ষার জন্য বানানো। এর উপর ভরসা করবেন না।</string>
+    <string name="sources">সূত্র</string>
 </resources>

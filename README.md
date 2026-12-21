@@ -25,18 +25,27 @@ tools/     Generators for Android strings, web translations, web icons and graph
 - **New Android version:** push a tag such as `v0.2.0`. The APK appears at
   `https://github.com/<owner>/<repo>/releases/latest/download/IsThisPriceFair.apk` (the link never changes).
 - **iPhone:** open the web app in Safari, tap Share, then *Add to Home Screen*. It opens full screen like an app.
-- **Data:** the free server keeps its database in `/tmp`, so it starts again from the demo prices after each
-  restart. Before collecting real prices, move to a database that persists (see section 5).
+- **Prices, three kinds, each labelled on every line:**
+  - *Real* (India): prices posted online by labs, clinics, service apps and shops, about 65 everyday items,
+    in `backend/data/real_prices.csv` (one row per source, with its link and the date it was checked).
+  - *Estimate* (every other country): India's prices turned into local money with the World Bank price level
+    (`backend/data/price_levels.csv`, from indicator PA.NUS.PRVT.PP, licence CC BY 4.0, © World Bank). The range
+    is widened because it is rough. Countries whose prices change too fast for this are left out.
+  - *Demo*: made-up placeholders for items with no real price yet (`demo_base_prices.csv`), labelled "demo".
+  - Bills people share ("I paid this · share these prices") pull every range toward what is really paid there.
+- **Keeping shared prices:** the free server forgets its disk on every restart. To keep shared prices, create a
+  free PostgreSQL database (for example at neon.tech), copy its connection string, and add it in Render under
+  Environment as `DATABASE_URL`. Without it the app works the same, but shared prices last only until a restart.
+  `/health` shows `"shared_prices_kept": true` once it works.
 - **Places:** people search any country, state, district, city, town or village, or tap "Use my location".
   The server asks Photon (free OpenStreetMap search, `backend/pricefair/places.py`) and caches answers; the phone's
   position is rounded to about 1 km and never stored. A place with no bills borrows prices from its district,
-  state and country. Demo prices exist for India only; other countries show "no prices for this place yet".
+  state and country, and a country with no bills starts from the World Bank estimate.
 - **Licences:** illustrations from unDraw (free, no attribution needed), icons from Material Symbols (Apache 2.0),
   font Plus Jakarta Sans (SIL OFL). See `design/illustrations/CREDITS.md`.
 
-> **All prices in `backend/data/demo_base_prices.csv` are made up for testing.** They are not real
-> market prices. Before any public launch, delete them (`source_type = 'demo'`) and load real data:
-> bills you collect, field surveys, official price lists (see the blueprint, sections 9 and 20A).
+> **All prices in `backend/data/demo_base_prices.csv` are made up for testing.** They are not real market
+> prices, and the apps label them "demo". India no longer gets demo points for items that have real prices.
 
 ## 1. Run the server on your computer (free)
 

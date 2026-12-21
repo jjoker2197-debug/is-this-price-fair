@@ -370,7 +370,8 @@ class CheckViewModel(private val app: Application) : AndroidViewModel(app) {
         val screen = _state.value.screen as? Screen.Result ?: return
         viewModelScope.launch {
             try {
-                api.reportOutcome(screen.result.checkId, paidAsQuoted = true)
+                // The tap is the person's yes to sharing this bill's prices.
+                api.reportOutcome(screen.result.checkId, paidAsQuoted = true, deviceId = deviceId)
                 save { s -> (s.screen as? Screen.Result)?.let { s.copy(screen = it.copy(outcomeSent = true)) } ?: s }
             } catch (e: CancellationException) {
                 throw e

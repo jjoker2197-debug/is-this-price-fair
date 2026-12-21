@@ -17,6 +17,9 @@ data class ClarifyOption(val label: String, val category: String)
 
 data class FairRange(val low: Long, val typical: Long, val high: Long)
 
+/** A page a real price was taken from. */
+data class PriceSource(val name: String, val url: String)
+
 data class LineResult(
     val lineNo: Int,
     val description: String,
@@ -35,6 +38,9 @@ data class LineResult(
     /** Why there is no verdict: no_match, no_data or ambiguous; null when there is one. */
     val reason: String? = null,
     val clarifyOptions: List<ClarifyOption> = emptyList(),
+    /** What the fair range rests on: real, estimate, demo or local; null without a range. */
+    val basisKind: String? = null,
+    val sources: List<PriceSource> = emptyList(),
 )
 
 data class Flag(val type: String, val message: String)
@@ -53,6 +59,10 @@ data class CheckResult(
     val disclaimer: String,
     /** False when the bill's items were recognised but this place has no prices yet. */
     val pricesHere: Boolean = true,
+    /** The kinds of fair ranges on this bill (real, estimate, demo, local), for the notes above the lines. */
+    val basisKinds: List<String> = emptyList(),
+    /** Lines clear enough to add to this place's prices when the person says they paid. */
+    val shareableLines: Int = 0,
 )
 
 data class CheckInput(
@@ -127,6 +137,12 @@ fun parseCheckResult(json: String): CheckResult {
                 clarifyOptions = l.optJSONArray("clarify_options")?.let { a ->
                     (0 until a.length()).map { j -> a.getJSONObject(j).let { ClarifyOption(it.getString("label"), it.getString("category")) } }
                 } ?: emptyList(),
+                basisKind = l.optJSONObject("basis")?.str("kind"),
+                sources = l.optJSONObject("basis")?.optJSONArray("sources")?.let { a ->
+                    (0 until a.length()).map { j -> a.getJSONObject(j) }
+                        .filter { it.optString("url").startsWith("https://") }
+                        .map { PriceSource(it.optString("source"), it.getString("url")) }
+                } ?: emptyList(),
             )
         },
         flags = (0 until flags.length()).map { i ->
@@ -137,5 +153,7 @@ fun parseCheckResult(json: String): CheckResult {
         negotiationMessage = o.str("negotiation_message"),
         disclaimer = o.optString("disclaimer"),
         pricesHere = o.optBoolean("prices_here", true),
+        basisKinds = o.optJSONArray("basis_kinds")?.strings() ?: emptyList(),
+        shareableLines = o.optInt("shareable_lines", 0),
     )
 }

@@ -76,10 +76,26 @@ def test_any_indian_village_gets_prices(client):
     assert res["lines"][0]["basis"]["region_id"] == "geo:in/punjab/sangrur-tahsil/andheri"
 
 
-def test_country_without_prices_says_so(client):
-    body = {"region_id": "geo:country:DE", "currency": "EUR", "rows": ["Car AC service 90"]}
+def test_other_countries_get_a_labelled_estimate(client):
+    body = {"region_id": "geo:country:DE", "currency": "EUR", "rows": ["Car AC service 60", "CBC test 400"]}
+    res = client.post("/v1/check", json=body).json()
+    assert res["prices_here"] is True and res["basis_kinds"]
+    cbc = res["lines"][1]
+    assert cbc["basis"]["kind"] == "estimate" and cbc["basis"]["sources"]
+    assert cbc["verdict"] == "very_high"  # 400 euros for a blood count
+    assert cbc["fair"]["high"] < 40_00
+
+
+def test_country_without_a_price_level_says_so(client):
+    body = {"region_id": "geo:country:VE", "currency": "VES", "rows": ["Car AC service 90"]}
     res = client.post("/v1/check", json=body).json()
     assert res["prices_here"] is False and res["lines"][0]["reason"] == "no_data"
+
+
+def test_estimate_only_in_the_country_currency(client):
+    body = {"region_id": "geo:country:DE", "currency": "USD", "rows": ["CBC test 10"]}
+    res = client.post("/v1/check", json=body).json()
+    assert res["lines"][0]["reason"] == "no_data"
 
 
 @pytest.mark.parametrize("bad", ["geo:village:IND|Punjab", "geo:spaceship:IN|X", "geo:village:IN|a|b|c|d|e",

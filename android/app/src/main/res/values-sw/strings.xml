@@ -84,4 +84,13 @@
     <string name="places_credit">Mahali © wachangiaji wa OpenStreetMap</string>
     <string name="no_prices_place">Bado hatuna bei za mahali hapa. Kutuambia ulicholipa husaidia kuzijenga.</string>
     <string name="verdict_pick">Ipi?</string>
+    <string name="basis_real">Bei halisi · iliyochapishwa mtandaoni nchini India</string>
+    <string name="basis_estimate">Makadirio · bei za India × kiwango cha bei cha Benki ya Dunia</string>
+    <string name="basis_demo">Bei ya majaribio · imetengenezwa kwa majaribio, si halisi</string>
+    <string name="basis_local">Inajumuisha bei walizoshiriki watu walio karibu nawe</string>
+    <string name="paid_share">Nimelipa hii · shiriki bei hizi (bila picha, bila jina)</string>
+    <string name="be_first">Kuwa wa kwanza kuongeza bei hapa: baada ya kulipa, gusa kitufe kilicho chini.</string>
+    <string name="note_estimate">Bei za hapa ni makadirio hadi watu walio karibu nawe washiriki walicholipa.</string>
+    <string name="note_demo">Mistari iliyoandikwa majaribio ina bei za kutengenezwa. Usizitegemee.</string>
+    <string name="sources">Vyanzo</string>
 </resources>

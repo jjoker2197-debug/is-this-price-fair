@@ -84,4 +84,13 @@
     <string name="places_credit">ప్రదేశాలు © OpenStreetMap సహకారులు</string>
     <string name="no_prices_place">ఈ ప్రదేశానికి ధరలు ఇంకా మా దగ్గర లేవు. మీరు ఎంత చెల్లించారో చెబితే ధరలు తయారవుతాయి.</string>
     <string name="verdict_pick">ఏది?</string>
+    <string name="basis_real">నిజమైన ధర · భారత్‌లో ఆన్‌లైన్‌లో ఇచ్చినది</string>
+    <string name="basis_estimate">అంచనా · భారత ధరలు × ప్రపంచ బ్యాంక్ ధర స్థాయి</string>
+    <string name="basis_demo">డెమో ధర · పరీక్ష కోసం తయారు చేసింది, నిజం కాదు</string>
+    <string name="basis_local">దగ్గరి వారు చెప్పిన ధరలు కూడా ఉన్నాయి</string>
+    <string name="paid_share">నేను ఇది చెల్లించాను · ఈ ధరలు పంచుకోండి (ఫోటో లేదు, పేరు లేదు)</string>
+    <string name="be_first">ఇక్కడ మొదటి ధర మీరే చేర్చండి: చెల్లించిన తర్వాత కింద ఉన్న బటన్ నొక్కండి.</string>
+    <string name="note_estimate">దగ్గరి వారు చెల్లించిన ధరలు చెప్పే వరకు ఇక్కడి ధరలు అంచనాలే.</string>
+    <string name="note_demo">డెమో అని ఉన్న లైన్లలో పరీక్ష కోసం తయారు చేసిన ధరలు ఉన్నాయి. వాటిని నమ్మకండి.</string>
+    <string name="sources">మూలాలు</string>
 </resources>

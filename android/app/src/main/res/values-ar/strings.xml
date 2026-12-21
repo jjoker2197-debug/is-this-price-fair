@@ -84,4 +84,13 @@
     <string name="places_credit">الأماكن © مساهمو OpenStreetMap</string>
     <string name="no_prices_place">لا تتوفر لدينا أسعار لهذا المكان بعد. إخبارنا بما دفعته يساعد على بنائها.</string>
     <string name="verdict_pick">أيّهما؟</string>
+    <string name="basis_real">سعر حقيقي · منشور على الإنترنت في الهند</string>
+    <string name="basis_estimate">تقدير · أسعار الهند × مستوى الأسعار من البنك الدولي</string>
+    <string name="basis_demo">سعر تجريبي · مصنوع للاختبار، ليس حقيقيًا</string>
+    <string name="basis_local">يشمل أسعارًا شاركها أشخاص قريبون منك</string>
+    <string name="paid_share">دفعتُ هذا · شارك هذه الأسعار (بلا صورة ولا اسم)</string>
+    <string name="be_first">كن أول من يضيف سعرًا هنا: بعد الدفع اضغط الزر في الأسفل.</string>
+    <string name="note_estimate">الأسعار هنا تقديرية إلى أن يشارك أشخاص قريبون منك ما دفعوه.</string>
+    <string name="note_demo">السطور المعلّمة «تجريبي» تستخدم أسعارًا مصنوعة للاختبار. لا تعتمد عليها.</string>
+    <string name="sources">المصادر</string>
 </resources>

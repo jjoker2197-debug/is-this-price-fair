@@ -132,6 +132,15 @@
     "location_denied": "La localisation est désactivée. Cherchez plutôt votre lieu.",
     "places_credit": "Lieux © contributeurs OpenStreetMap",
     "no_prices_place": "Nous n'avons pas encore de prix pour ce lieu. Nous dire ce que vous avez payé aide à les établir.",
-    "verdict_pick": "Lequel ?"
+    "verdict_pick": "Lequel ?",
+    "basis_real": "Prix réel · publié en ligne en Inde",
+    "basis_estimate": "Estimation · prix indiens × niveau des prix de la Banque mondiale",
+    "basis_demo": "Prix de démo · inventé pour les tests, pas réel",
+    "basis_local": "Inclut des prix partagés par des gens près de chez vous",
+    "paid_share": "J'ai payé ce montant · partager ces prix (sans photo, sans nom)",
+    "be_first": "Soyez le premier à ajouter un prix ici : après avoir payé, touchez le bouton en bas.",
+    "note_estimate": "Les prix ici sont des estimations jusqu'à ce que des gens près de chez vous partagent ce qu'ils ont payé.",
+    "note_demo": "Les lignes marquées démo utilisent des prix inventés pour les tests. Ne vous y fiez pas.",
+    "sources": "Sources"
   }
 }

@@ -99,7 +99,7 @@ def test_contribute_and_confirm_outcome(client):
             "rows": ["Clutch plate set 1 800 800"], "contribute": True, "device_id": "device-abc"}
     r = client.post("/v1/check", json=body).json()
     out = client.post(f"/v1/checks/{r['check_id']}/outcome", json={"paid_as_quoted": True, "satisfaction": 5}).json()
-    assert out == {"ok": True, "confirmed_points": 1}
+    assert out == {"ok": True, "confirmed_points": 1, "shared": 0}
 
 
 def test_validation_errors(client):

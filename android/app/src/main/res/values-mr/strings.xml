@@ -84,4 +84,13 @@
     <string name="places_credit">जागा © OpenStreetMap योगदानकर्ते</string>
     <string name="no_prices_place">या जागेच्या किमती अजून आमच्याकडे नाहीत. तुम्ही किती दिले ते सांगितल्याने किमती तयार होतात.</string>
     <string name="verdict_pick">कोणते?</string>
+    <string name="basis_real">खरी किंमत · भारतात ऑनलाइन दिलेली</string>
+    <string name="basis_estimate">अंदाज · भारतातील किमती × जागतिक बँक किंमत पातळी</string>
+    <string name="basis_demo">डेमो किंमत · चाचणीसाठी बनवलेली, खरी नाही</string>
+    <string name="basis_local">जवळच्या लोकांनी सांगितलेल्या किमतीही यात आहेत</string>
+    <string name="paid_share">मी इतके दिले · या किमती शेअर करा (फोटो नाही, नाव नाही)</string>
+    <string name="be_first">इथे पहिली किंमत तुम्ही जोडा: पैसे दिल्यावर खालचे बटण दाबा.</string>
+    <string name="note_estimate">जवळचे लोक दिलेल्या किमती सांगेपर्यंत इथल्या किमती अंदाजे आहेत.</string>
+    <string name="note_demo">डेमो लिहिलेल्या ओळींमधील किमती चाचणीसाठी बनवलेल्या आहेत. त्यावर विसंबू नका.</string>
+    <string name="sources">स्रोत</string>
 </resources>

@@ -34,8 +34,11 @@ class PriceFairApi(@Volatile var baseUrl: String) {
         request("POST", "/v1/check", input.toJson()).also { parseCheckResult(it) }  // fails early if malformed
     }
 
-    suspend fun reportOutcome(checkId: String, paidAsQuoted: Boolean) = withContext(Dispatchers.IO) {
-        request("POST", "/v1/checks/$checkId/outcome", JSONObject().put("paid_as_quoted", paidAsQuoted))
+    /** "I paid this": with share, this bill's prices are added for its place (no photo, no name, no location). */
+    suspend fun reportOutcome(checkId: String, paidAsQuoted: Boolean, deviceId: String? = null) = withContext(Dispatchers.IO) {
+        val body = JSONObject().put("paid_as_quoted", paidAsQuoted)
+        if (deviceId != null) body.put("share", true).put("device_id", deviceId)
+        request("POST", "/v1/checks/$checkId/outcome", body)
         Unit
     }
 

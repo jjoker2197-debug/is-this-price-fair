@@ -16,8 +16,8 @@ android {
         applicationId = "com.pricefair.app"
         minSdk = 26          // Android 8.0: covers older, low-cost phones
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 3
+        versionName = "0.3.0"
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
         buildConfigField("String", "CONFIG_URL", "\"$configUrl\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

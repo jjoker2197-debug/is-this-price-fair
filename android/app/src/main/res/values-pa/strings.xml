@@ -84,4 +84,13 @@
     <string name="places_credit">ਜਗ੍ਹਾਵਾਂ © OpenStreetMap ਯੋਗਦਾਨੀ</string>
     <string name="no_prices_place">ਇਸ ਜਗ੍ਹਾ ਦੀਆਂ ਕੀਮਤਾਂ ਅਜੇ ਸਾਡੇ ਕੋਲ ਨਹੀਂ ਹਨ। ਤੁਸੀਂ ਕਿੰਨਾ ਦਿੱਤਾ, ਇਹ ਦੱਸਣ ਨਾਲ ਕੀਮਤਾਂ ਬਣਦੀਆਂ ਹਨ।</string>
     <string name="verdict_pick">ਕਿਹੜਾ?</string>
+    <string name="basis_real">ਅਸਲ ਕੀਮਤ · ਭਾਰਤ ਵਿੱਚ ਆਨਲਾਈਨ ਦਿੱਤੀ</string>
+    <string name="basis_estimate">ਅੰਦਾਜ਼ਾ · ਭਾਰਤ ਦੀਆਂ ਕੀਮਤਾਂ × ਵਿਸ਼ਵ ਬੈਂਕ ਕੀਮਤ ਪੱਧਰ</string>
+    <string name="basis_demo">ਡੈਮੋ ਕੀਮਤ · ਜਾਂਚ ਲਈ ਬਣਾਈ, ਅਸਲ ਨਹੀਂ</string>
+    <string name="basis_local">ਨੇੜੇ ਦੇ ਲੋਕਾਂ ਦੀਆਂ ਦੱਸੀਆਂ ਕੀਮਤਾਂ ਵੀ ਹਨ</string>
+    <string name="paid_share">ਮੈਂ ਇਹ ਦਿੱਤੇ · ਇਹ ਕੀਮਤਾਂ ਸਾਂਝੀਆਂ ਕਰੋ (ਫੋਟੋ ਨਹੀਂ, ਨਾਮ ਨਹੀਂ)</string>
+    <string name="be_first">ਇੱਥੇ ਪਹਿਲੀ ਕੀਮਤ ਤੁਸੀਂ ਜੋੜੋ: ਪੈਸੇ ਦੇਣ ਤੋਂ ਬਾਅਦ ਹੇਠਲਾ ਬਟਨ ਦਬਾਓ।</string>
+    <string name="note_estimate">ਜਦੋਂ ਤੱਕ ਨੇੜੇ ਦੇ ਲੋਕ ਦਿੱਤੀਆਂ ਕੀਮਤਾਂ ਨਹੀਂ ਦੱਸਦੇ, ਇੱਥੇ ਦੀਆਂ ਕੀਮਤਾਂ ਅੰਦਾਜ਼ਾ ਹਨ।</string>
+    <string name="note_demo">ਡੈਮੋ ਲਿਖੀਆਂ ਲਾਈਨਾਂ ਵਿੱਚ ਜਾਂਚ ਲਈ ਬਣਾਈਆਂ ਕੀਮਤਾਂ ਹਨ। ਇਨ੍ਹਾਂ \'ਤੇ ਭਰੋਸਾ ਨਾ ਕਰੋ।</string>
+    <string name="sources">ਸਰੋਤ</string>
 </resources>

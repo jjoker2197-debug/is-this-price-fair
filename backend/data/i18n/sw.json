@@ -132,6 +132,15 @@
     "location_denied": "Mahali pamezimwa. Tafuta mahali pako badala yake.",
     "places_credit": "Mahali © wachangiaji wa OpenStreetMap",
     "no_prices_place": "Bado hatuna bei za mahali hapa. Kutuambia ulicholipa husaidia kuzijenga.",
-    "verdict_pick": "Ipi?"
+    "verdict_pick": "Ipi?",
+    "basis_real": "Bei halisi · iliyochapishwa mtandaoni nchini India",
+    "basis_estimate": "Makadirio · bei za India × kiwango cha bei cha Benki ya Dunia",
+    "basis_demo": "Bei ya majaribio · imetengenezwa kwa majaribio, si halisi",
+    "basis_local": "Inajumuisha bei walizoshiriki watu walio karibu nawe",
+    "paid_share": "Nimelipa hii · shiriki bei hizi (bila picha, bila jina)",
+    "be_first": "Kuwa wa kwanza kuongeza bei hapa: baada ya kulipa, gusa kitufe kilicho chini.",
+    "note_estimate": "Bei za hapa ni makadirio hadi watu walio karibu nawe washiriki walicholipa.",
+    "note_demo": "Mistari iliyoandikwa majaribio ina bei za kutengenezwa. Usizitegemee.",
+    "sources": "Vyanzo"
   }
 }

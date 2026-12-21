@@ -31,6 +31,9 @@ class FairRange:
     high: float
     n: int
     n_eff: float
+    # How much prices vary: (75th - 25th percentile) / (2 x median). Kept apart from low/high, which may be a
+    # wider band for posted prices, so a wider band never lowers the confidence score.
+    spread: float | None = None
 
     def as_minor(self) -> dict:
         return {"low": round(self.low), "typical": round(self.typical), "high": round(self.high)}
@@ -78,7 +81,9 @@ def _apply_contributor_cap(points: list[PricePoint], weights: list[float]) -> li
     return [w * scale.get(p.contributor, 1.0) if p.contributor else w for p, w in zip(points, weights)]
 
 
-def fair_range(points: list[PricePoint]) -> FairRange | None:
+def fair_range(points: list[PricePoint], low_q: float = 0.25, high_q: float = 0.75) -> FairRange | None:
+    """Fair band of a cell. Bills people paid use the middle half; prices posted by many shops use a wider band
+    (store.estimate passes 0.10-0.90), because every normal shop's own list price should count as fair."""
     if not points:
         return None
     weights = _apply_contributor_cap(points, [point_weight(p) for p in points])
@@ -86,12 +91,14 @@ def fair_range(points: list[PricePoint]) -> FairRange | None:
         return None
     prices = [float(p.price_minor) for p in points]
     n_eff = sum(weights) ** 2 / sum(w * w for w in weights)  # Kish effective sample size
+    q25, q50, q75 = (weighted_quantile(prices, weights, q) for q in (0.25, 0.5, 0.75))
     return FairRange(
-        low=weighted_quantile(prices, weights, 0.25),
+        low=weighted_quantile(prices, weights, low_q),
         typical=weighted_quantile(prices, weights, 0.50),
-        high=weighted_quantile(prices, weights, 0.75),
+        high=weighted_quantile(prices, weights, high_q),
         n=len(points),
         n_eff=n_eff,
+        spread=min(1.0, (q75 - q25) / (2 * q50)) if q50 > 0 else 1.0,
     )
 
 
@@ -99,16 +106,21 @@ def blend(local: FairRange | None, parent: FairRange | None, adjust: float = 1.0
     """Pull a thin local range toward the parent region's range (scaled by the regional adjustment)."""
     if parent is None:
         return local
-    scaled = FairRange(parent.low * adjust, parent.typical * adjust, parent.high * adjust, parent.n, parent.n_eff)
+    scaled = FairRange(parent.low * adjust, parent.typical * adjust, parent.high * adjust, parent.n, parent.n_eff,
+                       parent.spread)
     if local is None:
-        return FairRange(scaled.low, scaled.typical, scaled.high, 0, 0.0)
+        return FairRange(scaled.low, scaled.typical, scaled.high, 0, 0.0, scaled.spread)
     a = local.n_eff / (local.n_eff + k)
+    spread = None
+    if local.spread is not None and scaled.spread is not None:
+        spread = a * local.spread + (1 - a) * scaled.spread
     return FairRange(
         low=a * local.low + (1 - a) * scaled.low,
         typical=a * local.typical + (1 - a) * scaled.typical,
         high=a * local.high + (1 - a) * scaled.high,
         n=local.n,
         n_eff=local.n_eff,
+        spread=spread,
     )
 
 
@@ -120,7 +132,10 @@ def confidence(rng: FairRange, map_confidence: float = 1.0, borrowed_n_eff: floa
     """
     n_eff = rng.n_eff + 0.4 * borrowed_n_eff  # a village with no bills yet borrows its country's prices at low confidence
     volume = 1 - math.exp(-n_eff / 20)
-    spread = min(1.0, (rng.high - rng.low) / (2 * rng.typical)) if rng.typical > 0 else 1.0
+    if rng.spread is not None:
+        spread = rng.spread
+    else:
+        spread = min(1.0, (rng.high - rng.low) / (2 * rng.typical)) if rng.typical > 0 else 1.0
     return round(100 * volume * (1 - 0.5 * spread) * max(0.0, min(map_confidence, 1.0)))
 
 

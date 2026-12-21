@@ -84,4 +84,13 @@
     <string name="places_credit">இடங்கள் © OpenStreetMap பங்களிப்பாளர்கள்</string>
     <string name="no_prices_place">இந்த இடத்திற்கான விலைகள் இன்னும் எங்களிடம் இல்லை. நீங்கள் செலுத்தியதைச் சொன்னால் விலைகள் உருவாகும்.</string>
     <string name="verdict_pick">எது?</string>
+    <string name="basis_real">உண்மை விலை · இந்தியாவில் இணையத்தில் வெளியிடப்பட்டது</string>
+    <string name="basis_estimate">மதிப்பீடு · இந்திய விலை × உலக வங்கி விலை நிலை</string>
+    <string name="basis_demo">டெமோ விலை · சோதனைக்காக உருவாக்கியது, உண்மையல்ல</string>
+    <string name="basis_local">அருகிலுள்ளவர்கள் பகிர்ந்த விலைகளும் உள்ளன</string>
+    <string name="paid_share">நான் இதைச் செலுத்தினேன் · இந்த விலைகளைப் பகிருங்கள் (படம் இல்லை, பெயர் இல்லை)</string>
+    <string name="be_first">இங்கே முதல் விலையைச் சேருங்கள்: பணம் செலுத்திய பின் கீழே உள்ள பொத்தானைத் தட்டுங்கள்.</string>
+    <string name="note_estimate">அருகிலுள்ளவர்கள் செலுத்தியதைப் பகிரும் வரை இங்குள்ள விலைகள் மதிப்பீடுகள்.</string>
+    <string name="note_demo">டெமோ எனக் குறித்த வரிகள் சோதனைக்கான விலைகள். அவற்றை நம்ப வேண்டாம்.</string>
+    <string name="sources">ஆதாரங்கள்</string>
 </resources>

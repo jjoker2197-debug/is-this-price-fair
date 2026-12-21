@@ -296,7 +296,9 @@ function result(s) {
     <span class="muted">${esc(t("bill_total", money(r.total_minor || 0, r.currency)))}</span>
     <div class="chips">${ORDER.filter((v) => counts[v]).map((v) => `<span class="chip" style="--vc:${vc(v)}"><span class="dot"></span>${counts[v]} · ${esc(t(VERDICT[v][1]))}</span>`).join("")}</div>
   </section>
-  ${r.prices_here === false ? `<section class="card note"><img src="img/ill_no_data.svg" alt=""><span>${esc(t("no_prices_place"))}</span></section>` : ""}
+  ${r.prices_here === false ? `<section class="card note"><img src="img/ill_no_data.svg" alt=""><span><b>${esc(t("be_first"))}</b><br>${esc(t("no_prices_place"))}</span></section>` : ""}
+  ${(r.basis_kinds || []).includes("demo") ? `<section class="card note"><span>${esc(t("note_demo"))}</span></section>` : ""}
+  ${(r.basis_kinds || []).includes("estimate") ? `<section class="card note"><span>${esc(t("note_estimate"))}</span></section>` : ""}
   ${r.flags?.length ? `<section class="card" style="border-color:rgba(253,93,93,.6)"><div class="sec" style="color:var(--coral)">${icon("help")}${esc(t("things_to_check"))}</div>
     ${r.flags.map((f) => `<span>•  ${esc(f.message)}</span>`).join("")}</section>` : ""}
   <h2 style="font-size:22px;margin-top:6px">${esc(t("line_by_line"))}</h2>
@@ -305,7 +307,7 @@ function result(s) {
     ${r.questions.map((q) => `<span>•  ${esc(q)}</span>`).join("")}</section>` : ""}
   ${r.negotiation_message ? `<section class="card" style="border-color:rgba(182,255,0,.35)"><div class="sec" style="color:var(--lime)">${icon("share")}${esc(t("message_title"))}</div>
     <div class="msg">${esc(r.negotiation_message)}</div><button class="btn" id="share">${icon("share")}${esc(t("share_message"))}</button></section>` : ""}
-  ${s.sent ? "" : `<button class="btn ghost" id="paid">${esc(t("paid_this"))}</button>`}
+  ${s.sent || !r.shareable_lines ? "" : `<button class="btn" id="paid">${icon("verified_user")}${esc(t("paid_share"))}</button>`}
   <button class="btn" id="again">${icon("photo_camera")}${esc(t("check_another"))}</button>
   <p class="muted small">${esc(r.disclaimer)}</p>`;
 
@@ -318,8 +320,19 @@ function result(s) {
   };
   const paid = $("#paid");
   if (paid) paid.onclick = async () => {
-    try { await api(`/v1/checks/${encodeURIComponent(r.check_id)}/outcome`, { paid_as_quoted: true }); paid.outerHTML = `<div class="card">${esc(t("thanks_outcome"))}</div>`; } catch { /* not important */ }
+    // The tap is the yes: this bill's prices are added for this place (no photo, no name, no location).
+    try { await api(`/v1/checks/${encodeURIComponent(r.check_id)}/outcome`, { paid_as_quoted: true, share: true, device_id: deviceId() }); s.sent = true; paid.outerHTML = `<div class="card">${esc(t("thanks_outcome"))}</div>`; } catch { /* not important */ }
   };
+}
+
+// What a fair range rests on: real posted prices (with links), an estimate, demo placeholders or shared bills.
+const BASIS = { real: ["basis_real", "lime"], estimate: ["basis_estimate", "orange"], demo: ["basis_demo", "coral"], local: ["basis_local", "lime"] };
+function basisTag(b) {
+  const k = b && BASIS[b.kind];
+  if (!k) return "";
+  const links = (b.sources || []).filter((x) => /^https:\/\//.test(x.url || ""))
+    .map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.source)}</a>`).join(" · ");
+  return `<span class="basis ${k[1]}">${esc(t(k[0]))}</span>${links ? `<span class="muted small srcs">${esc(t("sources"))}: ${links}</span>` : ""}`;
 }
 
 const lineCard = (cur) => (l) => {
@@ -331,7 +344,8 @@ const lineCard = (cur) => (l) => {
     range = `<div class="range"><div class="track"></div><div class="band" style="left:${pct(f.low)}%;width:${Math.max(1, pct(f.high) - pct(f.low))}%"></div>
       <div class="pin" style="left:${pct(l.unit_price_minor)}%"></div></div>
       <div class="ends"><span>${esc(money(f.low, cur))}</span><span>${esc(money(f.high, cur))}</span></div>
-      <span class="muted small">${esc(t("usual_price", money(f.low, cur), money(f.high, cur), t("conf_" + (l.confidence_label || "low"))))}</span>`;
+      <span class="muted small">${esc(t("usual_price", money(f.low, cur), money(f.high, cur), t("conf_" + (l.confidence_label || "low"))))}</span>
+      ${basisTag(l.basis)}`;
   } else if (!l.clarify_options?.length) range = `<span class="muted small">${esc(t("no_data_yet"))}</span>`;
   const charged = money(l.line_total_minor, cur);
   const qty = l.qty !== 1 ? t("charged_qty", charged, String(l.qty), money(l.unit_price_minor, cur)) : t("charged", charged);

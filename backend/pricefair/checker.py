@@ -124,6 +124,8 @@ def check_bill(conn: sqlite3.Connection, catalogue: Catalogue, explainer: Explai
     matched_any = had_prices = False  # did this place have any prices in this currency?
     seen: dict[tuple, int] = {}
     flags: list[dict] = []
+    basis_kinds: set[str] = set()
+    shareable = 0  # lines clear enough to add to the prices of this place
 
     matches = _match_lines(catalogue, bill, req.category, req.line_categories)
     for idx, line in enumerate(bill.lines):
@@ -188,7 +190,11 @@ def check_bill(conn: sqlite3.Connection, catalogue: Catalogue, explainer: Explai
                 entry["confidence_label"] = engine.confidence_label(score)
                 entry["fair"] = est.range.as_minor()
                 entry["verdict"] = verdict
-                entry["basis"] = {"local_points": est.local_n, "window_days": 180, "region_id": req.region_id}
+                entry["basis"] = {"local_points": est.local_n, "window_days": 180, "region_id": req.region_id,
+                                  # demo | real | estimate | local: what the range rests on, shown as a label
+                                  "kind": est.kind,
+                                  "sources": store.refs(conn, item.code, est.country) if est.kind in ("real", "estimate") else []}
+                basis_kinds.add(est.kind)
                 if verdict in ("slightly_high", "high", "very_high"):
                     # Measure overpayment against the most generous candidate, so it is never overstated.
                     generous_high = max(p[1].range.high for p in answered)
@@ -201,13 +207,17 @@ def check_bill(conn: sqlite3.Connection, catalogue: Catalogue, explainer: Explai
                     triggers.append("too_cheap")
             else:
                 entry["reason"] = "no_data"
-            if (req.contribute and contributor and not ambiguous and match.confidence >= CONTRIBUTE_MIN_CONFIDENCE
-                    and line.unit_price_minor > 0):
-                store.add_point(
-                    conn, item_code=item.code, region_id=req.region_id, price_minor=line.unit_price_minor,
-                    currency=req.currency, source_type="user_quote", quality_tier=req.quality_tier,
-                    contributor=contributor, check_id=check_id,
-                )
+            if not ambiguous and match.confidence >= CONTRIBUTE_MIN_CONFIDENCE and line.unit_price_minor > 0:
+                shareable += 1
+                if req.contribute and contributor:
+                    store.add_point(
+                        conn, item_code=item.code, region_id=req.region_id, price_minor=line.unit_price_minor,
+                        currency=req.currency, source_type="user_quote", quality_tier=req.quality_tier,
+                        contributor=contributor, check_id=check_id,
+                    )
+                else:  # kept two days, used only if the person taps "I paid this" and agrees to share
+                    store.add_pending(conn, check_id, item.code, req.quality_tier, req.region_id,
+                                      line.unit_price_minor, req.currency)
         if kind == "fee":
             triggers.append("fee")
         if entry["verdict"] == "unknown":
@@ -274,6 +284,9 @@ def check_bill(conn: sqlite3.Connection, catalogue: Catalogue, explainer: Explai
         "disclaimer": tr.t(lang, "disclaimer"),
         # False when the bill's items were recognised but this place has no prices yet in this currency.
         "prices_here": had_prices or not matched_any,
+        # What the bill's fair ranges rest on, for one label on the result: demo | real | estimate | local.
+        "basis_kinds": sorted(basis_kinds),
+        "shareable_lines": shareable,
     }
 
 

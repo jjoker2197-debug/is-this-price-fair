@@ -132,6 +132,15 @@
     "location_denied": "Lokasi mati. Cari tempat Anda saja.",
     "places_credit": "Tempat © kontributor OpenStreetMap",
     "no_prices_place": "Kami belum punya harga untuk tempat ini. Memberi tahu berapa yang Anda bayar membantu membangunnya.",
-    "verdict_pick": "Yang mana?"
+    "verdict_pick": "Yang mana?",
+    "basis_real": "Harga asli · diterbitkan online di India",
+    "basis_estimate": "Perkiraan · harga India × tingkat harga Bank Dunia",
+    "basis_demo": "Harga demo · dibuat untuk uji coba, bukan asli",
+    "basis_local": "Termasuk harga yang dibagikan orang di sekitar Anda",
+    "paid_share": "Saya membayar ini · bagikan harga ini (tanpa foto, tanpa nama)",
+    "be_first": "Jadilah yang pertama menambahkan harga di sini: setelah membayar, ketuk tombol di bawah.",
+    "note_estimate": "Harga di sini masih perkiraan sampai orang di sekitar Anda membagikan yang mereka bayar.",
+    "note_demo": "Baris bertanda demo memakai harga buatan untuk uji coba. Jangan mengandalkannya.",
+    "sources": "Sumber"
   }
 }

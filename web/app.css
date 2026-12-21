@@ -133,3 +133,8 @@ dialog h3 { margin-bottom: 12px; display: flex; justify-content: space-between; 
 #sheet small { display: block; margin-top: 10px; }
 .card.note { flex-direction: row; align-items: center; gap: 12px; border-color: rgba(255,190,93,.6); }
 .card.note img { width: 72px; height: 72px; flex: none; }
+
+/* what a fair range rests on */
+.basis { display: inline-block; align-self: flex-start; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid currentColor; }
+.basis.lime { color: var(--lime); } .basis.orange { color: var(--orange); } .basis.coral { color: var(--coral); }
+.srcs a { color: var(--soft); text-decoration: underline; }
