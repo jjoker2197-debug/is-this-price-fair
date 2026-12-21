@@ -92,3 +92,54 @@ def test_bad_place_ids_are_refused(client, bad):
 def test_country_endpoint(client):
     assert client.get("/v1/countries/in").json() == {"id": "geo:country:IN", "country_code": "IN", "currency": "INR"}
     assert client.get("/v1/countries/zz").status_code == 404
+
+
+class RefusedSearch(places.PlaceSearch):
+    """Photon refuses (as it does from some cloud hosts); the backup answers like Nominatim."""
+
+    def __init__(self):
+        super().__init__()
+        self.backup_calls = []
+
+    def fetch(self, path, params):
+        raise places.PlaceSearchUnavailable("Connection refused")
+
+    def fetch_backup(self, path, params):
+        self.backup_calls.append((path, params))
+        if path == "/reverse":
+            return {"category": "place", "type": "village", "addresstype": "village", "name": "Tungarli",
+                    "address": {"village": "Tungarli", "county": "Mawal Subdistrict", "state_district": "Pune District",
+                                "state": "Maharashtra", "country": "India", "country_code": "in"}}
+        if params.get("featureType") == "country":
+            return []
+        return [
+            {"category": "place", "type": "village", "addresstype": "village", "name": "Andheri",
+             "address": {"village": "Andheri", "county": "Sangrur Tahsil", "state_district": "Sangrur",
+                         "state": "Punjab", "postcode": "148001", "country": "India", "country_code": "in"}},
+            {"category": "place", "type": "suburb", "addresstype": "suburb", "name": "Andheri West",
+             "address": {"suburb": "Andheri West", "city": "Mumbai", "state_district": "Mumbai Suburban District",
+                         "state": "Maharashtra", "country": "India", "country_code": "in"}},
+            {"category": "boundary", "type": "administrative", "addresstype": "state", "name": "Punjab",
+             "address": {"state": "Punjab", "country": "India", "country_code": "in"}},
+        ]
+
+
+def test_backup_search_gives_the_same_places_when_photon_refuses():
+    search = RefusedSearch()
+    found = search.search("Andheri")
+    assert found[0]["id"] == "geo:village:IN|Punjab|Sangrur Tahsil|Andheri"
+    assert found[1]["id"] == "geo:suburb:IN|Maharashtra|Mumbai Suburban District|Mumbai|Andheri West"
+    assert found[2]["id"] == "geo:state:IN|Punjab"
+    assert search.search("andheri") == found and len(search.backup_calls) == 2  # cached
+
+
+def test_backup_reverse_finds_the_village():
+    place = RefusedSearch().reverse(18.7512, 73.4071)
+    assert place["name"] == "Tungarli" and place["label"] == "Mawal Subdistrict, Maharashtra, India"
+
+
+def test_backup_is_not_asked_for_two_letters():
+    search = RefusedSearch()
+    with pytest.raises(places.PlaceSearchUnavailable):
+        search.search("An")
+    assert search.backup_calls == []

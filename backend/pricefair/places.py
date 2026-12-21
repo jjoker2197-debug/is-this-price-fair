@@ -26,6 +26,10 @@ from . import store
 
 log = logging.getLogger("pricefair.places")
 PHOTON = "https://photon.komoot.io"
+# Backup when Photon refuses us (it blocks some cloud hosts). Its rules: at most one request a second, a real
+# User-Agent, cache the answers. https://operations.osmfoundation.org/policies/nominatim/
+NOMINATIM = "https://nominatim.openstreetmap.org"
+NOMINATIM_GAP = 1.1  # seconds between requests
 USER_AGENT = "IsThisPriceFair/0.2 (+https://github.com/jjoker2197-debug/is-this-price-fair)"
 PHOTON_LANGS = {"en", "de", "fr"}  # other languages get the local name of each place
 
@@ -129,6 +133,24 @@ def _place(kind: str, cc: str, parts: list[str], name: str, country: str) -> dic
     }
 
 
+def nominatim_props(result: dict) -> dict:
+    """A Nominatim answer in Photon's shape, so both go through the same code."""
+    address = result.get("address") or {}
+    kind = result.get("addresstype") or result.get("type")
+    return {
+        "countrycode": address.get("country_code"),
+        "osm_key": "place" if result.get("category") in ("place", "boundary") else result.get("category"),
+        "osm_value": kind,
+        "name": result.get("name"),
+        "country": address.get("country"),
+        "state": address.get("state") or address.get("province") or address.get("region"),
+        "county": address.get("county") or address.get("state_district") or address.get("district"),
+        "city": address.get("city") or address.get("town"),
+        "locality": address.get("village") or address.get("suburb") or address.get("hamlet"),
+        "district": address.get("city_district"),
+    }
+
+
 def from_reverse(props: dict) -> dict | None:
     """The town or village around a point: Photon's reverse answer is the nearest object, often a building."""
     cc = str(props.get("countrycode") or "").upper()
@@ -183,6 +205,8 @@ class PlaceSearch:
         self.ttl, self.max = ttl_seconds, max_entries
         self._cache: OrderedDict[str, tuple[float, list[dict]]] = OrderedDict()
         self._lock = threading.Lock()
+        self._backup_lock = threading.Lock()
+        self._backup_last = 0.0
 
     def fetch(self, path: str, params: dict) -> dict:
         try:
@@ -192,6 +216,23 @@ class PlaceSearch:
         except (httpx.HTTPError, ValueError) as exc:
             log.warning("place search failed: %s %s", type(exc).__name__, exc)
             raise PlaceSearchUnavailable(str(exc)) from exc
+
+    def fetch_backup(self, path: str, params: dict) -> list | dict:
+        """Nominatim, never more than one request a second from this server."""
+        with self._backup_lock:
+            wait = self._backup_last + NOMINATIM_GAP - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            try:
+                r = httpx.get(NOMINATIM + path, params={**params, "format": "jsonv2"}, timeout=8.0,
+                              headers={"User-Agent": USER_AGENT})
+                r.raise_for_status()
+                return r.json()
+            except (httpx.HTTPError, ValueError) as exc:
+                log.warning("backup place search failed: %s %s", type(exc).__name__, exc)
+                raise PlaceSearchUnavailable(str(exc)) from exc
+            finally:
+                self._backup_last = time.monotonic()
 
     def _cached(self, key: str, make):
         now = time.monotonic()
@@ -213,10 +254,21 @@ class PlaceSearch:
         photon_lang = lang if lang in PHOTON_LANGS else "default"
 
         def make():
-            data = self.fetch("/api/", {"q": query, "limit": 20, "osm_tag": "place", "lang": photon_lang})
+            try:
+                data = self.fetch("/api/", {"q": query, "limit": 20, "osm_tag": "place", "lang": photon_lang})
+                found = [feature.get("properties") or {} for feature in data.get("features", [])]
+            except PlaceSearchUnavailable:
+                if len(query) < 3:
+                    raise
+                # Its "settlement" filter leaves out countries, so countries are a second, small question.
+                common = {"q": query, "addressdetails": 1, "accept-language": lang}
+                answer = self.fetch_backup("/search", {**common, "limit": 2, "featureType": "country"})
+                answer = list(answer) + list(self.fetch_backup("/search", {**common, "limit": 15,
+                                                                            "featureType": "settlement"}))
+                found = [nominatim_props(r) for r in answer if isinstance(r, dict)]
             out, seen = [], set()
-            for feature in data.get("features", []):
-                place = from_photon(feature.get("properties") or {})
+            for props in found:
+                place = from_photon(props)
                 if place and place["id"] not in seen:
                     seen.add(place["id"])
                     out.append(place)
@@ -228,9 +280,15 @@ class PlaceSearch:
         lat, lon = round(lat, 2), round(lon, 2)  # about 1 km: enough to find the town, not the house
 
         def make():
-            data = self.fetch("/reverse", {"lat": lat, "lon": lon, "limit": 1})
-            for feature in data.get("features", []):
-                place = from_reverse(feature.get("properties") or {})
+            try:
+                data = self.fetch("/reverse", {"lat": lat, "lon": lon, "limit": 1})
+                found = [feature.get("properties") or {} for feature in data.get("features", [])]
+            except PlaceSearchUnavailable:
+                answer = self.fetch_backup("/reverse", {"lat": lat, "lon": lon, "zoom": 14, "addressdetails": 1,
+                                                        "accept-language": "en"})
+                found = [nominatim_props(answer)] if isinstance(answer, dict) and answer.get("address") else []
+            for props in found:
+                place = from_reverse(props)
                 if place:
                     return [place]
             return []
