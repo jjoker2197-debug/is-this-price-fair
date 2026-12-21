@@ -21,9 +21,11 @@ DEMO_REGIONS = [
     ("demo-state", "Demo State", "demo-country", 1.0),
     ("demo-city", "Demo City", "demo-state", 1.1),
     ("demo-village", "Demo Village", "demo-state", 0.85),
+    # India as a whole: every Indian state, district, city and village borrows from here (see places.py).
+    ("geo:in", "IN", None, 1.0),
 ]
 # How many demo points each region gets per item: a covered state, a growing city, a thin village.
-POINTS_PER_REGION = {"demo-state": 25, "demo-city": 12, "demo-village": 2}
+POINTS_PER_REGION = {"demo-state": 25, "demo-city": 12, "demo-village": 2, "geo:in": 25}
 
 
 def seed_demo(conn, base_prices_csv: Path, currency: str = "INR", today: date | None = None, rng_seed: int = 42) -> int:
@@ -37,7 +39,7 @@ def seed_demo(conn, base_prices_csv: Path, currency: str = "INR", today: date | 
         for row in csv.DictReader(f):
             base_minor = float(row["base_price_major"]) * 100
             for region_id, n in POINTS_PER_REGION.items():
-                level = adjust_of[region_id] * (adjust_of["demo-state"] if region_id != "demo-state" else 1.0)
+                level = adjust_of[region_id] * (adjust_of["demo-state"] if region_id.startswith("demo-") and region_id != "demo-state" else 1.0)
                 for _ in range(n):
                     price = base_minor * level * math.exp(rnd.gauss(0, 0.18))  # about +/-18% spread
                     store.add_point(

@@ -75,4 +75,13 @@
     <string name="review_title">பில்லில் இதுதான் உள்ளதா? தவறு இருந்தால் திருத்தி, பிறகு சரிபார்க்கவும்.</string>
     <string name="recent_checks">சமீபத்திய சரிபார்ப்புகள்</string>
     <string name="waking">விலை சர்வர் இயங்கத் தொடங்குகிறது. சிறிது நேரத்திற்குப் பின் முதல் சரிபார்ப்புக்கு ஒரு நிமிடம் வரை ஆகலாம்…</string>
+    <string name="place_search_hint">நாடு, மாநிலம், நகரம் அல்லது கிராமத்தைத் தேடுங்கள்</string>
+    <string name="use_my_location">என் இருப்பிடத்தைப் பயன்படுத்து</string>
+    <string name="finding_location">நீங்கள் இருக்கும் இடத்தைக் கண்டறிகிறோம்…</string>
+    <string name="place_none">இடம் எதுவும் கிடைக்கவில்லை. வேறு எழுத்துக்கூட்டலில் முயலுங்கள்.</string>
+    <string name="place_unavailable">இடத் தேடல் இப்போது வேலை செய்யவில்லை. சிறிது நேரம் கழித்து முயலுங்கள்.</string>
+    <string name="location_denied">இருப்பிடம் அணைக்கப்பட்டுள்ளது. உங்கள் இடத்தைத் தேடித் தேர்ந்தெடுங்கள்.</string>
+    <string name="places_credit">இடங்கள் © OpenStreetMap பங்களிப்பாளர்கள்</string>
+    <string name="no_prices_place">இந்த இடத்திற்கான விலைகள் இன்னும் எங்களிடம் இல்லை. நீங்கள் செலுத்தியதைச் சொன்னால் விலைகள் உருவாகும்.</string>
+    <string name="verdict_pick">எது?</string>
 </resources>

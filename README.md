@@ -27,6 +27,10 @@ tools/     Generators for Android strings, web translations, web icons and graph
 - **iPhone:** open the web app in Safari, tap Share, then *Add to Home Screen*. It opens full screen like an app.
 - **Data:** the free server keeps its database in `/tmp`, so it starts again from the demo prices after each
   restart. Before collecting real prices, move to a database that persists (see section 5).
+- **Places:** people search any country, state, district, city, town or village, or tap "Use my location".
+  The server asks Photon (free OpenStreetMap search, `backend/pricefair/places.py`) and caches answers; the phone's
+  position is rounded to about 1 km and never stored. A place with no bills borrows prices from its district,
+  state and country. Demo prices exist for India only; other countries show "no prices for this place yet".
 - **Licences:** illustrations from unDraw (free, no attribution needed), icons from Material Symbols (Apache 2.0),
   font Plus Jakarta Sans (SIL OFL). See `design/illustrations/CREDITS.md`.
 

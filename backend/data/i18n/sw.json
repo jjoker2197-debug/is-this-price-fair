@@ -123,6 +123,15 @@
     "overpay_big": "Huenda unalipa takriban %1$s zaidi",
     "review_title": "Je, hiki ndicho kilichoandikwa kwenye bili? Rekebisha kosa lolote, kisha angalia.",
     "recent_checks": "Ukaguzi wa hivi karibuni",
-    "waking": "Inaamsha seva ya bei. Ukaguzi wa kwanza baada ya muda bila matumizi unaweza kuchukua hadi dakika moja…"
+    "waking": "Inaamsha seva ya bei. Ukaguzi wa kwanza baada ya muda bila matumizi unaweza kuchukua hadi dakika moja…",
+    "place_search_hint": "Tafuta nchi, mkoa, mji au kijiji",
+    "use_my_location": "Tumia mahali nilipo",
+    "finding_location": "Inatafuta ulipo…",
+    "place_none": "Hakuna mahali palipopatikana. Jaribu tahajia nyingine.",
+    "place_unavailable": "Utafutaji wa mahali haufanyi kazi sasa. Jaribu tena baadaye.",
+    "location_denied": "Mahali pamezimwa. Tafuta mahali pako badala yake.",
+    "places_credit": "Mahali © wachangiaji wa OpenStreetMap",
+    "no_prices_place": "Bado hatuna bei za mahali hapa. Kutuambia ulicholipa husaidia kuzijenga.",
+    "verdict_pick": "Ipi?"
   }
 }

@@ -75,4 +75,13 @@
     <string name="review_title">Je, hiki ndicho kilichoandikwa kwenye bili? Rekebisha kosa lolote, kisha angalia.</string>
     <string name="recent_checks">Ukaguzi wa hivi karibuni</string>
     <string name="waking">Inaamsha seva ya bei. Ukaguzi wa kwanza baada ya muda bila matumizi unaweza kuchukua hadi dakika moja…</string>
+    <string name="place_search_hint">Tafuta nchi, mkoa, mji au kijiji</string>
+    <string name="use_my_location">Tumia mahali nilipo</string>
+    <string name="finding_location">Inatafuta ulipo…</string>
+    <string name="place_none">Hakuna mahali palipopatikana. Jaribu tahajia nyingine.</string>
+    <string name="place_unavailable">Utafutaji wa mahali haufanyi kazi sasa. Jaribu tena baadaye.</string>
+    <string name="location_denied">Mahali pamezimwa. Tafuta mahali pako badala yake.</string>
+    <string name="places_credit">Mahali © wachangiaji wa OpenStreetMap</string>
+    <string name="no_prices_place">Bado hatuna bei za mahali hapa. Kutuambia ulicholipa husaidia kuzijenga.</string>
+    <string name="verdict_pick">Ipi?</string>
 </resources>

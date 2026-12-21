@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Only the internet permission. No camera permission is needed: the system camera app takes
-         the photo (ActivityResultContracts.TakePicture). No location, contacts or storage access. -->
+    <!-- No camera permission is needed: the system camera app takes the photo
+         (ActivityResultContracts.TakePicture). No contacts or storage access. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Only when the person taps "Use my location": the rough position (about 1 km) finds their town
+         or village. It is asked for at that moment, rounded before it leaves the phone, and never stored. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:allowBackup="false"

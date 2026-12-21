@@ -75,4 +75,13 @@
     <string name="review_title">É isso que diz a conta? Corrija qualquer erro e depois verifique.</string>
     <string name="recent_checks">Verificações recentes</string>
     <string name="waking">Acordando o servidor de preços. A primeira verificação depois de um tempo parado pode levar até um minuto…</string>
+    <string name="place_search_hint">Pesquise país, estado, cidade ou vila</string>
+    <string name="use_my_location">Usar minha localização</string>
+    <string name="finding_location">Procurando onde você está…</string>
+    <string name="place_none">Nenhum lugar encontrado. Tente outra grafia.</string>
+    <string name="place_unavailable">A busca de lugares não está funcionando agora. Tente novamente em breve.</string>
+    <string name="location_denied">A localização está desligada. Pesquise o seu lugar.</string>
+    <string name="places_credit">Lugares © colaboradores do OpenStreetMap</string>
+    <string name="no_prices_place">Ainda não temos preços para este lugar. Contar quanto você pagou ajuda a criá-los.</string>
+    <string name="verdict_pick">Qual é?</string>
 </resources>

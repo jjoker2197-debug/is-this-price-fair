@@ -148,3 +148,73 @@ FARM-PU-004,farm,pump,Pump repair,job,labour,provider
 FARM-PU-005,farm,pump,Pump starter panel repair,job,labour,provider
 VEH-CAR-026,vehicle,car,Car AC service,job,labour,provider
 VEH-CAR-027,vehicle,car,Car wash,job,fee,provider
+HLT-CL-001,health,clinic,Doctor consultation fee,visit,labour,provider
+HLT-CL-002,health,clinic,Specialist consultation fee,visit,labour,provider
+HLT-CL-003,health,clinic,Injection charge,piece,labour,provider
+HLT-CL-004,health,clinic,Wound dressing,job,labour,provider
+HLT-CL-005,health,clinic,Physiotherapy session,visit,labour,provider
+HLT-LB-001,health,lab,Complete blood count (CBC),test,labour,provider
+HLT-LB-002,health,lab,Blood sugar test,test,labour,provider
+HLT-LB-003,health,lab,HbA1c test,test,labour,provider
+HLT-LB-004,health,lab,Thyroid profile (T3 T4 TSH),test,labour,provider
+HLT-LB-005,health,lab,Lipid profile,test,labour,provider
+HLT-LB-006,health,lab,Liver function test (LFT),test,labour,provider
+HLT-LB-007,health,lab,Kidney function test (KFT),test,labour,provider
+HLT-LB-008,health,lab,Urine routine test,test,labour,provider
+HLT-LB-009,health,lab,Vitamin D test,test,labour,provider
+HLT-LB-010,health,lab,Vitamin B12 test,test,labour,provider
+HLT-IM-001,health,imaging,X-ray,test,labour,provider
+HLT-IM-002,health,imaging,Ultrasound (sonography),test,labour,provider
+HLT-IM-003,health,imaging,ECG,test,labour,provider
+HLT-IM-004,health,imaging,CT scan,test,labour,provider
+HLT-IM-005,health,imaging,MRI scan,test,labour,provider
+HLT-DN-001,health,dental,Dental cleaning and scaling,job,labour,provider
+HLT-DN-002,health,dental,Tooth filling,piece,labour,provider
+HLT-DN-003,health,dental,Root canal treatment,piece,labour,provider
+HLT-DN-004,health,dental,Tooth extraction,piece,labour,provider
+HLT-DN-005,health,dental,Dental crown (cap),piece,part,Q1-Q5
+HLT-EY-001,health,eye,Eye test,test,labour,provider
+HLT-EY-002,health,eye,Spectacle frame,piece,part,Q1-Q5
+HLT-EY-003,health,eye,Spectacle lenses (pair),set,part,Q1-Q5
+PER-SA-001,personal,salon,Haircut (men),job,labour,provider
+PER-SA-002,personal,salon,Haircut (women),job,labour,provider
+PER-SA-003,personal,salon,Shave or beard trim,job,labour,provider
+PER-SA-004,personal,salon,Facial,job,labour,provider
+PER-SA-005,personal,salon,Hair colour,job,labour,provider
+PER-SA-006,personal,salon,Waxing,job,labour,provider
+PER-SA-007,personal,salon,Threading,job,labour,provider
+PER-SA-008,personal,salon,Manicure,job,labour,provider
+PER-SA-009,personal,salon,Pedicure,job,labour,provider
+PER-SA-010,personal,salon,Head massage,job,labour,provider
+PER-SA-011,personal,salon,Hair spa,job,labour,provider
+PER-TA-001,personal,tailoring,Blouse stitching,piece,labour,provider
+PER-TA-002,personal,tailoring,Shirt stitching,piece,labour,provider
+PER-TA-003,personal,tailoring,Pant stitching,piece,labour,provider
+PER-TA-004,personal,tailoring,Suit or salwar kameez stitching,piece,labour,provider
+PER-TA-005,personal,tailoring,Clothes alteration,piece,labour,provider
+PER-LA-001,personal,laundry,Dry cleaning (per piece),piece,labour,provider
+PER-LA-002,personal,laundry,Suit dry cleaning,piece,labour,provider
+PER-LA-003,personal,laundry,Ironing (per piece),piece,labour,provider
+PER-LA-004,personal,laundry,Laundry wash and fold (per kg),kg,labour,provider
+HOM-CL-001,home,cleaning,Full home deep cleaning,job,labour,provider
+HOM-CL-002,home,cleaning,Bathroom cleaning,piece,labour,provider
+HOM-CL-003,home,cleaning,Sofa cleaning,job,labour,provider
+HOM-CL-004,home,cleaning,Kitchen cleaning,job,labour,provider
+HOM-MV-001,home,moving,Packers and movers (local),job,labour,provider
+HOM-MV-002,home,moving,Loading and unloading,job,labour,provider
+HOM-PL-010,home,plumbing,Plumber visit charge,visit,labour,provider
+HOM-EL-012,home,electrical,Electrician visit charge,visit,labour,provider
+HOM-CA-006,home,carpentry,Carpenter labour (per day),day,labour,provider
+HOM-PA-006,home,painting,Painter labour (per day),day,labour,provider
+APP-TV-001,appliance,tv,TV repair,job,labour,provider
+APP-TV-002,appliance,tv,TV wall mounting,job,labour,provider
+APP-TV-003,appliance,tv,TV backlight repair,job,labour,provider
+APP-MW-001,appliance,microwave,Microwave repair,job,labour,provider
+APP-CH-001,appliance,chimney,Kitchen chimney cleaning,job,labour,provider
+APP-CH-002,appliance,chimney,Kitchen chimney installation,job,labour,provider
+APP-IN-001,appliance,inverter,Inverter repair,job,labour,provider
+APP-GY-004,appliance,water_heater,Geyser repair,job,labour,provider
+ELE-PH-010,electronics,phone,Tempered glass screen guard,piece,part,Q1-Q4
+ELE-PH-011,electronics,phone,Phone cover,piece,part,Q1-Q4
+ELE-PH-012,electronics,phone,Camera lens glass replacement,job,labour,provider
+VEH-2W-028,vehicle,two_wheeler,Chain cleaning and lubrication,job,labour,provider

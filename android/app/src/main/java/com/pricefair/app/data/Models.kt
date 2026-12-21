@@ -5,6 +5,13 @@ import org.json.JSONObject
 
 data class Region(val id: String, val name: String, val parentId: String?)
 
+/** A country, state, district, city, town or village anywhere. [id] carries its whole chain (see the server's places.py). */
+data class Place(val id: String, val name: String, val label: String, val currency: String)
+
+fun parsePlace(o: JSONObject) = Place(o.getString("id"), o.getString("name"), o.optString("label"), o.optString("currency", "USD"))
+
+fun parsePlaces(json: String): List<Place> = JSONArray(json).let { a -> (0 until a.length()).map { parsePlace(a.getJSONObject(it)) } }
+
 /** One tap answers an unclear line: the bill is checked again as this kind of item. */
 data class ClarifyOption(val label: String, val category: String)
 
@@ -44,6 +51,8 @@ data class CheckResult(
     val questions: List<String>,
     val negotiationMessage: String?,
     val disclaimer: String,
+    /** False when the bill's items were recognised but this place has no prices yet. */
+    val pricesHere: Boolean = true,
 )
 
 data class CheckInput(
@@ -127,5 +136,6 @@ fun parseCheckResult(json: String): CheckResult {
         questions = o.optJSONArray("questions")?.strings() ?: emptyList(),
         negotiationMessage = o.str("negotiation_message"),
         disclaimer = o.optString("disclaimer"),
+        pricesHere = o.optBoolean("prices_here", true),
     )
 }

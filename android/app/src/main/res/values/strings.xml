@@ -75,4 +75,13 @@
     <string name="review_title">Is this what the bill says? Fix any mistake, then check.</string>
     <string name="recent_checks">Recent checks</string>
     <string name="waking">Waking up the price server. The first check after a quiet spell can take up to a minute…</string>
+    <string name="place_search_hint">Search country, state, city or village</string>
+    <string name="use_my_location">Use my location</string>
+    <string name="finding_location">Finding where you are…</string>
+    <string name="place_none">No places found. Try another spelling.</string>
+    <string name="place_unavailable">Place search isn\'t working right now. Try again soon.</string>
+    <string name="location_denied">Location is off. Search for your place instead.</string>
+    <string name="places_credit">Places © OpenStreetMap contributors</string>
+    <string name="no_prices_place">We don\'t have prices for this place yet. Telling us what you paid helps build them.</string>
+    <string name="verdict_pick">Which one?</string>
 </resources>

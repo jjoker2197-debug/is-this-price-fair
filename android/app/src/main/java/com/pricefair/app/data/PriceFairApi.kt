@@ -5,6 +5,8 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.URLEncoder
+import java.util.Locale
 
 class ApiException(val code: Int, message: String) : Exception(message)
 
@@ -13,6 +15,18 @@ class PriceFairApi(@Volatile var baseUrl: String) {
 
     suspend fun regions(): List<Region> = withContext(Dispatchers.IO) {
         parseRegions(request("GET", "/v1/regions"))
+    }
+
+    /** Countries, states, districts, cities, towns and villages anywhere in the world. */
+    suspend fun searchPlaces(query: String, language: String): List<Place> = withContext(Dispatchers.IO) {
+        val q = URLEncoder.encode(query, "UTF-8")
+        val lang = URLEncoder.encode(language, "UTF-8")
+        parsePlaces(request("GET", "/v1/places?q=$q&lang=$lang"))
+    }
+
+    /** The town or village around a point. The point is rounded to about 1 km before it is sent. */
+    suspend fun placeNear(latitude: Double, longitude: Double): Place = withContext(Dispatchers.IO) {
+        parsePlace(JSONObject(request("GET", String.format(Locale.US, "/v1/places/near?lat=%.2f&lon=%.2f", latitude, longitude))))
     }
 
     /** The server's answer as JSON text, so it can also be kept in the phone's history. */

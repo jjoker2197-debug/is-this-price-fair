@@ -122,3 +122,14 @@ dialog h3 { margin-bottom: 12px; display: flex; justify-content: space-between; 
 .opt { border: 0; border-radius: 16px; background: var(--card); padding: 14px 16px; text-align: start; font-weight: 600; cursor: pointer; }
 .opt.on { background: var(--lime); color: var(--bg); }
 [dir="rtl"] .range { transform: scaleX(-1); }
+
+/* where are you? */
+#sheet .field { margin-bottom: 10px; }
+#sheet #here { margin-bottom: 10px; }
+#placeMsg { margin: 0 4px 10px; color: var(--orange); }
+.opt.place { display: flex; flex-direction: column; gap: 2px; }
+.opt.place span { font-weight: 400; font-size: 13px; color: var(--muted); }
+.opt.place.on span { color: rgba(8,8,14,.75); }
+#sheet small { display: block; margin-top: 10px; }
+.card.note { flex-direction: row; align-items: center; gap: 12px; border-color: rgba(255,190,93,.6); }
+.card.note img { width: 72px; height: 72px; flex: none; }

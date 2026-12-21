@@ -2,7 +2,9 @@
 
 package com.pricefair.app.ui
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.text.format.DateUtils
 import androidx.activity.compose.BackHandler
@@ -28,6 +30,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -81,6 +84,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.core.content.ContextCompat
+import com.pricefair.app.data.Place
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -362,7 +369,6 @@ private fun HomeScreen(state: UiState, vm: CheckViewModel) {
     var pendingPhoto by rememberSaveable { mutableStateOf<Uri?>(null) }
     var typed by rememberSaveable { mutableStateOf("") }
     var typing by rememberSaveable { mutableStateOf(false) }
-    var regionMenuOpen by remember { mutableStateOf(false) }
     var billLanguageDialog by remember { mutableStateOf(false) }
     var currencyDialog by remember { mutableStateOf(false) }
 
@@ -384,6 +390,7 @@ private fun HomeScreen(state: UiState, vm: CheckViewModel) {
     if (currencyDialog) {
         CurrencyDialog(state.currency, onDone = { vm.setCurrency(it); currencyDialog = false }, onDismiss = { currencyDialog = false })
     }
+    if (state.placePicker.open) PlaceDialog(state, vm)
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp).padding(bottom = 24.dp),
@@ -430,15 +437,7 @@ private fun HomeScreen(state: UiState, vm: CheckViewModel) {
 
         // Where, which language, which money.
         AppCard(padding = 6.dp) {
-            Box {
-                val regionName = state.regions.firstOrNull { it.id == state.regionId }?.name ?: state.regionId
-                SettingRow(R.drawable.ic_location, stringResource(R.string.where_are_you), regionName) { regionMenuOpen = true }
-                DropdownMenu(expanded = regionMenuOpen, onDismissRequest = { regionMenuOpen = false }) {
-                    state.regions.forEach { region ->
-                        DropdownMenuItem(text = { Text(region.name) }, onClick = { vm.setRegion(region.id); regionMenuOpen = false })
-                    }
-                }
-            }
+            SettingRow(R.drawable.ic_location, stringResource(R.string.where_are_you), state.place.name) { vm.openPlacePicker() }
             HorizontalDivider(color = Palette.Card, modifier = Modifier.padding(horizontal = 12.dp))
             SettingRow(R.drawable.ic_language, stringResource(R.string.bill_language), state.billLanguage.nativeName) { billLanguageDialog = true }
             HorizontalDivider(color = Palette.Card, modifier = Modifier.padding(horizontal = 12.dp))
@@ -563,6 +562,86 @@ private fun CurrencyDialog(current: String, onDone: (String) -> Unit, onDismiss:
         },
         dismissButton = { IconButton(onClick = onDismiss) { Icon(painterResource(R.drawable.ic_close), null, tint = Palette.Muted) } },
     )
+}
+
+// ------------------------------------------------------------------ where are you?
+
+@Composable
+private fun PlaceDialog(state: UiState, vm: CheckViewModel) {
+    val context = LocalContext.current
+    val askLocation = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) vm.useMyLocation() else vm.locationDenied()
+    }
+    Dialog(onDismissRequest = vm::closePlacePicker, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        PlacePickerSheet(
+            picker = state.placePicker, current = state.place,
+            onQuery = vm::searchPlaces, onPick = vm::pickPlace, onClose = vm::closePlacePicker,
+            onLocate = {
+                val allowed = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) ==
+                    PackageManager.PERMISSION_GRANTED
+                if (allowed) vm.useMyLocation() else askLocation.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+            },
+        )
+    }
+}
+
+/** Search any country, state, district, city, town or village, or use the phone's rough location. */
+@Composable
+internal fun PlacePickerSheet(
+    picker: PlacePicker, current: Place,
+    onQuery: (String) -> Unit, onPick: (Place) -> Unit, onClose: () -> Unit, onLocate: () -> Unit,
+) {
+    Surface(Modifier.fillMaxWidth().fillMaxHeight(0.9f).padding(12.dp), shape = RoundedCornerShape(28.dp), color = Palette.CardSunken) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconBubble(R.drawable.ic_location)
+                Spacer(Modifier.width(12.dp))
+                Text(stringResource(R.string.where_are_you), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                IconButton(onClick = onClose) { Icon(painterResource(R.drawable.ic_close), null, tint = Palette.Muted) }
+            }
+            OutlinedTextField(
+                value = picker.query, onValueChange = onQuery, singleLine = true, shape = CircleShape, colors = fieldColors(),
+                placeholder = { Text(stringResource(R.string.place_search_hint), color = Palette.Muted) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            OutlinePill(stringResource(if (picker.locating) R.string.finding_location else R.string.use_my_location),
+                icon = R.drawable.ic_location, modifier = Modifier.fillMaxWidth(), onClick = { if (!picker.locating) onLocate() })
+            if (picker.busy || picker.locating) {
+                LinearProgressIndicator(Modifier.fillMaxWidth().clip(CircleShape), color = Palette.Lime, trackColor = Palette.Card)
+            }
+            val problem = when (picker.problem) {
+                PlaceProblem.NOT_FOUND -> R.string.place_none
+                PlaceProblem.UNAVAILABLE -> R.string.place_unavailable
+                PlaceProblem.LOCATION_OFF -> R.string.location_denied
+                PlaceProblem.NONE -> null
+            }
+            if (problem != null) Text(stringResource(problem), color = Palette.Orange, style = MaterialTheme.typography.bodyMedium)
+            val shown = if (picker.query.trim().length < 2) listOf(current) else picker.results
+            LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(shown, key = { it.id }) { place -> PlaceRow(place, selected = place.id == current.id) { onPick(place) } }
+            }
+            Text(stringResource(R.string.places_credit), style = MaterialTheme.typography.bodySmall, color = Palette.Muted)
+        }
+    }
+}
+
+@Composable
+private fun PlaceRow(place: Place, selected: Boolean, onClick: () -> Unit) {
+    val fg = if (selected) Palette.Background else Palette.White
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(if (selected) Palette.Lime else Palette.Card)
+            .clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(place.name, color = fg, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyLarge)
+            if (place.label.isNotBlank()) {
+                Text(place.label, color = if (selected) Palette.Background.copy(alpha = 0.75f) else Palette.Muted,
+                    style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        if (selected) Icon(painterResource(R.drawable.ic_check), null, Modifier.size(22.dp), tint = Palette.Background)
+    }
 }
 
 // ------------------------------------------------------------------ language pickers
@@ -751,7 +830,7 @@ private fun FailedScreen(screen: Screen.Failed, vm: CheckViewModel) {
 
 // ------------------------------------------------------------------ result
 
-private val VERDICT_ORDER = listOf("very_high", "high", "slightly_high", "fair", "too_cheap", "unknown")
+private val VERDICT_ORDER = listOf("very_high", "high", "slightly_high", "fair", "too_cheap", "pick", "unknown")
 
 @Composable
 private fun ResultScreen(screen: Screen.Result, vm: CheckViewModel) {
@@ -764,6 +843,18 @@ private fun ResultScreen(screen: Screen.Result, vm: CheckViewModel) {
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item { VerdictCard(result) }
+
+        if (!result.pricesHere) {
+            item {
+                AppCard(border = Palette.Orange.copy(alpha = 0.6f)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Illustration("ill_no_data", Modifier.size(72.dp))
+                        Spacer(Modifier.width(12.dp))
+                        Text(stringResource(R.string.no_prices_place), style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+        }
 
         if (result.flags.isNotEmpty()) {
             item {
@@ -845,7 +936,7 @@ private fun VerdictCard(result: CheckResult) {
             Text(result.summary, style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.bill_total, money(result.totalMinor, result.currency)), style = MutedText)
             // How the lines came out, at a glance.
-            val counts = result.lines.groupingBy { it.verdict }.eachCount()
+            val counts = result.lines.groupingBy { it.shownVerdict }.eachCount()
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 VERDICT_ORDER.filter { (counts[it] ?: 0) > 0 }.forEach { v ->
                     Row(Modifier.background(Palette.Background, CircleShape).padding(horizontal = 12.dp, vertical = 7.dp),
@@ -873,7 +964,7 @@ private fun LineCard(line: LineResult, currency: String, onAnswer: (Int, String)
                 }
             }
             Spacer(Modifier.width(8.dp))
-            VerdictPill(line.verdict)
+            VerdictPill(line.shownVerdict)
         }
         val charged = money(line.lineTotalMinor, currency)
         Text(
@@ -955,3 +1046,6 @@ private fun RangeBar(low: Long, high: Long, paid: Long, dotColor: Color) {
 }
 
 private fun formatQty(q: Double): String = if (q % 1.0 == 0.0) q.toLong().toString() else q.toString()
+
+/** A line waiting for the person's answer ("bike or car?") shows "Which one?", not "not enough data". */
+private val LineResult.shownVerdict: String get() = if (verdict == "unknown" && reason == "ambiguous") "pick" else verdict

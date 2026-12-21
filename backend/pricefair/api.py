@@ -15,6 +15,7 @@ from . import engine, store
 from .checker import CheckRequest, check_bill
 from .explain import Explainer
 from .i18n import Translations
+from .places import CURRENCY, PlaceSearch, PlaceSearchUnavailable, ensure_area, make_id
 from .seed import seed_demo
 from .taxonomy import Catalogue, subcategory_hints
 
@@ -30,7 +31,7 @@ class StructuredLine(BaseModel):
 
 
 class CheckIn(BaseModel):
-    region_id: str = Field(min_length=1, max_length=64)
+    region_id: str = Field(min_length=1, max_length=320)  # a demo region or a place id (geo:...)
     currency: str = Field(pattern=r"^[A-Z]{3}$")
     rows: list[str] = Field(default_factory=list, max_length=300)
     lines: list[StructuredLine] = Field(default_factory=list, max_length=300)
@@ -51,7 +52,7 @@ class OutcomeIn(BaseModel):
     paid_as_quoted: bool = False
 
 
-def create_app(db_path: str | None = None, demo: bool | None = None) -> FastAPI:
+def create_app(db_path: str | None = None, demo: bool | None = None, place_search: PlaceSearch | None = None) -> FastAPI:
     db_path = db_path or os.environ.get("PRICEFAIR_DB", str(Path(__file__).resolve().parent.parent / "pricefair.db"))
     demo = demo if demo is not None else os.environ.get("PRICEFAIR_SEED_DEMO", "1") == "1"
 
@@ -60,6 +61,7 @@ def create_app(db_path: str | None = None, demo: bool | None = None) -> FastAPI:
     catalogue = Catalogue.load(DATA_DIR / "catalogue.csv", DATA_DIR / "synonyms.csv")
     translations = Translations(DATA_DIR / "i18n")
     explainer = Explainer(DATA_DIR, translations)
+    places = place_search or PlaceSearch()
     if demo and conn.execute("SELECT COUNT(*) FROM price_points").fetchone()[0] == 0:
         seed_demo(conn, DATA_DIR / "demo_base_prices.csv")
 
@@ -87,6 +89,33 @@ def create_app(db_path: str | None = None, demo: bool | None = None) -> FastAPI:
         with lock:
             return [dict(r) for r in conn.execute("SELECT id, parent_id, name, adjust FROM regions ORDER BY id")]
 
+    @app.get("/v1/places")
+    def place_search(q: str = Query(min_length=2, max_length=100), lang: str = Query(default="en", max_length=16)) -> list[dict]:
+        """Countries, states, districts, cities, towns and villages anywhere in the world (OpenStreetMap)."""
+        try:
+            return places.search(q, lang)
+        except PlaceSearchUnavailable:
+            raise HTTPException(503, detail="Place search is not available right now. Try again soon.")
+
+    @app.get("/v1/places/near")
+    def place_near(lat: float = Query(ge=-90, le=90), lon: float = Query(ge=-180, le=180)) -> dict:
+        """The town or village around a point. The point is rounded to about 1 km and never stored."""
+        try:
+            found = places.reverse(lat, lon)
+        except PlaceSearchUnavailable:
+            raise HTTPException(503, detail="Place search is not available right now. Try again soon.")
+        if not found:
+            raise HTTPException(404, detail="No town or village found here.")
+        return found
+
+    @app.get("/v1/countries/{code}")
+    def country(code: str) -> dict:
+        """The place id and currency for a whole country, used as the starting place before one is picked."""
+        cc = code.upper()
+        if cc not in CURRENCY:
+            raise HTTPException(404, detail="Unknown country code.")
+        return {"id": make_id("country", cc, []), "country_code": cc, "currency": CURRENCY[cc]}
+
     @app.get("/v1/items")
     def items(category: str | None = None) -> list[dict]:
         pool = catalogue.candidates(category) if category else catalogue.items
@@ -98,10 +127,15 @@ def create_app(db_path: str | None = None, demo: bool | None = None) -> FastAPI:
         if not body.rows and not body.lines:
             raise HTTPException(422, detail="Send either rows (OCR text) or lines (structured).")
         with lock:
-            if not store.region_exists(conn, body.region_id):
-                raise HTTPException(404, detail=f"Unknown region '{body.region_id}'.")
+            region_id = body.region_id
+            if region_id.startswith("geo:"):
+                region_id = ensure_area(conn, region_id)
+                if region_id is None:
+                    raise HTTPException(422, detail="That place could not be read. Pick it again.")
+            elif not store.region_exists(conn, region_id):
+                raise HTTPException(404, detail=f"Unknown region '{region_id}'.")
             req = CheckRequest(
-                region_id=body.region_id, currency=body.currency, rows=[r[:500] for r in body.rows],
+                region_id=region_id, currency=body.currency, rows=[r[:500] for r in body.rows],
                 lines=[ln.model_dump() for ln in body.lines], category=body.category,
                 decimal_sep=body.decimal_sep, quality_tier=body.quality_tier,
                 contribute=body.contribute, device_id=body.device_id, language=body.language,

@@ -123,6 +123,15 @@
     "overpay_big": "You may be paying about %1$s too much",
     "review_title": "Is this what the bill says? Fix any mistake, then check.",
     "recent_checks": "Recent checks",
-    "waking": "Waking up the price server. The first check after a quiet spell can take up to a minute…"
+    "waking": "Waking up the price server. The first check after a quiet spell can take up to a minute…",
+    "place_search_hint": "Search country, state, city or village",
+    "use_my_location": "Use my location",
+    "finding_location": "Finding where you are…",
+    "place_none": "No places found. Try another spelling.",
+    "place_unavailable": "Place search isn't working right now. Try again soon.",
+    "location_denied": "Location is off. Search for your place instead.",
+    "places_credit": "Places © OpenStreetMap contributors",
+    "no_prices_place": "We don't have prices for this place yet. Telling us what you paid helps build them.",
+    "verdict_pick": "Which one?"
   }
 }

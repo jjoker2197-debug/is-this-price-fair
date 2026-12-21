@@ -121,6 +121,7 @@ fun verdictColor(verdict: String): Color = when (verdict) {
     "high" -> Palette.High
     "very_high" -> Palette.Coral
     "too_cheap" -> Palette.Sky
+    "pick" -> Palette.Orange
     else -> Palette.Muted
 }
 
@@ -131,6 +132,7 @@ fun verdictLabel(verdict: String): Int = when (verdict) {
     "high" -> R.string.verdict_high
     "very_high" -> R.string.verdict_very_high
     "too_cheap" -> R.string.verdict_too_cheap
+    "pick" -> R.string.verdict_pick
     else -> R.string.verdict_unknown
 }
 

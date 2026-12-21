@@ -97,7 +97,8 @@ def test_typical_repair_bills_mostly_get_verdicts(client):
 
 
 def test_answering_one_line_leaves_the_others_alone(client):
-    rows = ["Front brake pads 2400", "Wheel alignment 650", "Car AC service 1500", "Screen replacement 3800"]
+    # 7000 fits a laptop screen and is far too much for a phone screen, so the app must ask.
+    rows = ["Front brake pads 2400", "Wheel alignment 650", "Car AC service 1500", "Screen replacement 7000"]
     before = check(client, rows)["lines"]
     assert before[3]["reason"] == "ambiguous"
     body = {"region_id": "demo-city", "currency": "INR", "rows": rows, "line_categories": {"4": "electronics.phone"}}
@@ -121,3 +122,32 @@ def test_answer_does_not_change_how_other_lines_are_read(client):
     assert [ln["item_code"] for ln in after[:2]] == [ln["item_code"] for ln in before[:2]]
     assert [ln["verdict"] for ln in after[:2]] == [ln["verdict"] for ln in before[:2]]
     assert after[2]["item_code"] == "ELE-PH-001" and after[2]["verdict"] != "unknown"
+
+
+def test_price_settles_bike_or_car_only_in_the_safe_direction(client):
+    # 420 is far too little for car engine oil: it is bike oil. 2,600 fits only the car, so it stays a question
+    # (it could be an overcharged bike service).
+    cheap = check(client, ["Engine oil 420"])["lines"][0]
+    assert cheap["reason"] != "ambiguous" and cheap["item_code"].startswith(("VEH-2W", "FARM"))
+    dear = check(client, ["Battery 5500"])["lines"][0]
+    assert dear["reason"] == "ambiguous"
+
+
+def test_bike_bill_without_the_word_bike(client):
+    rows = ["General service 450", "Engine oil 1L 420", "Chain lubrication 50", "Brake shoe 280", "Washing 100", "Labour 300"]
+    lines = check(client, rows)["lines"]
+    assert all(ln["item_code"].startswith("VEH-2W") for ln in lines), [ln["item_code"] for ln in lines]
+    assert all(ln["verdict"] != "unknown" for ln in lines)
+
+
+def test_generic_word_alone_is_not_a_match(client):
+    line = check(client, ["Dental cleaning 1000"])["lines"][0]
+    assert line["item_code"] == "HLT-DN-001"
+
+
+@pytest.mark.parametrize("row,code", [("Consultation fee 500", "HLT-CL-001"), ("CBC 350", "HLT-LB-001"),
+                                      ("Haircut 200", "PER-SA-001"), ("Blouse stitching 600", "PER-TA-001"),
+                                      ("Chimney cleaning 800", "APP-CH-001"), ("Tempered glass 150", "ELE-PH-010")])
+def test_everyday_bills_are_known(client, row, code):
+    line = check(client, [row])["lines"][0]
+    assert line["item_code"] == code and line["verdict"] != "unknown"

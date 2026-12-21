@@ -1,10 +1,16 @@
 package com.pricefair.app.ui
 
+import android.annotation.SuppressLint
 import android.app.Application
 import android.content.Context
+import android.location.Location
+import android.location.LocationManager
 import android.net.Uri
+import android.os.CancellationSignal
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.location.LocationManagerCompat
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -16,11 +22,15 @@ import com.pricefair.app.data.History
 import com.pricefair.app.data.HistoryItem
 import com.pricefair.app.data.parseCheckResult
 import com.pricefair.app.data.PriceFairApi
-import com.pricefair.app.data.Region
+import com.pricefair.app.data.Place
 import com.pricefair.app.ocr.BillLanguage
 import com.pricefair.app.ocr.BillLanguages
 import com.pricefair.app.ocr.BillReader
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -28,10 +38,24 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.File
 import java.io.IOException
+import java.util.Currency
+import java.util.Locale
 import java.util.UUID
+import kotlin.coroutines.resume
 
 enum class Work { READING, DOWNLOADING, CHECKING }
 enum class Problem { PHOTO, NO_TEXT, SERVER, NETWORK, OTHER }
+enum class PlaceProblem { NONE, NOT_FOUND, UNAVAILABLE, LOCATION_OFF }
+
+/** The "where are you?" picker: what was typed, what was found, and what went wrong. */
+data class PlacePicker(
+    val open: Boolean = false,
+    val query: String = "",
+    val results: List<Place> = emptyList(),
+    val busy: Boolean = false,
+    val locating: Boolean = false,
+    val problem: PlaceProblem = PlaceProblem.NONE,
+)
 
 sealed interface Screen {
     data object Onboarding : Screen
@@ -48,8 +72,8 @@ sealed interface Screen {
 
 data class UiState(
     val screen: Screen = Screen.Home,
-    val regions: List<Region> = listOf(Region("demo-city", "Demo City", null)),
-    val regionId: String = "demo-city",
+    val place: Place = Place("geo:country:IN", "India", "", "INR"),
+    val placePicker: PlacePicker = PlacePicker(),
     val currency: String = "INR",
     val category: String? = null,
     val billLanguage: BillLanguage = BillLanguages.all.first(),
@@ -76,10 +100,11 @@ class CheckViewModel(private val app: Application) : AndroidViewModel(app) {
 
     private val _state = MutableStateFlow(
         currentAppLanguage().let { appLang ->
+            val place = savedPlace() ?: devicePlace()
             UiState(
                 screen = if (prefs.getBoolean("onboarded", false)) Screen.Home else Screen.Onboarding,
-                regionId = prefs.getString("region_id", "demo-city")!!,
-                currency = prefs.getString("currency", "INR")!!,
+                place = place,
+                currency = prefs.getString("currency", null) ?: place.currency,
                 // Until the person picks a bill language, assume bills are in the app's language.
                 billLanguage = BillLanguages.byCode(prefs.getString("bill_language", null))
                     ?: BillLanguages.byCode(appLang) ?: BillLanguages.all.first(),
@@ -105,19 +130,125 @@ class CheckViewModel(private val app: Application) : AndroidViewModel(app) {
                 prefs.edit().putString("api_base_url", url).apply()
             }
             try {
-                // Also wakes the free server, so it is ready by the time a bill is checked.
-                val regions = api.regions()
-                if (regions.isNotEmpty()) _state.update { it.copy(regions = regions) }
+                api.regions()  // wakes the free server, so it is ready by the time a bill is checked
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                // Offline or server not running: keep the default list; checking will explain the problem.
+                // Offline or server not running: checking will explain the problem.
             }
         }
     }
 
     fun finishOnboarding() = save { prefs.edit().putBoolean("onboarded", true).apply(); it.copy(screen = Screen.Home) }
-    fun setRegion(id: String) = save { prefs.edit().putString("region_id", id).apply(); it.copy(regionId = id) }
+
+    // ---- where the person is: any country, state, district, city, town or village
+
+    /** The place picked before, if any. Places from the old demo list are dropped. */
+    private fun savedPlace(): Place? {
+        val id = prefs.getString("place_id", null) ?: return null
+        return Place(id, prefs.getString("place_name", "")!!, prefs.getString("place_label", "")!!,
+            prefs.getString("place_currency", "INR")!!)
+    }
+
+    /**
+     * Before a place is picked: the phone's country, from its time zone, else its language settings (no location
+     * needed). The time zone comes first because many phones in India are set to "English (United States)".
+     */
+    private fun devicePlace(): Place {
+        val fromZone = runCatching { android.icu.util.TimeZone.getRegion(java.util.TimeZone.getDefault().id) }.getOrNull()
+        val code = fromZone?.takeIf { it.length == 2 && it.all(Char::isLetter) }
+            ?: Locale.getDefault().country.takeIf { it.length == 2 } ?: "IN"
+        val country = Locale("", code)
+        val currency = runCatching { Currency.getInstance(country).currencyCode }.getOrNull() ?: "INR"
+        return Place("geo:country:$code", country.displayCountry.ifBlank { code }, "", currency)
+    }
+
+    private var placeSearch: Job? = null
+
+    fun openPlacePicker() = save { it.copy(placePicker = PlacePicker(open = true)) }
+    fun closePlacePicker() {
+        placeSearch?.cancel()
+        save { it.copy(placePicker = PlacePicker()) }
+    }
+
+    /** Searches as the person types, after a short pause so each key press is not a request. */
+    fun searchPlaces(query: String) {
+        placeSearch?.cancel()
+        savePicker { it.copy(query = query, problem = PlaceProblem.NONE) }
+        val q = query.trim()
+        if (q.length < 2) {
+            savePicker { it.copy(results = emptyList(), busy = false) }
+            return
+        }
+        placeSearch = viewModelScope.launch {
+            delay(400)
+            savePicker { it.copy(busy = true) }
+            try {
+                val found = api.searchPlaces(q, currentAppLanguage())
+                savePicker { it.copy(results = found, busy = false, problem = if (found.isEmpty()) PlaceProblem.NOT_FOUND else PlaceProblem.NONE) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                savePicker { it.copy(busy = false, problem = PlaceProblem.UNAVAILABLE) }
+            }
+        }
+    }
+
+    /** Picking a place also switches to that country's money; the person can still change it. */
+    fun pickPlace(place: Place) {
+        placeSearch?.cancel()
+        prefs.edit().putString("place_id", place.id).putString("place_name", place.name)
+            .putString("place_label", place.label).putString("place_currency", place.currency)
+            .putString("currency", place.currency).apply()
+        save { it.copy(place = place, currency = place.currency, placePicker = PlacePicker()) }
+    }
+
+    fun locationDenied() = savePicker { it.copy(locating = false, problem = PlaceProblem.LOCATION_OFF) }
+
+    /** Call only after the location permission was granted. */
+    fun useMyLocation() {
+        savePicker { it.copy(locating = true, problem = PlaceProblem.NONE) }
+        viewModelScope.launch {
+            val here = roughLocation()
+            if (here == null) {
+                locationDenied()
+                return@launch
+            }
+            try {
+                pickPlace(api.placeNear(here.latitude, here.longitude))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                savePicker { it.copy(locating = false, problem = PlaceProblem.UNAVAILABLE) }
+            }
+        }
+    }
+
+    /** A recent rough position, or a fresh one within 15 seconds; null when location is off or not allowed. */
+    @SuppressLint("MissingPermission")
+    private suspend fun roughLocation(): Location? {
+        val manager = app.getSystemService(LocationManager::class.java) ?: return null
+        val providers = listOf(LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER, LocationManager.PASSIVE_PROVIDER)
+            .filter { runCatching { manager.isProviderEnabled(it) }.getOrDefault(false) }
+        if (providers.isEmpty()) return null
+        return try {
+            val recent = providers.firstNotNullOfOrNull { manager.getLastKnownLocation(it) }
+            if (recent != null && System.currentTimeMillis() - recent.time < 30 * 60_000L) return recent
+            withTimeoutOrNull(15_000) {
+                suspendCancellableCoroutine<Location?> { cont ->
+                    val signal = CancellationSignal()
+                    cont.invokeOnCancellation { signal.cancel() }
+                    LocationManagerCompat.getCurrentLocation(manager, providers.first(), signal,
+                        ContextCompat.getMainExecutor(app)) { location -> if (cont.isActive) cont.resume(location) }
+                }
+            } ?: recent
+        } catch (e: SecurityException) {
+            null
+        }
+    }
+
+    private inline fun savePicker(change: (PlacePicker) -> PlacePicker) = _state.update { it.copy(placePicker = change(it.placePicker)) }
+
     fun setCurrency(code: String) {
         val clean = code.uppercase().filter { it in 'A'..'Z' }.take(3)
         save { prefs.edit().putString("currency", clean).apply(); it.copy(currency = clean) }
@@ -202,7 +333,7 @@ class CheckViewModel(private val app: Application) : AndroidViewModel(app) {
         val s = _state.value
         save { it.copy(screen = Screen.Working(Work.CHECKING)) }
         val input = CheckInput(
-            regionId = s.regionId,
+            regionId = s.place.id,
             currency = s.currency,
             rows = rows,
             category = s.category,

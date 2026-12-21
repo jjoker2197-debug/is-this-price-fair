@@ -75,4 +75,13 @@
     <string name="review_title">ബില്ലിൽ ഇതുതന്നെയാണോ? തെറ്റുണ്ടെങ്കിൽ തിരുത്തി, പിന്നെ പരിശോധിക്കുക.</string>
     <string name="recent_checks">സമീപകാല പരിശോധനകൾ</string>
     <string name="waking">വില സെർവർ ഉണരുന്നു. കുറച്ചുനേരത്തിനു ശേഷമുള്ള ആദ്യ പരിശോധനയ്ക്ക് ഒരു മിനിറ്റ് വരെ എടുത്തേക്കാം…</string>
+    <string name="place_search_hint">രാജ്യം, സംസ്ഥാനം, നഗരം അല്ലെങ്കിൽ ഗ്രാമം തിരയുക</string>
+    <string name="use_my_location">എന്റെ ലൊക്കേഷൻ ഉപയോഗിക്കുക</string>
+    <string name="finding_location">നിങ്ങൾ എവിടെയാണെന്ന് കണ്ടെത്തുന്നു…</string>
+    <string name="place_none">സ്ഥലങ്ങളൊന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു സ്പെല്ലിംഗ് ശ്രമിക്കുക.</string>
+    <string name="place_unavailable">സ്ഥല തിരയൽ ഇപ്പോൾ പ്രവർത്തിക്കുന്നില്ല. കുറച്ചു കഴിഞ്ഞ് ശ്രമിക്കുക.</string>
+    <string name="location_denied">ലൊക്കേഷൻ ഓഫാണ്. നിങ്ങളുടെ സ്ഥലം തിരഞ്ഞ് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="places_credit">സ്ഥലങ്ങൾ © OpenStreetMap സംഭാവകർ</string>
+    <string name="no_prices_place">ഈ സ്ഥലത്തെ വിലകൾ ഇതുവരെ ഞങ്ങളുടെ പക്കലില്ല. നിങ്ങൾ എത്ര നൽകിയെന്ന് പറയുന്നത് വിലകൾ ഉണ്ടാക്കാൻ സഹായിക്കും.</string>
+    <string name="verdict_pick">ഏതാണ്?</string>
 </resources>

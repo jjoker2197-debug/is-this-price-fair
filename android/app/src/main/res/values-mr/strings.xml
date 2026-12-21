@@ -75,4 +75,13 @@
     <string name="review_title">बिलावर हेच लिहिले आहे का? चूक असल्यास दुरुस्त करा, मग तपासा.</string>
     <string name="recent_checks">अलीकडील तपासण्या</string>
     <string name="waking">किंमत सर्व्हर सुरू होत आहे. काही वेळानंतरच्या पहिल्या तपासणीला एक मिनिटापर्यंत लागू शकतो…</string>
+    <string name="place_search_hint">देश, राज्य, शहर किंवा गाव शोधा</string>
+    <string name="use_my_location">माझे लोकेशन वापरा</string>
+    <string name="finding_location">तुमची जागा शोधत आहोत…</string>
+    <string name="place_none">कोणतीही जागा सापडली नाही. दुसरे स्पेलिंग वापरून पाहा.</string>
+    <string name="place_unavailable">जागा शोध सध्या चालत नाही. थोड्या वेळाने प्रयत्न करा.</string>
+    <string name="location_denied">लोकेशन बंद आहे. तुमची जागा शोधून निवडा.</string>
+    <string name="places_credit">जागा © OpenStreetMap योगदानकर्ते</string>
+    <string name="no_prices_place">या जागेच्या किमती अजून आमच्याकडे नाहीत. तुम्ही किती दिले ते सांगितल्याने किमती तयार होतात.</string>
+    <string name="verdict_pick">कोणते?</string>
 </resources>

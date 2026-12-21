@@ -75,4 +75,13 @@
     <string name="review_title">क्या बिल में यही लिखा है? कोई गलती हो तो ठीक करें, फिर जाँचें।</string>
     <string name="recent_checks">हाल की जाँचें</string>
     <string name="waking">प्राइस सर्वर जाग रहा है। कुछ देर बाद पहली जाँच में एक मिनट तक लग सकता है…</string>
+    <string name="place_search_hint">देश, राज्य, शहर या गाँव खोजें</string>
+    <string name="use_my_location">मेरी लोकेशन इस्तेमाल करें</string>
+    <string name="finding_location">आपकी जगह ढूँढ रहे हैं…</string>
+    <string name="place_none">कोई जगह नहीं मिली। दूसरी स्पेलिंग आज़माएँ।</string>
+    <string name="place_unavailable">जगह की खोज अभी काम नहीं कर रही। थोड़ी देर बाद कोशिश करें।</string>
+    <string name="location_denied">लोकेशन बंद है। अपनी जगह खोजकर चुनें।</string>
+    <string name="places_credit">जगहें © OpenStreetMap योगदानकर्ता</string>
+    <string name="no_prices_place">इस जगह के दाम अभी हमारे पास नहीं हैं। आपने कितना दिया, यह बताने से दाम बनते हैं।</string>
+    <string name="verdict_pick">कौन-सा?</string>
 </resources>

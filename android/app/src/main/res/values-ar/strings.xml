@@ -75,4 +75,13 @@
     <string name="review_title">هل هذا ما في الفاتورة؟ صحّح أي خطأ ثم تحقّق.</string>
     <string name="recent_checks">عمليات التحقق الأخيرة</string>
     <string name="waking">يجري تشغيل خادم الأسعار. قد يستغرق أول تحقق بعد فترة هدوء ما يصل إلى دقيقة…</string>
+    <string name="place_search_hint">ابحث عن دولة أو ولاية أو مدينة أو قرية</string>
+    <string name="use_my_location">استخدم موقعي</string>
+    <string name="finding_location">جارٍ تحديد مكانك…</string>
+    <string name="place_none">لم يتم العثور على أماكن. جرّب تهجئة أخرى.</string>
+    <string name="place_unavailable">البحث عن الأماكن لا يعمل الآن. حاول مرة أخرى بعد قليل.</string>
+    <string name="location_denied">الموقع متوقف. ابحث عن مكانك واختره.</string>
+    <string name="places_credit">الأماكن © مساهمو OpenStreetMap</string>
+    <string name="no_prices_place">لا تتوفر لدينا أسعار لهذا المكان بعد. إخبارنا بما دفعته يساعد على بنائها.</string>
+    <string name="verdict_pick">أيّهما؟</string>
 </resources>

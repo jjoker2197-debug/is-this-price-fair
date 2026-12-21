@@ -75,4 +75,13 @@
     <string name="review_title">کیا بل پر یہی لکھا ہے؟ کوئی غلطی ہو تو درست کریں، پھر جانچیں۔</string>
     <string name="recent_checks">حالیہ جانچیں</string>
     <string name="waking">قیمت سرور جاگ رہا ہے۔ کچھ دیر بعد پہلی جانچ میں ایک منٹ تک لگ سکتا ہے…</string>
+    <string name="place_search_hint">ملک، صوبہ، شہر یا گاؤں تلاش کریں</string>
+    <string name="use_my_location">میری لوکیشن استعمال کریں</string>
+    <string name="finding_location">آپ کی جگہ تلاش کی جا رہی ہے…</string>
+    <string name="place_none">کوئی جگہ نہیں ملی۔ کوئی اور ہجے آزمائیں۔</string>
+    <string name="place_unavailable">جگہ کی تلاش ابھی کام نہیں کر رہی۔ تھوڑی دیر بعد کوشش کریں۔</string>
+    <string name="location_denied">لوکیشن بند ہے۔ اپنی جگہ تلاش کر کے چنیں۔</string>
+    <string name="places_credit">جگہیں © OpenStreetMap معاونین</string>
+    <string name="no_prices_place">اس جگہ کی قیمتیں ابھی ہمارے پاس نہیں ہیں۔ آپ نے کتنا دیا، یہ بتانے سے قیمتیں بنتی ہیں۔</string>
+    <string name="verdict_pick">کون سا؟</string>
 </resources>

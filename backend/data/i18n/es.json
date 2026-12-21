@@ -123,6 +123,15 @@
     "overpay_big": "Puede que estés pagando unos %1$s de más",
     "review_title": "¿Es esto lo que dice la factura? Corrige cualquier error y luego comprueba.",
     "recent_checks": "Revisiones recientes",
-    "waking": "Despertando el servidor de precios. La primera revisión tras un rato sin uso puede tardar hasta un minuto…"
+    "waking": "Despertando el servidor de precios. La primera revisión tras un rato sin uso puede tardar hasta un minuto…",
+    "place_search_hint": "Busca país, estado, ciudad o pueblo",
+    "use_my_location": "Usar mi ubicación",
+    "finding_location": "Buscando dónde estás…",
+    "place_none": "No se encontraron lugares. Prueba con otra forma de escribirlo.",
+    "place_unavailable": "La búsqueda de lugares no funciona ahora. Inténtalo de nuevo pronto.",
+    "location_denied": "La ubicación está desactivada. Busca tu lugar.",
+    "places_credit": "Lugares © colaboradores de OpenStreetMap",
+    "no_prices_place": "Aún no tenemos precios para este lugar. Contarnos lo que pagaste ayuda a crearlos.",
+    "verdict_pick": "¿Cuál es?"
   }
 }

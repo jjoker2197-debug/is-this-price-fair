@@ -498,3 +498,383 @@ VEH-CAR-027,hi,कार धुलाई
 VEH-CAR-027,en,car washing
 VEH-CAR-027,en,car cleaning
 VEH-CAR-027,en,foam wash
+VEH-CAR-001,en,periodic maintenance
+VEH-CAR-001,en,pms
+VEH-CAR-001,en,periodic maintenance service
+APP-AC-002,en,ac gas filling
+HLT-CL-001,hi,डॉक्टर फीस
+HLT-CL-001,hi,परामर्श शुल्क
+HLT-CL-001,en,consultation fee
+HLT-CL-001,en,consultation
+HLT-CL-001,en,consultation charges
+HLT-CL-001,en,doctor fee
+HLT-CL-001,en,doctor fees
+HLT-CL-001,en,opd charges
+HLT-CL-001,en,opd fee
+HLT-CL-001,en,opd
+HLT-CL-002,hi,विशेषज्ञ परामर्श
+HLT-CL-002,en,specialist consultation
+HLT-CL-002,en,specialist fee
+HLT-CL-002,en,consultant fee
+HLT-CL-002,en,consultant charges
+HLT-CL-003,hi,इंजेक्शन चार्ज
+HLT-CL-003,en,injection charge
+HLT-CL-003,en,injection charges
+HLT-CL-003,en,injection fee
+HLT-CL-003,en,im injection
+HLT-CL-004,hi,ड्रेसिंग
+HLT-CL-004,en,dressing
+HLT-CL-004,en,dressing charges
+HLT-CL-004,en,wound dressing
+HLT-CL-005,hi,फिजियोथेरेपी
+HLT-CL-005,en,physiotherapy
+HLT-CL-005,en,physio session
+HLT-CL-005,en,physiotherapy session
+HLT-LB-001,hi,सीबीसी जांच
+HLT-LB-001,hi,खून की जांच
+HLT-LB-001,en,cbc
+HLT-LB-001,en,cbc test
+HLT-LB-001,en,complete blood count
+HLT-LB-001,en,hemogram
+HLT-LB-001,en,haemogram
+HLT-LB-002,hi,शुगर जांच
+HLT-LB-002,hi,ब्लड शुगर
+HLT-LB-002,en,blood sugar
+HLT-LB-002,en,sugar test
+HLT-LB-002,en,blood sugar test
+HLT-LB-002,en,fasting blood sugar
+HLT-LB-002,en,fbs
+HLT-LB-002,en,ppbs
+HLT-LB-002,en,rbs
+HLT-LB-002,en,glucose test
+HLT-LB-002,en,blood glucose
+HLT-LB-003,hi,एचबीए1सी
+HLT-LB-003,en,hba1c
+HLT-LB-003,en,glycated haemoglobin
+HLT-LB-003,en,a1c test
+HLT-LB-004,hi,थायरॉइड जांच
+HLT-LB-004,en,thyroid profile
+HLT-LB-004,en,thyroid test
+HLT-LB-004,en,tsh
+HLT-LB-004,en,t3 t4 tsh
+HLT-LB-004,en,thyroid function test
+HLT-LB-004,en,tft
+HLT-LB-005,hi,लिपिड प्रोफाइल
+HLT-LB-005,hi,कोलेस्ट्रॉल जांच
+HLT-LB-005,en,lipid profile
+HLT-LB-005,en,cholesterol test
+HLT-LB-005,en,lipid test
+HLT-LB-006,hi,लिवर जांच
+HLT-LB-006,en,lft
+HLT-LB-006,en,liver function test
+HLT-LB-006,en,liver test
+HLT-LB-007,hi,किडनी जांच
+HLT-LB-007,en,kft
+HLT-LB-007,en,rft
+HLT-LB-007,en,kidney function test
+HLT-LB-007,en,renal function test
+HLT-LB-007,en,creatinine
+HLT-LB-008,hi,पेशाब जांच
+HLT-LB-008,hi,यूरिन जांच
+HLT-LB-008,en,urine test
+HLT-LB-008,en,urine routine
+HLT-LB-008,en,urine r/m
+HLT-LB-008,en,urine routine microscopy
+HLT-LB-009,hi,विटामिन डी जांच
+HLT-LB-009,en,vitamin d
+HLT-LB-009,en,vit d
+HLT-LB-009,en,vitamin d3 test
+HLT-LB-009,en,25 oh vitamin d
+HLT-LB-010,hi,विटामिन बी12 जांच
+HLT-LB-010,en,vitamin b12
+HLT-LB-010,en,vit b12
+HLT-LB-010,en,b12 test
+HLT-IM-001,hi,एक्स-रे
+HLT-IM-001,en,x-ray
+HLT-IM-001,en,xray
+HLT-IM-001,en,x ray
+HLT-IM-001,en,chest x-ray
+HLT-IM-001,en,x-ray chest
+HLT-IM-001,en,digital x-ray
+HLT-IM-002,hi,सोनोग्राफी
+HLT-IM-002,hi,अल्ट्रासाउंड
+HLT-IM-002,en,ultrasound
+HLT-IM-002,en,usg
+HLT-IM-002,en,sonography
+HLT-IM-002,en,ultrasound abdomen
+HLT-IM-002,en,usg abdomen
+HLT-IM-002,en,ultrasonography
+HLT-IM-003,hi,ईसीजी
+HLT-IM-003,en,ecg
+HLT-IM-003,en,ekg
+HLT-IM-003,en,electrocardiogram
+HLT-IM-004,hi,सीटी स्कैन
+HLT-IM-004,en,ct scan
+HLT-IM-004,en,ct
+HLT-IM-004,en,cat scan
+HLT-IM-004,en,ct brain
+HLT-IM-004,en,hrct
+HLT-IM-005,hi,एमआरआई
+HLT-IM-005,en,mri
+HLT-IM-005,en,mri scan
+HLT-IM-005,en,mri brain
+HLT-IM-005,en,mri spine
+HLT-IM-005,en,mri knee
+HLT-DN-001,hi,दांतों की सफाई
+HLT-DN-001,en,dental cleaning
+HLT-DN-001,en,scaling
+HLT-DN-001,en,teeth cleaning
+HLT-DN-001,en,scaling and polishing
+HLT-DN-001,en,oral prophylaxis
+HLT-DN-002,hi,दांत की फिलिंग
+HLT-DN-002,en,tooth filling
+HLT-DN-002,en,filling
+HLT-DN-002,en,composite filling
+HLT-DN-002,en,dental filling
+HLT-DN-002,en,gic filling
+HLT-DN-003,hi,रूट कैनाल
+HLT-DN-003,en,root canal
+HLT-DN-003,en,rct
+HLT-DN-003,en,root canal treatment
+HLT-DN-004,hi,दांत निकालना
+HLT-DN-004,en,extraction
+HLT-DN-004,en,tooth extraction
+HLT-DN-004,en,tooth removal
+HLT-DN-005,hi,दांत की कैप
+HLT-DN-005,en,crown
+HLT-DN-005,en,dental crown
+HLT-DN-005,en,cap
+HLT-DN-005,en,tooth cap
+HLT-DN-005,en,zirconia crown
+HLT-DN-005,en,pfm crown
+HLT-EY-001,hi,आंखों की जांच
+HLT-EY-001,en,eye test
+HLT-EY-001,en,eye checkup
+HLT-EY-001,en,eye check up
+HLT-EY-001,en,vision test
+HLT-EY-001,en,refraction
+HLT-EY-002,hi,चश्मे का फ्रेम
+HLT-EY-002,en,spectacle frame
+HLT-EY-002,en,frame
+HLT-EY-002,en,specs frame
+HLT-EY-002,en,eyeglass frame
+HLT-EY-003,hi,चश्मे के लेंस
+HLT-EY-003,en,lenses
+HLT-EY-003,en,spectacle lens
+HLT-EY-003,en,spectacle lenses
+HLT-EY-003,en,lens pair
+HLT-EY-003,en,anti glare lens
+HLT-EY-003,en,blue cut lens
+PER-SA-001,hi,बाल कटाई
+PER-SA-001,hi,हेयर कट
+PER-SA-001,en,haircut
+PER-SA-001,en,hair cut
+PER-SA-001,en,men haircut
+PER-SA-001,en,gents haircut
+PER-SA-001,en,hair cutting
+PER-SA-002,hi,लेडीज़ हेयर कट
+PER-SA-002,en,ladies haircut
+PER-SA-002,en,women haircut
+PER-SA-002,en,hair cut ladies
+PER-SA-002,en,layer cut
+PER-SA-002,en,step cut
+PER-SA-003,hi,दाढ़ी
+PER-SA-003,hi,शेविंग
+PER-SA-003,en,shave
+PER-SA-003,en,shaving
+PER-SA-003,en,beard trim
+PER-SA-003,en,beard
+PER-SA-003,en,beard styling
+PER-SA-004,hi,फेशियल
+PER-SA-004,en,facial
+PER-SA-004,en,fruit facial
+PER-SA-004,en,gold facial
+PER-SA-004,en,cleanup
+PER-SA-004,en,clean up
+PER-SA-005,hi,बालों का रंग
+PER-SA-005,en,hair colour
+PER-SA-005,en,hair color
+PER-SA-005,en,hair dye
+PER-SA-005,en,global colour
+PER-SA-005,en,highlights
+PER-SA-005,en,root touch up
+PER-SA-006,hi,वैक्सिंग
+PER-SA-006,en,waxing
+PER-SA-006,en,full arms waxing
+PER-SA-006,en,full legs waxing
+PER-SA-006,en,wax
+PER-SA-007,hi,थ्रेडिंग
+PER-SA-007,en,threading
+PER-SA-007,en,eyebrow threading
+PER-SA-007,en,eyebrows
+PER-SA-007,en,upper lip
+PER-SA-008,hi,मैनीक्योर
+PER-SA-008,en,manicure
+PER-SA-009,hi,पेडीक्योर
+PER-SA-009,en,pedicure
+PER-SA-010,hi,चंपी
+PER-SA-010,hi,सिर की मालिश
+PER-SA-010,en,head massage
+PER-SA-010,en,champi
+PER-SA-010,en,oil massage
+PER-SA-011,hi,हेयर स्पा
+PER-SA-011,en,hair spa
+PER-SA-011,en,hair treatment
+PER-TA-001,hi,ब्लाउज़ सिलाई
+PER-TA-001,en,blouse stitching
+PER-TA-001,en,blouse silai
+PER-TA-001,en,blouse
+PER-TA-002,hi,शर्ट सिलाई
+PER-TA-002,en,shirt stitching
+PER-TA-002,en,shirt silai
+PER-TA-003,hi,पैंट सिलाई
+PER-TA-003,en,pant stitching
+PER-TA-003,en,trouser stitching
+PER-TA-003,en,pant silai
+PER-TA-004,hi,सूट सिलाई
+PER-TA-004,en,salwar suit stitching
+PER-TA-004,en,suit stitching
+PER-TA-004,en,kurti stitching
+PER-TA-004,en,salwar kameez
+PER-TA-005,hi,कपड़ों की फिटिंग
+PER-TA-005,hi,अल्टरेशन
+PER-TA-005,en,alteration
+PER-TA-005,en,pant alteration
+PER-TA-005,en,fitting
+PER-TA-005,en,length alteration
+PER-TA-005,en,alter
+PER-TA-005,en,fall pico
+PER-LA-001,hi,ड्राई क्लीनिंग
+PER-LA-001,en,dry cleaning
+PER-LA-001,en,dry clean
+PER-LA-001,en,drycleaning
+PER-LA-002,hi,सूट ड्राई क्लीन
+PER-LA-002,en,suit dry cleaning
+PER-LA-002,en,dry clean suit
+PER-LA-002,en,dry cleaning suit
+PER-LA-002,en,blazer dry clean
+PER-LA-003,hi,प्रेस
+PER-LA-003,hi,इस्त्री
+PER-LA-003,en,ironing
+PER-LA-003,en,press
+PER-LA-003,en,steam press
+PER-LA-003,en,istri
+PER-LA-003,en,ironing per piece
+PER-LA-004,hi,धुलाई
+PER-LA-004,en,laundry
+PER-LA-004,en,wash and fold
+PER-LA-004,en,laundry per kg
+PER-LA-004,en,wash and iron
+PER-LA-004,en,washing per kg
+HOM-CL-001,hi,घर की गहरी सफाई
+HOM-CL-001,en,deep cleaning
+HOM-CL-001,en,home deep cleaning
+HOM-CL-001,en,full house cleaning
+HOM-CL-001,en,house cleaning
+HOM-CL-001,en,home cleaning
+HOM-CL-002,hi,बाथरूम सफाई
+HOM-CL-002,en,bathroom cleaning
+HOM-CL-002,en,toilet cleaning
+HOM-CL-002,en,washroom cleaning
+HOM-CL-003,hi,सोफा सफाई
+HOM-CL-003,en,sofa cleaning
+HOM-CL-003,en,sofa shampoo
+HOM-CL-003,en,sofa shampooing
+HOM-CL-004,hi,किचन सफाई
+HOM-CL-004,en,kitchen cleaning
+HOM-CL-004,en,kitchen deep cleaning
+HOM-MV-001,hi,घर शिफ्टिंग
+HOM-MV-001,en,packers and movers
+HOM-MV-001,en,house shifting
+HOM-MV-001,en,shifting charges
+HOM-MV-001,en,home shifting
+HOM-MV-001,en,relocation
+HOM-MV-002,hi,लोडिंग अनलोडिंग
+HOM-MV-002,en,loading unloading
+HOM-MV-002,en,loading and unloading
+HOM-MV-002,en,loading charges
+HOM-MV-002,en,unloading charges
+HOM-PL-010,hi,प्लंबर विज़िट
+HOM-PL-010,en,plumber visit
+HOM-PL-010,en,plumber visiting charges
+HOM-PL-010,en,plumber charges
+HOM-EL-012,hi,इलेक्ट्रीशियन विज़िट
+HOM-EL-012,en,electrician visit
+HOM-EL-012,en,electrician visiting charges
+HOM-EL-012,en,electrician charges
+HOM-CA-006,hi,बढ़ई मज़दूरी
+HOM-CA-006,en,carpenter labour
+HOM-CA-006,en,carpenter charges
+HOM-CA-006,en,carpenter per day
+HOM-CA-006,en,carpenter
+HOM-PA-006,hi,पेंटर मज़दूरी
+HOM-PA-006,en,painter labour
+HOM-PA-006,en,painter charges
+HOM-PA-006,en,painter per day
+APP-TV-001,hi,टीवी मरम्मत
+APP-TV-001,en,tv repair
+APP-TV-001,en,led tv repair
+APP-TV-001,en,television repair
+APP-TV-001,en,tv board repair
+APP-TV-002,hi,टीवी फिटिंग
+APP-TV-002,en,tv wall mounting
+APP-TV-002,en,tv installation
+APP-TV-002,en,tv mounting
+APP-TV-002,en,wall mount installation
+APP-TV-002,en,tv fitting
+APP-TV-003,hi,टीवी बैकलाइट
+APP-TV-003,en,backlight repair
+APP-TV-003,en,led backlight
+APP-TV-003,en,backlight strip
+APP-TV-003,en,tv backlight
+APP-MW-001,hi,माइक्रोवेव मरम्मत
+APP-MW-001,en,microwave repair
+APP-MW-001,en,oven repair
+APP-MW-001,en,microwave magnetron
+APP-CH-001,hi,चिमनी सफाई
+APP-CH-001,en,chimney cleaning
+APP-CH-001,en,chimney service
+APP-CH-001,en,kitchen chimney service
+APP-CH-002,hi,चिमनी फिटिंग
+APP-CH-002,en,chimney installation
+APP-CH-002,en,chimney fitting
+APP-IN-001,hi,इन्वर्टर मरम्मत
+APP-IN-001,en,inverter repair
+APP-IN-001,en,inverter service
+APP-IN-001,en,ups repair
+APP-GY-004,hi,गीज़र मरम्मत
+APP-GY-004,en,geyser repair
+APP-GY-004,en,water heater repair
+ELE-PH-010,hi,टेम्पर्ड ग्लास
+ELE-PH-010,en,tempered glass
+ELE-PH-010,en,screen guard
+ELE-PH-010,en,glass guard
+ELE-PH-010,en,screen protector
+ELE-PH-011,hi,मोबाइल कवर
+ELE-PH-011,en,mobile cover
+ELE-PH-011,en,phone cover
+ELE-PH-011,en,back cover
+ELE-PH-011,en,phone case
+ELE-PH-011,en,mobile case
+ELE-PH-012,hi,कैमरा ग्लास
+ELE-PH-012,en,camera glass
+ELE-PH-012,en,camera lens glass
+ELE-PH-012,en,camera lens
+VEH-2W-028,en,chain lubrication
+VEH-2W-028,en,chain lube
+VEH-2W-028,en,chain cleaning
+VEH-2W-028,en,chain cleaning and lubrication
+VEH-2W-028,en,chain spray
+VEH-2W-028,hi,चेन सफाई और ग्रीसिंग
+VEH-2W-001,en,labour
+VEH-2W-001,en,labour charges
+VEH-2W-001,en,labour charge
+VEH-CAR-001,en,labour
+VEH-CAR-001,en,labour charges
+VEH-CAR-001,en,labour charge
+HOM-PA-006,en,labour
+HOM-PA-006,en,labour charges
+HOM-PA-006,en,labour charge
+HOM-CA-006,en,labour
+HOM-CA-006,en,labour charges
+HOM-CA-006,en,labour charge

@@ -9,6 +9,7 @@ import com.pricefair.app.data.ClarifyOption
 import com.pricefair.app.data.FairRange
 import com.pricefair.app.data.Flag
 import com.pricefair.app.data.LineResult
+import com.pricefair.app.data.Place
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -61,6 +62,22 @@ class ScreenshotTest {
 
     @Test @Config(qualifiers = "w400dp-h860dp-xhdpi")
     fun offline() = shoot("5_offline", Screen.Failed(Problem.NETWORK, null, listOf("Front brake pads 2400")))
+
+    @Test @Config(qualifiers = "w400dp-h860dp-xhdpi")
+    fun placePicker() {
+        val here = Place("geo:village:IN|Punjab|Sangrur Tahsil|Andheri", "Andheri", "Sangrur Tahsil, Punjab, India", "INR")
+        val found = listOf(
+            here,
+            Place("geo:suburb:IN|Maharashtra|Mumbai Suburban|Mumbai|Andheri", "Andheri", "Mumbai, Mumbai Suburban, Maharashtra, India", "INR"),
+            Place("geo:village:IN|Punjab|Kharar Tahsil|Andheri", "Andheri", "Kharar Tahsil, Punjab, India", "INR"),
+        )
+        compose.setContent {
+            PriceFairTheme {
+                PlacePickerSheet(PlacePicker(open = true, query = "Andheri", results = found), here, {}, {}, {}, {})
+            }
+        }
+        compose.onRoot().captureRoboImage("build/screens/8_place_picker.png")
+    }
 
     private companion object {
         fun line(no: Int, name: String, bill: String, paid: Long, fair: FairRange?, verdict: String,

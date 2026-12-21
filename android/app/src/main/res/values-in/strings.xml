@@ -75,4 +75,13 @@
     <string name="review_title">Apakah ini yang tertulis di tagihan? Perbaiki kesalahan, lalu periksa.</string>
     <string name="recent_checks">Pemeriksaan terakhir</string>
     <string name="waking">Membangunkan server harga. Pemeriksaan pertama setelah lama tidak dipakai bisa memakan waktu hingga satu menit…</string>
+    <string name="place_search_hint">Cari negara, provinsi, kota, atau desa</string>
+    <string name="use_my_location">Gunakan lokasi saya</string>
+    <string name="finding_location">Mencari lokasi Anda…</string>
+    <string name="place_none">Tempat tidak ditemukan. Coba ejaan lain.</string>
+    <string name="place_unavailable">Pencarian tempat sedang tidak berfungsi. Coba lagi nanti.</string>
+    <string name="location_denied">Lokasi mati. Cari tempat Anda saja.</string>
+    <string name="places_credit">Tempat © kontributor OpenStreetMap</string>
+    <string name="no_prices_place">Kami belum punya harga untuk tempat ini. Memberi tahu berapa yang Anda bayar membantu membangunnya.</string>
+    <string name="verdict_pick">Yang mana?</string>
 </resources>

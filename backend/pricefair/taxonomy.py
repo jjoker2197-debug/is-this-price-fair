@@ -44,6 +44,11 @@ DEVICE_WORDS: dict[str, list[str]] = {
     "appliance.water_heater": ["geyser", "water heater", "गीज़र", "गीजर"],
     "appliance.water_purifier": ["ro", "purifier", "water purifier", "आरओ"],
     "appliance.air_conditioner": ["air conditioner", "split ac", "window ac"],
+    "appliance.tv": ["tv", "television", "led tv", "smart tv", "टीवी"],
+    "appliance.microwave": ["microwave", "otg", "माइक्रोवेव"],
+    "appliance.chimney": ["chimney", "चिमनी"],
+    "health.dental": ["dental", "tooth", "teeth", "dentist", "दांत"],
+    "health.eye": ["spectacle", "spectacles", "specs", "eyeglass", "चश्मा"],
 }
 LEANING_WORDS: dict[str, list[str]] = {
     "vehicle.car": ["5w30", "5w40", "5w20", "0w20", "alignment"],
@@ -248,11 +253,24 @@ def _token_hit(token: str, others: list[str]) -> float:
     return best if best >= 0.8 else 0.0
 
 
+# Words that say what kind of work was done but not on what: "cleaning" alone must not turn
+# "dental cleaning" into a geyser service.
+GENERIC_WORDS = {"service", "servicing", "cleaning", "clean", "repair", "repairing", "replacement", "change",
+                 "installation", "install", "fitting", "charge", "charges", "fee", "fees", "labour", "work",
+                 "test", "visit", "visiting", "checkup", "check", "new", "complete", "full", "general", "kit"}
+
+
 def _score(line: list[str], name: list[str]) -> float:
     """0..1. Rewards covering the catalogue name's words, penalises extra unexplained words lightly."""
     if not name:
         return 0.0
     coverage = sum(_token_hit(t, line) for t in name) / len(name)
-    precision = sum(_token_hit(t, name) for t in line) / len(line)
+    hits = [_token_hit(t, name) for t in line]
+    precision = sum(hits) / len(line)
     shape = SequenceMatcher(None, " ".join(line), " ".join(name)).ratio()
-    return 0.55 * coverage + 0.25 * precision + 0.20 * shape
+    score = 0.55 * coverage + 0.25 * precision + 0.20 * shape
+    matched = [t for t, h in zip(line, hits) if h]
+    missed = [t for t, h in zip(line, hits) if not h and t not in GENERIC_WORDS]
+    if matched and missed and all(t in GENERIC_WORDS for t in matched):
+        score *= 0.6  # only a generic word agrees, while the word that names the thing does not
+    return score

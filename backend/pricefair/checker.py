@@ -81,8 +81,12 @@ def _match_lines(catalogue: Catalogue, bill: ParsedBill, category: str | None,
             votes[key] += 1
     for _, line, (device, _) in voters:
         first = catalogue.match(line.description, category, restrict=device or None)
-        if first and first.confidence >= 0.8 and not first.alternatives:
-            votes[first.item.key] += 1  # a line only one kind of thing can explain
+        if first and first.confidence >= 0.8:
+            # Each line shares one vote among the kinds of thing it could be: "engine oil" (bike, car or
+            # tractor) and "brake shoe" (bike) together make a bike bill even though no line says "bike".
+            kinds = {first.item.key, *(alt.key for alt in first.alternatives)}
+            for key in kinds:
+                votes[key] += 1 / len(kinds)
     ranked = votes.most_common(2)
     context = ranked[0][0] if ranked and (len(ranked) == 1 or ranked[0][1] > ranked[1][1]) else None
 
@@ -117,6 +121,7 @@ def check_bill(conn: sqlite3.Connection, catalogue: Catalogue, explainer: Explai
     triggers: list[str] = []
     excess_total = 0
     priced_any = False
+    matched_any = had_prices = False  # did this place have any prices in this currency?
     seen: dict[tuple, int] = {}
     flags: list[dict] = []
 
@@ -153,9 +158,18 @@ def check_bill(conn: sqlite3.Connection, catalogue: Catalogue, explainer: Explai
             priced = [p for cand in [item, *match.alternatives]
                       if (p := _price(conn, req, cand, match.confidence, line.unit_price_minor)) is not None]
             answered = [p for p in priced if p[3] is not None]
+            matched_any = True
+            had_prices = had_prices or bool(priced)
             if priced:
                 entry["confidence"] = priced[0][2]
                 entry["confidence_label"] = engine.confidence_label(priced[0][2])
+            if len({p[3] for p in answered}) > 1 and match.confidence >= 0.8:
+                # The price can settle it, but only in the safe direction: a price far too low for the
+                # dearer kind (bike oil at 420 can't be car oil at 2,800) means the cheaper kind. A price that
+                # fits only the dearer kind stays a question: it may be an overcharged bike service.
+                cheapest = min(answered, key=lambda p: p[1].range.typical)
+                if all(line.unit_price_minor < 0.6 * p[1].range.low for p in answered if p is not cheapest):
+                    answered = [cheapest]
             if len({p[3] for p in answered}) > 1:
                 ambiguous = True
                 other = next(p for p in answered if p[3] != answered[0][3])
@@ -258,6 +272,8 @@ def check_bill(conn: sqlite3.Connection, catalogue: Catalogue, explainer: Explai
         "negotiation_message": explainer.negotiation_message(lang, high_lines, req.currency),
         "skipped_rows": bill.skipped_rows,
         "disclaimer": tr.t(lang, "disclaimer"),
+        # False when the bill's items were recognised but this place has no prices yet in this currency.
+        "prices_here": had_prices or not matched_any,
     }
 
 

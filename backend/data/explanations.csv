@@ -56,3 +56,73 @@ FARM-PU-004,"Repairing a water pump: seals, bearings, wiring or impeller.",Neede
 FARM-PU-005,Fixing the starter box that switches the pump on and protects it.,A faulty starter can burn the motor.,no
 VEH-CAR-026,"Cleaning the car AC, checking gas pressure and the compressor.",Keeps the AC cooling well.,sometimes
 VEH-CAR-027,Washing the car inside and out.,Optional; not needed for the car to run.,yes
+HLT-CL-001,The doctor's fee for seeing and examining you.,Pays for the doctor's time and advice.,no
+HLT-CL-002,"The fee for seeing a specialist doctor, such as a heart or skin doctor.",Specialists charge more than a general doctor.,no
+HLT-CL-003,"The charge for giving an injection, not counting the medicine itself.",Pays for the nurse's work and the syringe.,no
+HLT-CL-004,Cleaning a wound and covering it with a fresh bandage.,Keeps the wound clean so it heals without infection.,no
+HLT-CL-005,One session of exercises and treatment for muscles and joints.,Helps recover movement after pain or injury.,no
+HLT-LB-001,"A blood test that counts red cells, white cells and platelets.","Shows infection, anaemia and many other problems.",no
+HLT-LB-002,Measures the sugar in your blood.,Checks for diabetes or how well it is controlled.,no
+HLT-LB-003,Shows your average blood sugar over the last three months.,Used to diagnose and track diabetes.,no
+HLT-LB-004,Blood test of the thyroid hormones.,Finds an under- or over-active thyroid.,no
+HLT-LB-005,Blood test of cholesterol and other fats.,Shows the risk of heart disease.,no
+HLT-LB-006,Blood test showing how well the liver works.,Finds liver damage or disease.,no
+HLT-LB-007,Blood test showing how well the kidneys work.,Finds kidney problems early.,no
+HLT-LB-008,A basic test of a urine sample.,"Finds infection, sugar or kidney problems.",no
+HLT-LB-009,Blood test of your vitamin D level.,Low vitamin D weakens bones and muscles.,no
+HLT-LB-010,Blood test of your vitamin B12 level.,Low B12 causes tiredness and nerve problems.,no
+HLT-IM-001,A quick picture of bones or the chest using X-rays.,"Shows fractures, chest infections and more.",no
+HLT-IM-002,A scan that uses sound waves to see organs inside the body.,"Checks the belly organs, pregnancy and more without radiation.",no
+HLT-IM-003,A recording of the heart's electrical signals.,Finds heart rhythm problems and heart strain.,no
+HLT-IM-004,A detailed X-ray scan that makes cross-section pictures.,Shows injuries and illness that a plain X-ray misses.,no
+HLT-IM-005,"A detailed scan using magnets, without radiation.","Shows soft tissue like the brain, spine and joints.",no
+HLT-DN-001,Removing hard deposits from the teeth and polishing them.,Prevents gum disease and bad breath.,no
+HLT-DN-002,Filling a hole in a tooth after removing the decay.,Stops the decay from spreading.,no
+HLT-DN-003,Cleaning out an infected tooth's nerve and sealing it.,Saves a badly decayed tooth and stops the pain.,no
+HLT-DN-004,Taking out a tooth.,Needed when a tooth cannot be saved.,no
+HLT-DN-005,A cap that covers and protects a weak tooth.,Usually placed after a root canal.,sometimes
+HLT-EY-001,Checking how well you see and your glasses number.,Needed before making new glasses.,no
+HLT-EY-002,The frame that holds the lenses of your glasses.,Price depends a lot on brand and material.,no
+HLT-EY-003,The pair of lenses for your glasses.,Coatings like anti-glare cost extra.,sometimes
+PER-SA-001,A men's haircut.,,no
+PER-SA-002,A women's haircut or styling cut.,,no
+PER-SA-003,A shave or a beard trim.,,no
+PER-SA-004,Cleaning and massaging the face with creams and masks.,,yes
+PER-SA-005,Colouring the hair.,,yes
+PER-SA-006,Removing hair with warm wax.,,yes
+PER-SA-007,Shaping eyebrows or removing facial hair with thread.,,yes
+PER-SA-008,"Cleaning, shaping and polishing the hand nails.",,yes
+PER-SA-009,Cleaning the feet and shaping and polishing the toe nails.,,yes
+PER-SA-010,A head massage with oil.,,yes
+PER-SA-011,A conditioning treatment for the hair and scalp.,,yes
+PER-TA-001,Stitching a blouse from your cloth.,,no
+PER-TA-002,Stitching a shirt from your cloth.,,no
+PER-TA-003,Stitching trousers from your cloth.,,no
+PER-TA-004,Stitching a salwar suit or kurti from your cloth.,,no
+PER-TA-005,"Making a ready garment shorter, tighter or looser.",,no
+PER-LA-001,Cleaning a garment with solvent instead of water.,,no
+PER-LA-002,Dry cleaning a two-piece suit or blazer.,,no
+PER-LA-003,Ironing one garment.,,no
+PER-LA-004,"Washing, drying and folding clothes, charged by weight.",,no
+HOM-CL-001,"Thorough cleaning of the whole home, including corners and fittings.",,no
+HOM-CL-002,Deep cleaning one bathroom.,,no
+HOM-CL-003,Shampooing and drying a sofa set.,,no
+HOM-CL-004,Removing grease and grime from the kitchen.,,no
+HOM-MV-001,"Packing, loading, moving and unloading household goods within a city.","Price grows with home size, floor and distance.",no
+HOM-MV-002,Carrying goods into and out of the truck.,,no
+HOM-PL-010,The charge for the plumber to come and look.,Often adjusted if you get the work done.,no
+HOM-EL-012,The charge for the electrician to come and look.,Often adjusted if you get the work done.,no
+HOM-CA-006,One day of a carpenter's work.,,no
+HOM-PA-006,One day of a painter's work.,,no
+APP-TV-001,Finding and fixing a fault in a TV.,,no
+APP-TV-002,Fixing a TV to the wall with a bracket.,,no
+APP-TV-003,Replacing the LED strips that light up the TV screen.,A dark screen with sound often means failed backlights.,no
+APP-MW-001,Fixing a microwave oven.,,no
+APP-CH-001,Cleaning the grease out of a kitchen chimney and its filters.,A greasy chimney stops pulling smoke.,no
+APP-CH-002,Fitting a kitchen chimney and its duct.,,no
+APP-IN-001,Fixing a home power inverter.,,no
+APP-GY-004,Fixing a geyser that does not heat or leaks.,,no
+ELE-PH-010,A thin glass sheet stuck on the screen to protect it.,,yes
+ELE-PH-011,A case that protects the phone's back and sides.,,yes
+ELE-PH-012,Replacing the small cover glass over the camera.,,no
+VEH-2W-028,Cleaning the drive chain and spraying it with lubricant.,A dry chain wears out the chain and sprockets faster.,no

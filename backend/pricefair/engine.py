@@ -118,7 +118,7 @@ def confidence(rng: FairRange, map_confidence: float = 1.0, borrowed_n_eff: floa
     borrowed_n_eff lets parent-region data count for a fraction of its weight, so a district with no
     local bills but a well-covered state still gets a modest score instead of zero.
     """
-    n_eff = rng.n_eff + 0.25 * borrowed_n_eff
+    n_eff = rng.n_eff + 0.4 * borrowed_n_eff  # a village with no bills yet borrows its country's prices at low confidence
     volume = 1 - math.exp(-n_eff / 20)
     spread = min(1.0, (rng.high - rng.low) / (2 * rng.typical)) if rng.typical > 0 else 1.0
     return round(100 * volume * (1 - 0.5 * spread) * max(0.0, min(map_confidence, 1.0)))

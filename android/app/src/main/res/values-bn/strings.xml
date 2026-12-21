@@ -75,4 +75,13 @@
     <string name="review_title">বিলে কি এটাই লেখা আছে? ভুল থাকলে ঠিক করুন, তারপর যাচাই করুন।</string>
     <string name="recent_checks">সাম্প্রতিক যাচাই</string>
     <string name="waking">দামের সার্ভার চালু হচ্ছে। কিছুক্ষণ পর প্রথম যাচাইয়ে এক মিনিট পর্যন্ত লাগতে পারে…</string>
+    <string name="place_search_hint">দেশ, রাজ্য, শহর বা গ্রাম খুঁজুন</string>
+    <string name="use_my_location">আমার লোকেশন ব্যবহার করুন</string>
+    <string name="finding_location">আপনার জায়গা খোঁজা হচ্ছে…</string>
+    <string name="place_none">কোনো জায়গা পাওয়া যায়নি। অন্য বানানে চেষ্টা করুন।</string>
+    <string name="place_unavailable">জায়গা খোঁজা এখন কাজ করছে না। একটু পরে চেষ্টা করুন।</string>
+    <string name="location_denied">লোকেশন বন্ধ আছে। আপনার জায়গা খুঁজে বেছে নিন।</string>
+    <string name="places_credit">জায়গা © OpenStreetMap অবদানকারীরা</string>
+    <string name="no_prices_place">এই জায়গার দাম এখনও আমাদের কাছে নেই। আপনি কত দিলেন জানালে দাম তৈরি হয়।</string>
+    <string name="verdict_pick">কোনটি?</string>
 </resources>

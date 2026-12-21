@@ -123,6 +123,15 @@
     "overpay_big": "Anda mungkin membayar sekitar %1$s terlalu mahal",
     "review_title": "Apakah ini yang tertulis di tagihan? Perbaiki kesalahan, lalu periksa.",
     "recent_checks": "Pemeriksaan terakhir",
-    "waking": "Membangunkan server harga. Pemeriksaan pertama setelah lama tidak dipakai bisa memakan waktu hingga satu menit…"
+    "waking": "Membangunkan server harga. Pemeriksaan pertama setelah lama tidak dipakai bisa memakan waktu hingga satu menit…",
+    "place_search_hint": "Cari negara, provinsi, kota, atau desa",
+    "use_my_location": "Gunakan lokasi saya",
+    "finding_location": "Mencari lokasi Anda…",
+    "place_none": "Tempat tidak ditemukan. Coba ejaan lain.",
+    "place_unavailable": "Pencarian tempat sedang tidak berfungsi. Coba lagi nanti.",
+    "location_denied": "Lokasi mati. Cari tempat Anda saja.",
+    "places_credit": "Tempat © kontributor OpenStreetMap",
+    "no_prices_place": "Kami belum punya harga untuk tempat ini. Memberi tahu berapa yang Anda bayar membantu membangunnya.",
+    "verdict_pick": "Yang mana?"
   }
 }

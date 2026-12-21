@@ -13,8 +13,11 @@ const VERDICT = {
   fair: ["--lime", "verdict_fair", "check"], slightly_high: ["--orange", "verdict_slightly_high", "arrow_upward"],
   high: ["--high", "verdict_high", "keyboard_double_arrow_up"], very_high: ["--coral", "verdict_very_high", "keyboard_double_arrow_up"],
   too_cheap: ["--sky", "verdict_too_cheap", "south"], unknown: ["--muted", "verdict_unknown", "help"],
+  pick: ["--orange", "verdict_pick", "help"],
 };
-const ORDER = ["very_high", "high", "slightly_high", "fair", "too_cheap", "unknown"];
+const ORDER = ["very_high", "high", "slightly_high", "fair", "too_cheap", "pick", "unknown"];
+// A line waiting for the person's answer ("bike or car?") shows "Which one?", not "not enough data".
+const shown = (l) => (l.verdict === "unknown" && l.reason === "ambiguous" ? "pick" : l.verdict);
 
 const $ = (s) => document.querySelector(s);
 const view = $("#view");
@@ -23,9 +26,32 @@ const store = {
   set(k, v) { try { localStorage.setItem("pf_" + k, JSON.stringify(v)); } catch { /* private mode: keep going */ } },
 };
 
-let T = {}, EN = {}, LANGS = [], CONFIG = {}, REGIONS = [{ id: "demo-city", name: "Demo City" }];
+let T = {}, EN = {}, LANGS = [], CONFIG = {};
+// Before a place is picked: the phone's country, from its language settings (no location needed).
+// The time zone comes first because many phones in India are set to "English (United States)".
+const ZONE_COUNTRY = {
+  "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Karachi": "PK", "Asia/Dhaka": "BD", "Asia/Kathmandu": "NP",
+  "Asia/Katmandu": "NP", "Asia/Colombo": "LK", "Asia/Thimphu": "BT", "Indian/Maldives": "MV", "Asia/Dubai": "AE",
+  "Asia/Riyadh": "SA", "Asia/Qatar": "QA", "Asia/Kuwait": "KW", "Asia/Muscat": "OM", "Asia/Bahrain": "BH",
+  "Asia/Jakarta": "ID", "Asia/Makassar": "ID", "Asia/Kuala_Lumpur": "MY", "Asia/Singapore": "SG", "Asia/Manila": "PH",
+  "Asia/Bangkok": "TH", "Asia/Ho_Chi_Minh": "VN", "Asia/Shanghai": "CN", "Asia/Tokyo": "JP", "Asia/Seoul": "KR",
+  "Africa/Nairobi": "KE", "Africa/Lagos": "NG", "Africa/Accra": "GH", "Africa/Dar_es_Salaam": "TZ",
+  "Africa/Kampala": "UG", "Africa/Johannesburg": "ZA", "Africa/Cairo": "EG", "Africa/Casablanca": "MA",
+  "Europe/London": "GB", "Europe/Paris": "FR", "Europe/Berlin": "DE", "Europe/Madrid": "ES", "Europe/Lisbon": "PT",
+  "Europe/Rome": "IT", "America/Sao_Paulo": "BR", "America/Mexico_City": "MX", "America/Bogota": "CO",
+  "America/Lima": "PE", "America/Argentina/Buenos_Aires": "AR", "Australia/Sydney": "AU", "Pacific/Auckland": "NZ",
+};
+function devicePlace() {
+  let cc = "IN";
+  try { cc = new Intl.Locale(navigator.language || "en-IN").maximize().region || "IN"; } catch { /* keep India */ }
+  try { cc = ZONE_COUNTRY[Intl.DateTimeFormat().resolvedOptions().timeZone] || cc; } catch { /* keep the language's country */ }
+  let name = cc;
+  try { name = new Intl.DisplayNames([navigator.language || "en"], { type: "region" }).of(cc) || cc; } catch { /* code only */ }
+  return { id: `geo:country:${cc}`, name, label: "", currency: null, cc };
+}
+const savedPlace = store.get("place", null);
 const S = {
-  lang: store.get("lang", null), region: store.get("region", "demo-city"), currency: store.get("currency", "INR"),
+  lang: store.get("lang", null), place: savedPlace || devicePlace(), currency: store.get("currency", null) || savedPlace?.currency || "INR",
   billLang: store.get("billLang", null), contribute: store.get("contribute", false), category: null,
 };
 let screen = null;
@@ -96,6 +122,60 @@ $("#langBtn").onclick = () => sheet(t("app_language"), LANGS.map((l) => ({ label
   async (it) => { store.set("lang", it.code); await loadLang(it.code); if (!store.get("billLang", null)) S.billLang = it.code; render(); });
 $("#back").onclick = () => go({ name: "home" });
 
+// ---------------------------------------------------------------- where are you?
+// Any country, state, district, city, town or village (OpenStreetMap, searched through our server).
+function pickPlace(p) {
+  S.place = p; store.set("place", p);
+  if (p.currency) { S.currency = p.currency; store.set("currency", p.currency); }
+  $("#sheet").close();
+  if (screen.name === "home") homeView();
+}
+
+function placeSheet() {
+  const d = $("#sheet");
+  let found = [S.place], timer = null, asked = 0;
+  d.innerHTML = `<h3>${esc(t("where_are_you"))}<button class="round" value="x" aria-label="Close">${icon("close")}</button></h3>
+    <input class="field" id="placeQ" type="search" autocomplete="off" placeholder="${esc(t("place_search_hint"))}">
+    <button class="btn ghost" id="here">${icon("location_on")}<span>${esc(t("use_my_location"))}</span></button>
+    <div class="muted" id="placeMsg" hidden></div>
+    <div class="opts" id="placeList"></div>
+    <small class="muted">${esc(t("places_credit"))}</small>`;
+  const list = $("#placeList"), msg = $("#placeMsg");
+  const say = (key) => { msg.hidden = !key; msg.textContent = key ? t(key) : ""; };
+  const draw = () => {
+    list.innerHTML = found.map((p, i) => `<button class="opt place ${p.id === S.place.id ? "on" : ""}" data-i="${i}">
+      <b>${esc(p.name)}</b>${p.label ? `<span>${esc(p.label)}</span>` : ""}</button>`).join("");
+    list.querySelectorAll(".opt").forEach((b) => { b.onclick = () => pickPlace(found[+b.dataset.i]); });
+  };
+  draw();
+  d.querySelector(".round").onclick = () => d.close();
+  $("#placeQ").oninput = (e) => {
+    clearTimeout(timer);
+    const q = e.target.value.trim();
+    say(null);
+    if (q.length < 2) { found = [S.place]; draw(); return; }
+    timer = setTimeout(async () => {
+      const mine = ++asked;
+      msg.hidden = false; msg.textContent = "…";
+      try {
+        const res = await api(`/v1/places?q=${encodeURIComponent(q)}&lang=${encodeURIComponent(S.lang || "en")}`);
+        if (mine !== asked) return; // a newer search is on its way
+        found = res; draw(); say(res.length ? null : "place_none");
+      } catch { if (mine === asked) say("place_unavailable"); }
+    }, 400);
+  };
+  $("#here").onclick = () => {
+    if (!navigator.geolocation) return say("location_denied");
+    say("finding_location");
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      // Rounded to about 1 km before it leaves the phone: enough to find the town, not the house.
+      const lat = pos.coords.latitude.toFixed(2), lon = pos.coords.longitude.toFixed(2);
+      try { pickPlace(await api(`/v1/places/near?lat=${lat}&lon=${lon}`)); } catch { say("place_unavailable"); }
+    }, () => say("location_denied"), { enableHighAccuracy: false, timeout: 15000, maximumAge: 1800000 });
+  };
+  d.showModal();
+}
+
 // ---------------------------------------------------------------- screens
 function go(next) { screen = next; render(); window.scrollTo(0, 0); }
 
@@ -124,7 +204,7 @@ function onboarding(s) {
 
 function homeView() {
   const hist = store.get("history", []);
-  const region = REGIONS.find((r) => r.id === S.region)?.name || S.region;
+  const region = S.place.name;
   const billName = LANGS.find((l) => l.code === S.billLang)?.name || "English";
   view.innerHTML = `
   <section class="card hero">
@@ -160,8 +240,7 @@ function homeView() {
   $("#cam").onchange = onFile; $("#gal").onchange = onFile;
   view.querySelectorAll(".tile").forEach((b) => { b.onclick = () => { S.category = CATS[+b.dataset.c][0]; homeView(); }; });
   view.querySelectorAll(".hist").forEach((b) => { b.onclick = () => { const h = hist[+b.dataset.h]; go({ name: "result", res: h.result, rows: h.rows, sent: true }); }; });
-  $("#region").onclick = () => sheet(t("where_are_you"), REGIONS.map((r) => ({ label: r.name, id: r.id, on: r.id === S.region })),
-    (it) => { S.region = it.id; store.set("region", it.id); homeView(); });
+  $("#region").onclick = placeSheet;
   $("#billLang").onclick = () => sheet(t("bill_language"), LANGS.map((l) => ({ label: l.name, code: l.code, on: l.code === S.billLang })),
     (it) => { S.billLang = it.code; store.set("billLang", it.code); homeView(); });
   $("#cur").onclick = () => {
@@ -206,7 +285,7 @@ function failed(s) {
 
 function result(s) {
   const r = s.res, counts = {};
-  r.lines.forEach((l) => { counts[l.verdict] = (counts[l.verdict] || 0) + 1; });
+  r.lines.forEach((l) => { counts[shown(l)] = (counts[shown(l)] || 0) + 1; });
   const over = r.overpay_estimate_minor || 0;
   view.innerHTML = `
   <section class="card verdict" style="--vc:${vc(r.verdict)}">
@@ -217,6 +296,7 @@ function result(s) {
     <span class="muted">${esc(t("bill_total", money(r.total_minor || 0, r.currency)))}</span>
     <div class="chips">${ORDER.filter((v) => counts[v]).map((v) => `<span class="chip" style="--vc:${vc(v)}"><span class="dot"></span>${counts[v]} · ${esc(t(VERDICT[v][1]))}</span>`).join("")}</div>
   </section>
+  ${r.prices_here === false ? `<section class="card note"><img src="img/ill_no_data.svg" alt=""><span>${esc(t("no_prices_place"))}</span></section>` : ""}
   ${r.flags?.length ? `<section class="card" style="border-color:rgba(253,93,93,.6)"><div class="sec" style="color:var(--coral)">${icon("help")}${esc(t("things_to_check"))}</div>
     ${r.flags.map((f) => `<span>•  ${esc(f.message)}</span>`).join("")}</section>` : ""}
   <h2 style="font-size:22px;margin-top:6px">${esc(t("line_by_line"))}</h2>
@@ -263,7 +343,7 @@ const lineCard = (cur) => (l) => {
       ${e.optional === "yes" ? `<p class="orange-t">${esc(t("optional_yes"))}</p>` : e.optional === "sometimes" ? `<p class="orange-t">${esc(t("optional_sometimes"))}</p>` : ""}</details>` : "";
   const name = l.plain_name || l.description;
   return `<section class="card" style="--vc:${vc(l.verdict)}">
-    <div class="lhead"><div><b>${esc(name)}</b>${name.toLowerCase() !== (l.description || "").toLowerCase() ? `<div class="muted small">${esc(t("on_the_bill", l.description))}</div>` : ""}</div>${vpill(l.verdict)}</div>
+    <div class="lhead"><div><b>${esc(name)}</b>${name.toLowerCase() !== (l.description || "").toLowerCase() ? `<div class="muted small">${esc(t("on_the_bill", l.description))}</div>` : ""}</div>${vpill(shown(l))}</div>
     <b style="font-weight:600">${esc(qty)}</b>${range}${ask}${more}</section>`;
 };
 
@@ -316,7 +396,7 @@ function checkText(text) {
 async function check(rows, answers = {}) {
   go({ name: "working", kind: "checking" });
   const body = {
-    region_id: S.region, currency: S.currency, rows, decimal_sep: COMMA_DECIMAL.has(S.currency) ? "," : ".",
+    region_id: S.place.id, currency: S.currency, rows, decimal_sep: COMMA_DECIMAL.has(S.currency) ? "," : ".",
     contribute: S.contribute, language: S.lang || "en",
   };
   if (S.category) body.category = S.category;
@@ -342,7 +422,13 @@ async function check(rows, answers = {}) {
   await loadLang(S.lang || "en");
   if (!S.billLang) S.billLang = S.lang;
   go({ name: store.get("onboarded", false) ? "home" : "onboarding" });
-  // Load the areas list; this also wakes the free server before the first check.
-  api("/v1/regions").then((r) => { if (r.length) { REGIONS = r; if (screen.name === "home") homeView(); } }).catch(() => {});
+  // Wake the free server before the first check. Before any place is picked, also learn the country's money.
+  if (!S.place.currency && S.place.cc) {
+    api(`/v1/countries/${S.place.cc}`).then((c) => {
+      S.place = { ...S.place, id: c.id, currency: c.currency };
+      if (!store.get("currency", null)) S.currency = c.currency;
+      if (screen.name === "home") homeView();
+    }).catch(() => {});
+  } else api("/health").catch(() => {});
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
