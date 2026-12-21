@@ -66,18 +66,20 @@ def _match_lines(catalogue: Catalogue, bill: ParsedBill, category: str | None,
     pads" on a bill that also lists "wheel alignment" is read as a car part, not a bike part.
     """
     answered = answered or {}
-    # A line the person already explained counts as naming its own kind of item.
+    # A line the person already explained is matched as their answer says. It does not vote on what the
+    # rest of the bill is about: saying "the screen is a phone" must not change how the car lines are read.
     hints = [([answered[i + 1]], []) if (i + 1) in answered else subcategory_hints(line.description)
              for i, line in enumerate(bill.lines)]
+    voters = [(i, line, hint) for i, (line, hint) in enumerate(zip(bill.lines, hints)) if (i + 1) not in answered]
     votes: Counter[str] = Counter()
     if category and "." in category:
         votes[category] += 3
-    for device, leaning in hints:
+    for _, _, (device, leaning) in voters:
         for key in device:
             votes[key] += 2
         for key in ([] if device else leaning):
             votes[key] += 1
-    for line, (device, _) in zip(bill.lines, hints):
+    for _, line, (device, _) in voters:
         first = catalogue.match(line.description, category, restrict=device or None)
         if first and first.confidence >= 0.8 and not first.alternatives:
             votes[first.item.key] += 1  # a line only one kind of thing can explain

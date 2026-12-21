@@ -110,3 +110,14 @@ def test_answering_one_line_leaves_the_others_alone(client):
 def test_bad_line_category_is_refused(client):
     body = {"region_id": "demo-city", "currency": "INR", "rows": ["Labour 300"], "line_categories": {"1": "DROP TABLE"}}
     assert client.post("/v1/check", json=body).status_code == 422
+
+
+def test_answer_does_not_change_how_other_lines_are_read(client):
+    # Found on the live app: on a short bill, answering "phone" for the screen made the brake pads unclear.
+    rows = ["Front brake pads 2400", "Car AC service 2600", "Screen replacement 3800"]
+    before = check(client, rows)["lines"]
+    body = {"region_id": "demo-city", "currency": "INR", "rows": rows, "line_categories": {"3": "electronics.phone"}}
+    after = client.post("/v1/check", json=body).json()["lines"]
+    assert [ln["item_code"] for ln in after[:2]] == [ln["item_code"] for ln in before[:2]]
+    assert [ln["verdict"] for ln in after[:2]] == [ln["verdict"] for ln in before[:2]]
+    assert after[2]["item_code"] == "ELE-PH-001" and after[2]["verdict"] != "unknown"
