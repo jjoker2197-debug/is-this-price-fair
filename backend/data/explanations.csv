@@ -1,0 +1,58 @@
+item_code,what_it_is,why_needed,optional
+VEH-2W-001,"The mechanic's charge for a routine service: checking and adjusting brakes, chain and controls.",Keeps the vehicle safe and running smoothly.,no
+VEH-2W-002,Oil that keeps the engine's moving parts from wearing out.,Old oil gets thin and dirty and stops protecting the engine.,no
+VEH-2W-003,A small filter that cleans the engine oil.,Usually changed with the engine oil.,sometimes
+VEH-2W-004,A filter that stops dust from entering the engine.,A dirty filter lowers mileage and power.,sometimes
+VEH-2W-005,The part that makes the spark to start the engine.,A worn plug causes hard starting and poor mileage.,sometimes
+VEH-2W-006,The front brake lining that presses on the wheel drum to stop the vehicle.,Worn shoes make braking weak and unsafe.,no
+VEH-2W-007,The rear brake lining that presses on the wheel drum to stop the vehicle.,Worn shoes make braking weak and unsafe.,no
+VEH-2W-008,Pads that squeeze the front brake disc to stop the vehicle.,Worn pads make braking weak and can damage the disc.,no
+VEH-2W-010,The chain and the two toothed wheels (sprockets) that drive the rear wheel.,A stretched chain slips and wears the sprockets; they are usually changed together.,sometimes
+VEH-2W-011,Friction plates inside the clutch that pass engine power to the wheel.,Worn plates make the vehicle slip and lose pickup.,sometimes
+VEH-2W-014,The battery that powers the starter and lights.,An old battery fails to start the vehicle.,sometimes
+VEH-2W-018,Repair of a hole in the tube or tyre.,Fixes a flat tyre without buying a new tube.,no
+VEH-CAR-007,Pads that squeeze the front brake discs to stop the car.,Worn pads make braking weak and can damage the discs.,no
+VEH-CAR-009,The set of clutch plate pressure plate and bearing.,Replaced when the clutch slips or is hard to press.,sometimes
+VEH-CAR-012,Adjusting the angles of the wheels so the car goes straight.,Bad alignment wears tyres unevenly.,sometimes
+VEH-CAR-017,Refilling the refrigerant gas in the car's air conditioner.,Needed when cooling is weak; a leak should be fixed first or the gas will escape again.,sometimes
+ELE-PH-001,A new display for the phone.,Needed when the screen is cracked or the touch does not work.,no
+ELE-PH-002,A new battery for the phone.,Needed when the battery drains fast or swells.,sometimes
+APP-AC-001,Cleaning the AC filters coils and drain.,Keeps cooling strong and lowers electricity use.,sometimes
+APP-AC-002,Refilling the refrigerant gas in the air conditioner.,Needed when cooling is weak; ask whether they found and fixed the leak.,sometimes
+APP-ANY-001,A fixed charge for the technician to visit and check the problem.,Often waived or adjusted if you go ahead with the repair; ask.,sometimes
+HOM-PL-001,Repair of a dripping or broken tap or mixer.,Stops leaks and water waste.,no
+HOM-EL-001,A new switch or socket point including wiring to it.,Adds a place to plug in or switch on.,no
+HOM-EL-007,A small switch in the fuse box that cuts power when a circuit is overloaded.,A faulty MCB trips often or fails to protect the wiring.,no
+HOM-EL-008,Fixing a tube light or LED batten to the wall and wiring it.,Needed when adding or replacing a light.,no
+HOM-EL-009,Fixing loose or burnt switches and sockets in a switchboard.,Loose connections can spark and heat up.,no
+HOM-EL-010,The large battery that stores power for a home inverter.,Old batteries hold less charge and give shorter backup.,no
+HOM-EL-011,"Laying new wire to one light, fan or socket point.","Needed for new points or to replace old, unsafe wire.",no
+HOM-PL-008,Fixing a wash basin to the wall and connecting its tap and drain.,Needed for a new or replaced basin.,no
+HOM-PL-009,Fixing a toilet seat (WC) and connecting it to the water and drain lines.,Needed for a new or replaced toilet.,no
+APP-GY-002,Mounting a geyser and connecting its water pipes and power.,Needed for a new or moved geyser.,no
+APP-GY-003,Cleaning scale from the tank and checking the element and thermostat.,Scale makes the geyser slow and costly to run.,sometimes
+APP-WP-003,"Cleaning the purifier and checking filters, pump and flow.",Keeps the water clean and the purifier working.,sometimes
+APP-WM-004,The motor that turns the drum.,A failed motor stops washing or spinning.,no
+APP-WM-005,Cleaning the drum and filters and checking hoses and belts.,"Prevents smells, leaks and breakdowns.",sometimes
+APP-FR-005,"Checking cooling, cleaning the coils and testing the parts.",Keeps the fridge cooling well and saves power.,sometimes
+APP-AC-007,Safely removing an AC and storing its gas in the outdoor unit.,Needed before moving or replacing an AC.,no
+ELE-LP-006,Adding or replacing the laptop's working memory.,More memory makes a slow laptop faster.,yes
+ELE-LP-007,Cleaning dust from the fan and replacing thermal paste.,Stops overheating and sudden shutdowns.,sometimes
+ELE-LP-008,Fixing or replacing the hinges that hold the screen.,A broken hinge can crack the screen.,no
+ELE-LP-009,The power adapter that charges the laptop.,Needed when the old charger stops working.,no
+ELE-LP-010,Repairing faults on the laptop's main circuit board.,Needed when the laptop will not turn on or charge.,no
+HOM-PA-005,Spreading and smoothing wall putty before painting.,Gives a smooth wall so the paint looks even.,sometimes
+HOM-CA-003,Replacing a worn door or cupboard hinge.,A loose hinge makes doors sag and not close.,no
+HOM-CA-004,"Fixing shelves, doors, channels or locks of a wardrobe.",Needed when parts break or stick.,no
+HOM-CA-005,Sanding and polishing wooden furniture.,Protects the wood and restores its look.,yes
+HOM-TI-003,"Fixing tiles to a wall, usually in a bathroom or kitchen.",Needed for new or replaced wall tiles.,no
+HOM-WP-002,Coating a bathroom floor and walls so water cannot seep through.,Stops dampness and leaks to rooms below.,no
+FARM-TR-007,"Routine tractor service: oil, filters, greasing and checks.",Keeps the tractor reliable in the field.,no
+FARM-TR-008,Engine oil for a tractor's diesel engine.,Old oil stops protecting the engine.,no
+FARM-TR-009,The smaller steering tyre at the front of a tractor.,Worn tyres make steering unsafe.,no
+FARM-TR-010,The battery that starts the tractor.,An old battery fails to start the engine.,no
+FARM-PU-003,The motor of a pump that sits deep inside a borewell.,A burnt motor stops the water supply.,no
+FARM-PU-004,"Repairing a water pump: seals, bearings, wiring or impeller.",Needed when the pump leaks or gives little water.,no
+FARM-PU-005,Fixing the starter box that switches the pump on and protects it.,A faulty starter can burn the motor.,no
+VEH-CAR-026,"Cleaning the car AC, checking gas pressure and the compressor.",Keeps the AC cooling well.,sometimes
+VEH-CAR-027,Washing the car inside and out.,Optional; not needed for the car to run.,yes

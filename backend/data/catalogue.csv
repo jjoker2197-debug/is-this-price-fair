@@ -1,0 +1,150 @@
+item_code,category,subcategory,name_en,unit,line_kind,quality_tiers
+VEH-2W-001,vehicle,two_wheeler,General service labour,job,labour,provider
+VEH-2W-002,vehicle,two_wheeler,Engine oil,litre,part,Q1-Q4
+VEH-2W-003,vehicle,two_wheeler,Oil filter,piece,part,Q1-Q4
+VEH-2W-004,vehicle,two_wheeler,Air filter,piece,part,Q1-Q4
+VEH-2W-005,vehicle,two_wheeler,Spark plug,piece,part,Q1-Q4
+VEH-2W-006,vehicle,two_wheeler,Brake shoe set front,set,part,Q1-Q5
+VEH-2W-007,vehicle,two_wheeler,Brake shoe set rear,set,part,Q1-Q5
+VEH-2W-008,vehicle,two_wheeler,Disc brake pads front,set,part,Q1-Q4
+VEH-2W-009,vehicle,two_wheeler,Brake fluid,ml,consumable,Q1-Q4
+VEH-2W-010,vehicle,two_wheeler,Chain and sprocket kit,kit,part,Q1-Q4
+VEH-2W-011,vehicle,two_wheeler,Clutch plate set,set,part,Q1-Q4
+VEH-2W-012,vehicle,two_wheeler,Clutch cable,piece,part,Q1-Q4
+VEH-2W-013,vehicle,two_wheeler,Accelerator cable,piece,part,Q1-Q4
+VEH-2W-014,vehicle,two_wheeler,Battery 12V,piece,part,Q1-Q5
+VEH-2W-015,vehicle,two_wheeler,Tyre front,piece,part,Q1-Q4
+VEH-2W-016,vehicle,two_wheeler,Tyre rear,piece,part,Q1-Q4
+VEH-2W-017,vehicle,two_wheeler,Tube,piece,part,Q1-Q4
+VEH-2W-018,vehicle,two_wheeler,Puncture repair,job,labour,provider
+VEH-2W-019,vehicle,two_wheeler,Front fork oil seal,set,part,Q1-Q4
+VEH-2W-020,vehicle,two_wheeler,Rear shock absorber,piece,part,Q1-Q5
+VEH-2W-021,vehicle,two_wheeler,Headlight bulb,piece,part,Q1-Q4
+VEH-2W-022,vehicle,two_wheeler,Indicator assembly,piece,part,Q1-Q5
+VEH-2W-023,vehicle,two_wheeler,Carburettor cleaning,job,labour,provider
+VEH-2W-024,vehicle,two_wheeler,Fuel injector cleaning,job,labour,provider
+VEH-2W-025,vehicle,two_wheeler,Self starter motor repair,job,labour,provider
+VEH-2W-026,vehicle,two_wheeler,Wiring repair,hour,labour,provider
+VEH-2W-027,vehicle,two_wheeler,Washing,job,fee,provider
+VEH-CAR-001,vehicle,car,Car periodic service labour,job,labour,provider
+VEH-CAR-002,vehicle,car,Car engine oil,litre,part,Q1-Q4
+VEH-CAR-003,vehicle,car,Car oil filter,piece,part,Q1-Q4
+VEH-CAR-004,vehicle,car,Car air filter,piece,part,Q1-Q4
+VEH-CAR-005,vehicle,car,Cabin AC filter,piece,part,Q1-Q4
+VEH-CAR-006,vehicle,car,Fuel filter,piece,part,Q1-Q4
+VEH-CAR-007,vehicle,car,Car brake pads front,set,part,Q1-Q4
+VEH-CAR-008,vehicle,car,Brake discs front,pair,part,Q1-Q4
+VEH-CAR-009,vehicle,car,Car clutch kit,kit,part,Q1-Q4
+VEH-CAR-010,vehicle,car,Clutch replacement labour,job,labour,provider
+VEH-CAR-011,vehicle,car,Car battery,piece,part,Q1-Q5
+VEH-CAR-012,vehicle,car,Wheel alignment,job,labour,provider
+VEH-CAR-013,vehicle,car,Wheel balancing,job,labour,provider
+VEH-CAR-014,vehicle,car,Car tyre,piece,part,Q1-Q4
+VEH-CAR-015,vehicle,car,Shock absorber front,piece,part,Q1-Q5
+VEH-CAR-016,vehicle,car,Suspension bush kit,kit,part,Q1-Q4
+VEH-CAR-017,vehicle,car,Car AC gas refill,job,part,Q1-Q4
+VEH-CAR-018,vehicle,car,Coolant,litre,consumable,Q1-Q4
+VEH-CAR-019,vehicle,car,Timing belt kit,kit,part,Q1-Q4
+VEH-CAR-020,vehicle,car,Car spark plugs set,set,part,Q1-Q4
+VEH-CAR-021,vehicle,car,Wiper blades,pair,part,Q1-Q4
+VEH-CAR-022,vehicle,car,Dent repair per panel,panel,labour,provider
+VEH-CAR-023,vehicle,car,Painting per panel,panel,labour,provider
+VEH-CAR-024,vehicle,car,Diagnostic scan,job,fee,provider
+VEH-CAR-025,vehicle,car,Towing,km,fee,provider
+FARM-TR-001,farm,tractor,Tractor hydraulic pump seal kit,kit,part,Q1-Q4
+FARM-TR-002,farm,tractor,Tractor hydraulic oil,litre,part,Q1-Q4
+FARM-TR-003,farm,tractor,Tractor clutch plate,piece,part,Q1-Q4
+FARM-TR-004,farm,tractor,Tractor fuel injection pump service,job,labour,provider
+FARM-TR-005,farm,tractor,Tractor radiator repair,job,labour,provider
+FARM-TR-006,farm,tractor,Tractor rear tyre,piece,part,Q1-Q4
+FARM-PU-001,farm,pump,Pump motor rewinding,job,labour,provider
+FARM-PU-002,farm,pump,Pump impeller,piece,part,Q1-Q4
+ELE-PH-001,electronics,phone,Screen replacement,job,part,Q1-Q5
+ELE-PH-002,electronics,phone,Battery replacement,job,part,Q1-Q5
+ELE-PH-003,electronics,phone,Charging port repair,job,part,Q1-Q4
+ELE-PH-004,electronics,phone,Back glass replacement,job,part,Q1-Q4
+ELE-PH-005,electronics,phone,Rear camera replacement,job,part,Q1-Q5
+ELE-PH-006,electronics,phone,Speaker replacement,job,part,Q1-Q4
+ELE-PH-007,electronics,phone,Water damage cleaning,job,labour,provider
+ELE-PH-008,electronics,phone,Software reinstall,job,labour,provider
+ELE-PH-009,electronics,phone,Motherboard repair,job,labour,provider
+ELE-LP-001,electronics,laptop,Laptop screen replacement,job,part,Q1-Q5
+ELE-LP-002,electronics,laptop,Laptop battery replacement,job,part,Q1-Q5
+ELE-LP-003,electronics,laptop,Laptop keyboard replacement,job,part,Q1-Q4
+ELE-LP-004,electronics,laptop,Laptop SSD upgrade,job,part,Q1-Q3
+ELE-LP-005,electronics,laptop,Laptop OS reinstall,job,labour,provider
+APP-AC-001,appliance,air_conditioner,AC service and cleaning,job,labour,provider
+APP-AC-002,appliance,air_conditioner,AC gas refill,job,part,Q1-Q4
+APP-AC-003,appliance,air_conditioner,AC leak repair,job,labour,provider
+APP-AC-004,appliance,air_conditioner,AC capacitor,piece,part,Q1-Q4
+APP-AC-005,appliance,air_conditioner,AC PCB repair,job,labour,provider
+APP-AC-006,appliance,air_conditioner,AC installation,job,labour,provider
+APP-FR-001,appliance,fridge,Fridge gas refill,job,part,Q1-Q4
+APP-FR-002,appliance,fridge,Fridge thermostat,piece,part,Q1-Q4
+APP-FR-003,appliance,fridge,Fridge relay and overload,set,part,Q1-Q4
+APP-FR-004,appliance,fridge,Fridge compressor replacement,job,part,Q1-Q5
+APP-WM-001,appliance,washing_machine,Washing machine drain pump,piece,part,Q1-Q4
+APP-WM-002,appliance,washing_machine,Washing machine drum bearing,set,part,Q1-Q4
+APP-WM-003,appliance,washing_machine,Washing machine inlet valve,piece,part,Q1-Q4
+APP-WP-001,appliance,water_purifier,Water purifier filter set,set,part,Q1-Q4
+APP-WP-002,appliance,water_purifier,RO membrane,piece,part,Q1-Q4
+APP-GY-001,appliance,water_heater,Geyser heating element,piece,part,Q1-Q4
+APP-ANY-001,appliance,any,Visit or inspection charge,visit,fee,provider
+HOM-PL-001,home,plumbing,Tap or mixer repair,job,labour,provider
+HOM-PL-002,home,plumbing,Tap replacement,piece,part,Q1-Q4
+HOM-PL-003,home,plumbing,Leak fixing,job,labour,provider
+HOM-PL-004,home,plumbing,Pipe replacement,metre,part,Q1-Q4
+HOM-PL-005,home,plumbing,Flush tank repair,job,labour,provider
+HOM-PL-006,home,plumbing,Drain cleaning,job,labour,provider
+HOM-PL-007,home,plumbing,Water tank cleaning,job,labour,provider
+HOM-EL-001,home,electrical,New switch or socket point,point,labour,provider
+HOM-EL-002,home,electrical,Fan installation,piece,labour,provider
+HOM-EL-003,home,electrical,Wiring,metre,part,Q1-Q4
+HOM-EL-004,home,electrical,Switchboard replacement,piece,part,Q1-Q4
+HOM-EL-005,home,electrical,Electrical fault finding,job,labour,provider
+HOM-EL-006,home,electrical,Inverter installation,job,labour,provider
+HOM-PA-001,home,painting,Interior painting labour,sq_ft,labour,provider
+HOM-PA-002,home,painting,Interior emulsion paint,litre,part,Q1-Q4
+HOM-PA-003,home,painting,Wall putty,kg,part,Q1-Q4
+HOM-PA-004,home,painting,Primer,litre,part,Q1-Q4
+HOM-WP-001,home,waterproofing,Roof waterproofing,sq_ft,labour,provider
+HOM-CA-001,home,carpentry,Door repair,job,labour,provider
+HOM-CA-002,home,carpentry,Lock replacement,piece,part,Q1-Q4
+HOM-TI-001,home,tiling,Floor tiling labour,sq_ft,labour,provider
+HOM-TI-002,home,tiling,Tile adhesive,kg,part,Q1-Q4
+HOM-PC-001,home,pest_control,General pest control,sq_ft,labour,provider
+HOM-PC-002,home,pest_control,Termite treatment,sq_ft,labour,provider
+HOM-EL-007,home,electrical,MCB replacement,piece,part,Q1-Q4
+HOM-EL-008,home,electrical,Tube light or LED batten installation,piece,labour,provider
+HOM-EL-009,home,electrical,Switchboard repair,job,labour,provider
+HOM-EL-010,home,electrical,Inverter battery,piece,part,Q1-Q5
+HOM-EL-011,home,electrical,Wiring per point,point,labour,provider
+HOM-PL-008,home,plumbing,Wash basin installation,job,labour,provider
+HOM-PL-009,home,plumbing,Toilet seat installation,job,labour,provider
+APP-GY-002,appliance,water_heater,Geyser installation,job,labour,provider
+APP-GY-003,appliance,water_heater,Geyser service,job,labour,provider
+APP-WP-003,appliance,water_purifier,RO service,job,labour,provider
+APP-WM-004,appliance,washing_machine,Washing machine motor,piece,part,Q1-Q4
+APP-WM-005,appliance,washing_machine,Washing machine service,job,labour,provider
+APP-FR-005,appliance,fridge,Fridge service,job,labour,provider
+APP-AC-007,appliance,air_conditioner,AC uninstallation,job,labour,provider
+ELE-LP-006,electronics,laptop,Laptop RAM upgrade,job,part,Q1-Q4
+ELE-LP-007,electronics,laptop,Laptop general service,job,labour,provider
+ELE-LP-008,electronics,laptop,Laptop hinge repair,job,labour,provider
+ELE-LP-009,electronics,laptop,Laptop charger,piece,part,Q1-Q4
+ELE-LP-010,electronics,laptop,Laptop motherboard repair,job,labour,provider
+HOM-PA-005,home,painting,Putty application labour,sq_ft,labour,provider
+HOM-CA-003,home,carpentry,Hinge replacement,piece,part,Q1-Q4
+HOM-CA-004,home,carpentry,Wardrobe repair,job,labour,provider
+HOM-CA-005,home,carpentry,Furniture polish,sq_ft,labour,provider
+HOM-TI-003,home,tiling,Wall tiling labour,sq_ft,labour,provider
+HOM-WP-002,home,waterproofing,Bathroom waterproofing,sq_ft,labour,provider
+FARM-TR-007,farm,tractor,Tractor general service,job,labour,provider
+FARM-TR-008,farm,tractor,Tractor engine oil,litre,part,Q1-Q4
+FARM-TR-009,farm,tractor,Tractor front tyre,piece,part,Q1-Q4
+FARM-TR-010,farm,tractor,Tractor battery,piece,part,Q1-Q5
+FARM-PU-003,farm,pump,Submersible pump motor,piece,part,Q1-Q4
+FARM-PU-004,farm,pump,Pump repair,job,labour,provider
+FARM-PU-005,farm,pump,Pump starter panel repair,job,labour,provider
+VEH-CAR-026,vehicle,car,Car AC service,job,labour,provider
+VEH-CAR-027,vehicle,car,Car wash,job,fee,provider

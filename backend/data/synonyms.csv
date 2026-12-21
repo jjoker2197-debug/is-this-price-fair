@@ -1,0 +1,500 @@
+item_code,language,name
+VEH-2W-001,hi,सर्विस मज़दूरी
+VEH-2W-001,bn,সার্ভিসিং মজুরি
+VEH-2W-001,mr,सर्व्हिसिंग मजुरी
+VEH-2W-001,ta,சர்வீஸ் கூலி
+VEH-2W-001,te,సర్వీస్ కూలీ
+VEH-2W-001,gu,સર્વિસ મજૂરી
+VEH-2W-001,kn,ಸರ್ವೀಸ್ ಕೂಲಿ
+VEH-2W-001,ml,സർവീസ് കൂലി
+VEH-2W-001,pa,ਸਰਵਿਸ ਮਜ਼ਦੂਰੀ
+VEH-2W-001,ur,سروس مزدوری
+VEH-2W-001,ar,أجرة الصيانة الدورية
+VEH-2W-001,sw,gharama ya huduma
+VEH-2W-001,id,jasa servis
+VEH-2W-001,es,mano de obra de servicio
+VEH-2W-001,pt,mão de obra da revisão
+VEH-2W-001,fr,main d'œuvre entretien
+VEH-2W-002,hi,इंजन ऑयल
+VEH-2W-002,bn,ইঞ্জিন অয়েল
+VEH-2W-002,mr,इंजिन ऑइल
+VEH-2W-002,ta,இன்ஜின் ஆயில்
+VEH-2W-002,te,ఇంజిన్ ఆయిల్
+VEH-2W-002,gu,એન્જિન ઓઇલ
+VEH-2W-002,kn,ಇಂಜಿನ್ ಆಯಿಲ್
+VEH-2W-002,ml,എഞ്ചിൻ ഓയിൽ
+VEH-2W-002,pa,ਇੰਜਣ ਤੇਲ
+VEH-2W-002,ur,انجن آئل
+VEH-2W-002,ar,زيت المحرك
+VEH-2W-002,sw,mafuta ya injini
+VEH-2W-002,id,oli mesin
+VEH-2W-002,es,aceite de motor
+VEH-2W-002,pt,óleo do motor
+VEH-2W-002,fr,huile moteur
+VEH-2W-003,hi,ऑयल फ़िल्टर
+VEH-2W-003,bn,অয়েল ফিল্টার
+VEH-2W-003,mr,ऑइल फिल्टर
+VEH-2W-003,ta,ஆயில் ஃபில்டர்
+VEH-2W-003,te,ఆయిల్ ఫిల్టర్
+VEH-2W-003,gu,ઓઇલ ફિલ્ટર
+VEH-2W-003,kn,ಆಯಿಲ್ ಫಿಲ್ಟರ್
+VEH-2W-003,ml,ഓയിൽ ഫിൽട്ടർ
+VEH-2W-003,pa,ਤੇਲ ਫਿਲਟਰ
+VEH-2W-003,ur,آئل فلٹر
+VEH-2W-003,ar,فلتر الزيت
+VEH-2W-003,sw,kichujio cha mafuta
+VEH-2W-003,id,filter oli
+VEH-2W-003,es,filtro de aceite
+VEH-2W-003,pt,filtro de óleo
+VEH-2W-003,fr,filtre à huile
+VEH-2W-005,hi,स्पार्क प्लग
+VEH-2W-005,bn,স্পার্ক প্লাগ
+VEH-2W-005,mr,स्पार्क प्लग
+VEH-2W-005,ta,ஸ்பார்க் பிளக்
+VEH-2W-005,te,స్పార్క్ ప్లగ్
+VEH-2W-005,gu,સ્પાર્ક પ્લગ
+VEH-2W-005,kn,ಸ್ಪಾರ್ಕ್ ಪ್ಲಗ್
+VEH-2W-005,ml,സ്പാർക്ക് പ്ലഗ്
+VEH-2W-005,pa,ਸਪਾਰਕ ਪਲੱਗ
+VEH-2W-005,ur,اسپارک پلگ
+VEH-2W-005,ar,شمعة الإشعال
+VEH-2W-005,sw,plagi
+VEH-2W-005,id,busi
+VEH-2W-005,es,bujía
+VEH-2W-005,pt,vela de ignição
+VEH-2W-005,fr,bougie d'allumage
+VEH-2W-006,hi,आगे का ब्रेक शू
+VEH-2W-006,bn,সামনের ব্রেক শু
+VEH-2W-006,mr,पुढचा ब्रेक शू
+VEH-2W-006,ta,முன் பிரேக் ஷூ
+VEH-2W-006,te,ముందు బ్రేక్ షూ
+VEH-2W-006,gu,આગળનું બ્રેક શૂ
+VEH-2W-006,kn,ಮುಂದಿನ ಬ್ರೇಕ್ ಶೂ
+VEH-2W-006,ml,മുൻ ബ്രേക്ക് ഷൂ
+VEH-2W-006,pa,ਅਗਲਾ ਬ੍ਰੇਕ ਸ਼ੂ
+VEH-2W-006,ur,اگلا بریک شو
+VEH-2W-006,ar,تيل الفرامل الأمامي
+VEH-2W-006,sw,breki za mbele
+VEH-2W-006,id,kampas rem depan
+VEH-2W-006,es,zapatas de freno delanteras
+VEH-2W-006,pt,sapata de freio dianteira
+VEH-2W-006,fr,mâchoires de frein avant
+VEH-2W-007,hi,पीछे का ब्रेक शू
+VEH-2W-007,bn,পেছনের ব্রেক শু
+VEH-2W-007,mr,मागचा ब्रेक शू
+VEH-2W-007,ta,பின் பிரேக் ஷூ
+VEH-2W-007,te,వెనుక బ్రేక్ షూ
+VEH-2W-007,gu,પાછળનું બ્રેક શૂ
+VEH-2W-007,kn,ಹಿಂದಿನ ಬ್ರೇಕ್ ಶೂ
+VEH-2W-007,ml,പിൻ ബ്രേക്ക് ഷൂ
+VEH-2W-007,pa,ਪਿਛਲਾ ਬ੍ਰੇਕ ਸ਼ੂ
+VEH-2W-007,ur,پچھلا بریک شو
+VEH-2W-007,ar,تيل الفرامل الخلفي
+VEH-2W-007,sw,breki za nyuma
+VEH-2W-007,id,kampas rem belakang
+VEH-2W-007,es,zapatas de freno traseras
+VEH-2W-007,pt,sapata de freio traseira
+VEH-2W-007,fr,mâchoires de frein arrière
+VEH-2W-010,hi,चेन स्प्रोकेट किट
+VEH-2W-010,bn,চেন স্প্রকেট কিট
+VEH-2W-010,mr,चेन स्प्रॉकेट किट
+VEH-2W-010,ta,செயின் ஸ்ப்ராக்கெட் கிட்
+VEH-2W-010,te,చైన్ స్ప్రాకెట్ కిట్
+VEH-2W-010,gu,ચેન સ્પ્રોકેટ કિટ
+VEH-2W-010,kn,ಚೈನ್ ಸ್ಪ್ರಾಕೆಟ್ ಕಿಟ್
+VEH-2W-010,ml,ചെയിൻ സ്പ്രോക്കറ്റ് കിറ്റ്
+VEH-2W-010,pa,ਚੇਨ ਸਪ੍ਰੋਕੇਟ ਕਿੱਟ
+VEH-2W-010,ur,چین اسپراکٹ کٹ
+VEH-2W-010,ar,طقم الجنزير والترس
+VEH-2W-010,sw,seti ya mnyororo na sproketi
+VEH-2W-010,id,gear set rantai
+VEH-2W-010,es,kit de cadena y piñones
+VEH-2W-010,pt,kit relação
+VEH-2W-010,fr,kit chaîne
+VEH-2W-011,hi,क्लच प्लेट
+VEH-2W-011,bn,ক্লাচ প্লেট
+VEH-2W-011,mr,क्लच प्लेट
+VEH-2W-011,ta,கிளட்ச் பிளேட்
+VEH-2W-011,te,క్లచ్ ప్లేట్
+VEH-2W-011,gu,ક્લચ પ્લેટ
+VEH-2W-011,kn,ಕ್ಲಚ್ ಪ್ಲೇಟ್
+VEH-2W-011,ml,ക്ലച്ച് പ്ലേറ്റ്
+VEH-2W-011,pa,ਕਲੱਚ ਪਲੇਟ
+VEH-2W-011,ur,کلچ پلیٹ
+VEH-2W-011,ar,أسطوانات الكلتش
+VEH-2W-011,sw,sahani za klachi
+VEH-2W-011,id,kampas kopling
+VEH-2W-011,es,discos de embrague
+VEH-2W-011,pt,discos de embreagem
+VEH-2W-011,fr,disques d'embrayage
+VEH-2W-014,hi,बैटरी
+VEH-2W-014,bn,ব্যাটারি
+VEH-2W-014,mr,बॅटरी
+VEH-2W-014,ta,பேட்டரி
+VEH-2W-014,te,బ్యాటరీ
+VEH-2W-014,gu,બેટરી
+VEH-2W-014,kn,ಬ್ಯಾಟರಿ
+VEH-2W-014,ml,ബാറ്ററി
+VEH-2W-014,pa,ਬੈਟਰੀ
+VEH-2W-014,ur,بیٹری
+VEH-2W-014,ar,بطارية
+VEH-2W-014,sw,betri
+VEH-2W-014,id,aki
+VEH-2W-014,es,batería
+VEH-2W-014,pt,bateria
+VEH-2W-014,fr,batterie
+VEH-2W-018,hi,पंक्चर रिपेयर
+VEH-2W-018,bn,পাংচার মেরামত
+VEH-2W-018,mr,पंक्चर दुरुस्ती
+VEH-2W-018,ta,பஞ்சர் சரிசெய்தல்
+VEH-2W-018,te,పంక్చర్ రిపేర్
+VEH-2W-018,gu,પંક્ચર રિપેર
+VEH-2W-018,kn,ಪಂಕ್ಚರ್ ರಿಪೇರಿ
+VEH-2W-018,ml,പഞ്ചർ നന്നാക്കൽ
+VEH-2W-018,pa,ਪੰਕਚਰ ਮੁਰੰਮਤ
+VEH-2W-018,ur,پنکچر مرمت
+VEH-2W-018,ar,إصلاح ثقب الإطار
+VEH-2W-018,sw,kuziba pancha
+VEH-2W-018,id,tambal ban
+VEH-2W-018,es,reparación de pinchazo
+VEH-2W-018,pt,conserto de furo
+VEH-2W-018,fr,réparation de crevaison
+ELE-PH-001,hi,स्क्रीन बदलना
+ELE-PH-001,bn,স্ক্রিন পরিবর্তন
+ELE-PH-001,mr,स्क्रीन बदलणे
+ELE-PH-001,ta,ஸ்கிரீன் மாற்றம்
+ELE-PH-001,te,స్క్రీన్ మార్పు
+ELE-PH-001,gu,સ્ક્રીન બદલવી
+ELE-PH-001,kn,ಸ್ಕ್ರೀನ್ ಬದಲಾವಣೆ
+ELE-PH-001,ml,സ്ക്രീൻ മാറ്റൽ
+ELE-PH-001,pa,ਸਕ੍ਰੀਨ ਬਦਲਣਾ
+ELE-PH-001,ur,اسکرین تبدیلی
+ELE-PH-001,ar,تغيير الشاشة
+ELE-PH-001,sw,kubadilisha skrini
+ELE-PH-001,id,ganti layar
+ELE-PH-001,es,cambio de pantalla
+ELE-PH-001,pt,troca de tela
+ELE-PH-001,fr,remplacement d'écran
+ELE-PH-002,hi,बैटरी बदलना
+ELE-PH-002,bn,ব্যাটারি পরিবর্তন
+ELE-PH-002,mr,बॅटरी बदलणे
+ELE-PH-002,ta,பேட்டரி மாற்றம்
+ELE-PH-002,te,బ్యాటరీ మార్పు
+ELE-PH-002,gu,બેટરી બદલવી
+ELE-PH-002,kn,ಬ್ಯಾಟರಿ ಬದಲಾವಣೆ
+ELE-PH-002,ml,ബാറ്ററി മാറ്റൽ
+ELE-PH-002,pa,ਬੈਟਰੀ ਬਦਲਣਾ
+ELE-PH-002,ur,بیٹری تبدیلی
+ELE-PH-002,ar,تغيير البطارية
+ELE-PH-002,sw,kubadilisha betri
+ELE-PH-002,id,ganti baterai
+ELE-PH-002,es,cambio de batería
+ELE-PH-002,pt,troca de bateria
+ELE-PH-002,fr,remplacement de batterie
+APP-AC-001,hi,एसी सर्विस
+APP-AC-001,bn,এসি সার্ভিস
+APP-AC-001,mr,एसी सर्व्हिसिंग
+APP-AC-001,ta,ஏசி சர்வீஸ்
+APP-AC-001,te,ఏసీ సర్వీస్
+APP-AC-001,gu,એસી સર્વિસ
+APP-AC-001,kn,ಎಸಿ ಸರ್ವೀಸ್
+APP-AC-001,ml,എസി സർവീസ്
+APP-AC-001,pa,ਏਸੀ ਸਰਵਿਸ
+APP-AC-001,ur,اے سی سروس
+APP-AC-001,ar,صيانة المكيف
+APP-AC-001,sw,huduma ya AC
+APP-AC-001,id,servis AC
+APP-AC-001,es,mantenimiento de aire acondicionado
+APP-AC-001,pt,limpeza de ar-condicionado
+APP-AC-001,fr,entretien climatisation
+APP-AC-002,hi,एसी गैस भरना
+APP-AC-002,bn,এসি গ্যাস ভরা
+APP-AC-002,mr,एसी गॅस भरणे
+APP-AC-002,ta,ஏசி கேஸ் நிரப்புதல்
+APP-AC-002,te,ఏసీ గ్యాస్ ఫిల్లింగ్
+APP-AC-002,gu,એસી ગેસ ભરવો
+APP-AC-002,kn,ಎಸಿ ಗ್ಯಾಸ್ ತುಂಬಿಸುವುದು
+APP-AC-002,ml,എസി ഗ്യാസ് നിറയ്ക്കൽ
+APP-AC-002,pa,ਏਸੀ ਗੈਸ ਭਰਨਾ
+APP-AC-002,ur,اے سی گیس بھروائی
+APP-AC-002,ar,تعبئة غاز المكيف
+APP-AC-002,sw,kujaza gesi ya AC
+APP-AC-002,id,isi freon AC
+APP-AC-002,es,recarga de gas del aire acondicionado
+APP-AC-002,pt,recarga de gás do ar-condicionado
+APP-AC-002,fr,recharge de gaz climatisation
+APP-ANY-001,hi,विज़िट चार्ज
+APP-ANY-001,bn,ভিজিট চার্জ
+APP-ANY-001,mr,व्हिजिट चार्ज
+APP-ANY-001,ta,வருகை கட்டணம்
+APP-ANY-001,te,విజిట్ చార్జ్
+APP-ANY-001,gu,વિઝિટ ચાર્જ
+APP-ANY-001,kn,ವಿಸಿಟ್ ಚಾರ್ಜ್
+APP-ANY-001,ml,സന്ദർശന ചാർജ്
+APP-ANY-001,pa,ਵਿਜ਼ਿਟ ਚਾਰਜ
+APP-ANY-001,ur,وزٹ چارج
+APP-ANY-001,ar,رسوم الزيارة
+APP-ANY-001,sw,ada ya kutembelea
+APP-ANY-001,id,biaya kunjungan
+APP-ANY-001,es,cargo por visita
+APP-ANY-001,pt,taxa de visita
+APP-ANY-001,fr,frais de déplacement
+HOM-PL-001,hi,नल की मरम्मत
+HOM-PL-001,bn,কল মেরামত
+HOM-PL-001,mr,नळ दुरुस्ती
+HOM-PL-001,ta,குழாய் பழுது பார்த்தல்
+HOM-PL-001,te,కుళాయి రిపేర్
+HOM-PL-001,gu,નળ રિપેર
+HOM-PL-001,kn,ನಲ್ಲಿ ರಿಪೇರಿ
+HOM-PL-001,ml,ടാപ്പ് നന്നാക്കൽ
+HOM-PL-001,pa,ਟੂਟੀ ਮੁਰੰਮਤ
+HOM-PL-001,ur,نل کی مرمت
+HOM-PL-001,ar,إصلاح الحنفية
+HOM-PL-001,sw,kurekebisha bomba
+HOM-PL-001,id,perbaikan keran
+HOM-PL-001,es,reparación de grifo
+HOM-PL-001,pt,conserto de torneira
+HOM-PL-001,fr,réparation de robinet
+HOM-EL-002,hi,पंखा लगाना
+HOM-EL-002,bn,ফ্যান লাগানো
+HOM-EL-002,mr,पंखा बसवणे
+HOM-EL-002,ta,மின்விசிறி பொருத்துதல்
+HOM-EL-002,te,ఫ్యాన్ బిగింపు
+HOM-EL-002,gu,પંખો ફિટ કરવો
+HOM-EL-002,kn,ಫ್ಯಾನ್ ಅಳವಡಿಕೆ
+HOM-EL-002,ml,ഫാൻ ഘടിപ്പിക്കൽ
+HOM-EL-002,pa,ਪੱਖਾ ਲਗਾਉਣਾ
+HOM-EL-002,ur,پنکھا لگانا
+HOM-EL-002,ar,تركيب مروحة
+HOM-EL-002,sw,kufunga feni
+HOM-EL-002,id,pasang kipas
+HOM-EL-002,es,instalación de ventilador
+HOM-EL-002,pt,instalação de ventilador
+HOM-EL-002,fr,installation de ventilateur
+VEH-2W-002,hi-Latn,mobil oil
+VEH-2W-002,hi-Latn,engine tel
+VEH-2W-002,pt,oleo do motor
+VEH-2W-005,es,bujia
+VEH-2W-005,pt,vela de ignicao
+VEH-2W-006,hi,ब्रेक शू
+VEH-2W-006,en,front brake shoe
+VEH-2W-007,en,rear brake shoe
+VEH-2W-008,es,pastillas de freno
+VEH-2W-008,pt,pastilha de freio
+VEH-2W-008,en,front brake pad
+VEH-2W-010,en,chain set
+VEH-2W-010,en,chain kit
+VEH-2W-010,id,gear set
+VEH-2W-011,en,clutch plate
+VEH-2W-014,es,bateria
+VEH-2W-015,id,ban depan
+VEH-2W-016,id,ban belakang
+VEH-2W-018,hi-Latn,puncture
+VEH-2W-018,en,tube repair
+VEH-2W-001,en,general service
+VEH-2W-001,en,service charge
+VEH-2W-001,en,servicing
+VEH-CAR-014,hi,कार टायर
+VEH-CAR-014,es,llanta
+VEH-CAR-014,pt,pneu
+VEH-CAR-017,hi,कार एसी गैस भरना
+VEH-CAR-017,en,ac gas filling
+APP-AC-002,en,gas filling
+APP-AC-002,en,gas charging
+APP-AC-001,en,ac servicing
+APP-AC-001,en,jet service
+ELE-PH-001,en,display replacement
+ELE-PH-001,en,display combo
+ELE-PH-001,en,folder
+ELE-PH-002,en,battery change
+HOM-PL-001,en,tap repair
+HOM-EL-002,en,fan fitting
+APP-ANY-001,en,visiting charge
+APP-ANY-001,en,inspection charge
+VEH-CAR-001,hi,कार पीरियॉडिक सर्विस मज़दूरी
+VEH-CAR-002,hi,कार इंजन ऑयल
+VEH-CAR-003,hi,कार ऑयल फ़िल्टर
+VEH-CAR-004,hi,कार एयर फ़िल्टर
+VEH-CAR-007,hi,कार के आगे के ब्रेक पैड
+VEH-CAR-009,hi,कार क्लच किट
+VEH-CAR-011,hi,कार बैटरी
+VEH-CAR-020,hi,कार स्पार्क प्लग सेट
+FARM-TR-001,hi,ट्रैक्टर हाइड्रोलिक पंप सील किट
+FARM-TR-002,hi,ट्रैक्टर हाइड्रोलिक ऑयल
+FARM-TR-003,hi,ट्रैक्टर क्लच प्लेट
+FARM-TR-004,hi,ट्रैक्टर फ्यूल इंजेक्शन पंप सर्विस
+FARM-TR-005,hi,ट्रैक्टर रेडिएटर मरम्मत
+FARM-TR-006,hi,ट्रैक्टर का पिछला टायर
+ELE-LP-001,hi,लैपटॉप स्क्रीन बदलना
+ELE-LP-002,hi,लैपटॉप बैटरी बदलना
+ELE-LP-003,hi,लैपटॉप कीबोर्ड बदलना
+ELE-LP-004,hi,लैपटॉप SSD अपग्रेड
+ELE-LP-005,hi,लैपटॉप OS दोबारा डालना
+FARM-TR-006,en,tractor tyre
+FARM-TR-006,en,tractor rear tyre
+FARM-TR-003,en,tractor clutch plate
+FARM-TR-002,en,tractor hydraulic oil
+VEH-CAR-007,en,front brake pads
+VEH-CAR-007,en,brake pads
+HOM-PL-003,en,pipe leakage repair
+HOM-PL-003,en,leakage repair
+HOM-PL-003,en,water leakage repair
+HOM-PL-002,en,tap change
+HOM-PL-002,en,new tap
+HOM-PL-005,en,flush repair
+HOM-PL-005,en,cistern repair
+HOM-PL-006,en,drain blockage
+HOM-PL-006,en,drain cleaning
+HOM-PL-006,en,choke removal
+HOM-PL-007,en,tank cleaning
+APP-WP-001,en,ro filter change
+APP-WP-001,en,ro filter replacement
+APP-WP-001,en,filter change
+APP-FR-001,en,fridge gas charging
+APP-FR-001,en,gas charging
+APP-FR-001,en,gas filling
+APP-AC-002,en,ac gas charging
+APP-AC-002,en,gas top up
+APP-AC-001,en,ac general service
+APP-AC-001,en,ac jet service
+ELE-PH-004,en,back panel replacement
+ELE-PH-004,en,back cover replacement
+ELE-PH-006,en,speaker repair
+ELE-PH-008,en,software update
+ELE-PH-008,en,software repair
+ELE-PH-008,en,flashing
+ELE-LP-004,en,ssd
+ELE-LP-004,en,ssd 512gb
+ELE-LP-004,en,ssd replacement
+ELE-LP-002,en,laptop battery
+HOM-PA-001,en,wall painting
+HOM-PA-001,en,painting labour
+HOM-PA-001,en,paint work
+HOM-EL-002,en,ceiling fan installation
+HOM-EL-004,en,switch board replacement
+HOM-EL-006,en,inverter fitting
+HOM-TI-001,en,floor tiling
+HOM-TI-001,en,tile fixing
+HOM-WP-001,en,waterproofing
+HOM-WP-001,en,terrace waterproofing
+HOM-CA-001,en,door repair
+HOM-CA-001,en,door fixing
+HOM-EL-007,hi,एमसीबी बदलना
+HOM-EL-007,en,mcb
+HOM-EL-007,en,mcb change
+HOM-EL-007,en,circuit breaker replacement
+HOM-EL-008,hi,ट्यूबलाइट फिटिंग
+HOM-EL-008,en,tube light fitting
+HOM-EL-008,en,tube light installation
+HOM-EL-008,en,led light installation
+HOM-EL-008,en,light fitting
+HOM-EL-009,hi,स्विच बोर्ड मरम्मत
+HOM-EL-009,en,switch board repair
+HOM-EL-009,en,board repair
+HOM-EL-009,en,switch repair
+HOM-EL-010,hi,इन्वर्टर बैटरी
+HOM-EL-010,en,inverter battery
+HOM-EL-010,en,tubular battery
+HOM-EL-011,hi,वायरिंग प्रति पॉइंट
+HOM-EL-011,en,new wiring per point
+HOM-EL-011,en,wiring point
+HOM-EL-011,en,point wiring
+HOM-PL-008,hi,वॉश बेसिन फिटिंग
+HOM-PL-008,en,basin installation
+HOM-PL-008,en,wash basin fitting
+HOM-PL-008,en,basin fitting
+HOM-PL-009,hi,टॉयलेट सीट फिटिंग
+HOM-PL-009,en,wc installation
+HOM-PL-009,en,commode installation
+HOM-PL-009,en,toilet fitting
+APP-GY-002,hi,गीज़र फिटिंग
+APP-GY-002,en,geyser fitting
+APP-GY-002,en,water heater installation
+APP-GY-003,hi,गीज़र सर्विस
+APP-GY-003,en,geyser cleaning
+APP-GY-003,en,geyser descaling
+APP-WP-003,hi,आरओ सर्विस
+APP-WP-003,en,ro service
+APP-WP-003,en,purifier service
+APP-WP-003,en,ro cleaning
+APP-WM-004,hi,वॉशिंग मशीन मोटर
+APP-WM-004,en,washing machine motor replacement
+APP-WM-004,en,wash motor
+APP-WM-005,hi,वॉशिंग मशीन सर्विस
+APP-WM-005,en,washing machine cleaning
+APP-WM-005,en,washing machine repair
+APP-FR-005,hi,फ्रिज सर्विस
+APP-FR-005,en,fridge repair
+APP-FR-005,en,refrigerator service
+APP-AC-007,hi,एसी खोलना
+APP-AC-007,en,ac uninstall
+APP-AC-007,en,ac removal
+APP-AC-007,en,ac dismantling
+ELE-LP-006,hi,रैम अपग्रेड
+ELE-LP-006,en,ram
+ELE-LP-006,en,ram upgrade
+ELE-LP-006,en,ram 8gb
+ELE-LP-006,en,memory upgrade
+ELE-LP-007,hi,लैपटॉप सर्विस
+ELE-LP-007,en,laptop service
+ELE-LP-007,en,laptop cleaning
+ELE-LP-007,en,thermal paste
+ELE-LP-008,hi,लैपटॉप हिंज मरम्मत
+ELE-LP-008,en,hinge repair
+ELE-LP-008,en,hinge replacement
+ELE-LP-009,hi,लैपटॉप चार्जर
+ELE-LP-009,en,laptop adapter
+ELE-LP-009,en,charger adapter
+ELE-LP-010,hi,लैपटॉप मदरबोर्ड मरम्मत
+ELE-LP-010,en,laptop board repair
+ELE-LP-010,en,motherboard repair laptop
+HOM-PA-005,hi,पुट्टी लगाई
+HOM-PA-005,en,putty work
+HOM-PA-005,en,wall putty labour
+HOM-PA-005,en,putty labour
+HOM-CA-003,hi,कब्ज़ा बदलना
+HOM-CA-003,en,wardrobe hinge replacement
+HOM-CA-003,en,door hinge replacement
+HOM-CA-003,en,hinge change
+HOM-CA-004,hi,अलमारी मरम्मत
+HOM-CA-004,en,almirah repair
+HOM-CA-004,en,cupboard repair
+HOM-CA-005,hi,फर्नीचर पॉलिश
+HOM-CA-005,en,polish work
+HOM-CA-005,en,wood polish
+HOM-TI-003,hi,दीवार टाइल लगाई
+HOM-TI-003,en,wall tiling
+HOM-TI-003,en,wall tile fixing
+HOM-WP-002,hi,बाथरूम वॉटरप्रूफिंग
+HOM-WP-002,en,bathroom waterproofing
+HOM-WP-002,en,toilet waterproofing
+FARM-TR-007,hi,ट्रैक्टर सर्विस
+FARM-TR-007,en,tractor service
+FARM-TR-007,en,tractor servicing
+FARM-TR-008,hi,ट्रैक्टर इंजन ऑयल
+FARM-TR-008,en,tractor engine oil
+FARM-TR-008,en,tractor oil
+FARM-TR-009,hi,ट्रैक्टर का अगला टायर
+FARM-TR-009,en,tractor front tyre
+FARM-TR-010,hi,ट्रैक्टर बैटरी
+FARM-TR-010,en,tractor battery
+FARM-PU-003,hi,सबमर्सिबल मोटर
+FARM-PU-003,en,submersible motor
+FARM-PU-003,en,borewell motor
+FARM-PU-003,en,submersible pump
+FARM-PU-004,hi,पंप मरम्मत
+FARM-PU-004,en,water pump repair
+FARM-PU-004,en,motor pump repair
+FARM-PU-004,en,pump service
+FARM-PU-005,hi,स्टार्टर पैनल मरम्मत
+FARM-PU-005,en,starter repair
+FARM-PU-005,en,starter panel repair
+FARM-PU-005,en,control panel repair
+VEH-CAR-026,hi,कार एसी सर्विस
+VEH-CAR-026,en,car ac service
+VEH-CAR-026,en,car ac cleaning
+VEH-CAR-026,en,ac service car
+VEH-CAR-027,hi,कार धुलाई
+VEH-CAR-027,en,car washing
+VEH-CAR-027,en,car cleaning
+VEH-CAR-027,en,foam wash

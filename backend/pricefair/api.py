@@ -1,0 +1,150 @@
+"""HTTP API for the app (blueprint section 14). Run with:  uvicorn pricefair.api:app --reload"""
+
+from __future__ import annotations
+
+import os
+import threading
+from pathlib import Path
+from typing import Annotated, Literal
+
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import StringConstraints, BaseModel, Field
+
+from . import engine, store
+from .checker import CheckRequest, check_bill
+from .explain import Explainer
+from .i18n import Translations
+from .seed import seed_demo
+from .taxonomy import Catalogue, subcategory_hints
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+
+class StructuredLine(BaseModel):
+    description: str = Field(min_length=1, max_length=300)
+    qty: float | None = Field(default=1, gt=0, le=100000)
+    unit_price_minor: int | None = Field(default=None, ge=0)
+    line_total_minor: int | None = Field(default=None, ge=0)
+    line_kind: Literal["part", "labour", "fee", "consumable"] | None = None
+
+
+class CheckIn(BaseModel):
+    region_id: str = Field(min_length=1, max_length=64)
+    currency: str = Field(pattern=r"^[A-Z]{3}$")
+    rows: list[str] = Field(default_factory=list, max_length=300)
+    lines: list[StructuredLine] = Field(default_factory=list, max_length=300)
+    category: str | None = Field(default=None, max_length=64)
+    decimal_sep: Literal[".", ","] = "."
+    quality_tier: Literal["Q1", "Q2", "Q3", "Q4", "Q5", "unknown"] = "unknown"
+    contribute: bool = False
+    device_id: str | None = Field(default=None, max_length=128)
+    language: str = Field(default="en", pattern=r"^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8})*$")
+    # The person's answers to "which one is it?": line number -> kind of item, e.g. {"4": "electronics.phone"}.
+    line_categories: dict[int, Annotated[str, StringConstraints(pattern=r"^[a-z_]+\.[a-z_]+$", max_length=64)]] = Field(
+        default_factory=dict, max_length=300)
+
+
+class OutcomeIn(BaseModel):
+    final_paid_minor: int | None = Field(default=None, ge=0)
+    satisfaction: int | None = Field(default=None, ge=1, le=5)
+    paid_as_quoted: bool = False
+
+
+def create_app(db_path: str | None = None, demo: bool | None = None) -> FastAPI:
+    db_path = db_path or os.environ.get("PRICEFAIR_DB", str(Path(__file__).resolve().parent.parent / "pricefair.db"))
+    demo = demo if demo is not None else os.environ.get("PRICEFAIR_SEED_DEMO", "1") == "1"
+
+    conn = store.connect(db_path)
+    lock = threading.Lock()  # one SQLite connection shared by request threads
+    catalogue = Catalogue.load(DATA_DIR / "catalogue.csv", DATA_DIR / "synonyms.csv")
+    translations = Translations(DATA_DIR / "i18n")
+    explainer = Explainer(DATA_DIR, translations)
+    if demo and conn.execute("SELECT COUNT(*) FROM price_points").fetchone()[0] == 0:
+        seed_demo(conn, DATA_DIR / "demo_base_prices.csv")
+
+    app = FastAPI(title="Is This Price Fair? API", version="0.1.0")
+    # The iPhone web app runs on another address (GitHub Pages) and calls this API from the browser.
+    # No cookies or logins are used, so any site may call it; PRICEFAIR_CORS can narrow this down.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[o.strip() for o in os.environ.get("PRICEFAIR_CORS", "*").split(",") if o.strip()],
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type", "Accept"],
+    )
+
+    @app.get("/health")
+    def health() -> dict:
+        return {"ok": True, "demo_data": demo}
+
+    @app.get("/v1/languages")
+    def languages() -> list[dict]:
+        """Languages the server can answer in. Any other language gets English."""
+        return translations.available()
+
+    @app.get("/v1/regions")
+    def regions() -> list[dict]:
+        with lock:
+            return [dict(r) for r in conn.execute("SELECT id, parent_id, name, adjust FROM regions ORDER BY id")]
+
+    @app.get("/v1/items")
+    def items(category: str | None = None) -> list[dict]:
+        pool = catalogue.candidates(category) if category else catalogue.items
+        return [{"item_code": i.code, "category": i.category, "subcategory": i.subcategory,
+                 "name_en": i.name_en, "unit": i.unit, "line_kind": i.line_kind} for i in pool]
+
+    @app.post("/v1/check")
+    def check(body: CheckIn) -> dict:
+        if not body.rows and not body.lines:
+            raise HTTPException(422, detail="Send either rows (OCR text) or lines (structured).")
+        with lock:
+            if not store.region_exists(conn, body.region_id):
+                raise HTTPException(404, detail=f"Unknown region '{body.region_id}'.")
+            req = CheckRequest(
+                region_id=body.region_id, currency=body.currency, rows=[r[:500] for r in body.rows],
+                lines=[ln.model_dump() for ln in body.lines], category=body.category,
+                decimal_sep=body.decimal_sep, quality_tier=body.quality_tier,
+                contribute=body.contribute, device_id=body.device_id, language=body.language,
+                line_categories=dict(body.line_categories),
+            )
+            return check_bill(conn, catalogue, explainer, req)
+
+    @app.post("/v1/checks/{check_id}/outcome")
+    def outcome(check_id: str, body: OutcomeIn) -> dict:
+        with lock:
+            if store.get_check(conn, check_id) is None:
+                raise HTTPException(404, detail="Unknown check.")
+            store.save_outcome(conn, check_id, body.final_paid_minor, body.satisfaction)
+            upgraded = store.confirm_quote_points(conn, check_id) if body.paid_as_quoted else 0
+            conn.commit()
+        return {"ok": True, "confirmed_points": upgraded}
+
+    @app.get("/v1/prices/search")
+    def price_search(
+        q: str = Query(min_length=2, max_length=120), region_id: str = Query(max_length=64),
+        currency: str = Query(pattern=r"^[A-Z]{3}$"), category: str | None = None,
+        language: str = Query(default="en", max_length=35),
+    ) -> dict:
+        device, leaning = subcategory_hints(q)
+        match = catalogue.match(q, category, prefer=leaning or None, restrict=device or None)
+        if match is None:
+            raise HTTPException(404, detail="No matching item.")
+        with lock:
+            if not store.region_exists(conn, region_id):
+                raise HTTPException(404, detail=f"Unknown region '{region_id}'.")
+            est = store.estimate(conn, match.item.code, region_id, currency)
+        result = {"item_code": match.item.code, "name_en": match.item.name_en,
+                  "name": match.item.display_name(translations.resolve(language)), "unit": match.item.unit,
+                  "map_confidence": match.confidence, "fair": None, "confidence": 0}
+        if est:
+            score = engine.confidence(est.range, match.confidence, est.borrowed_n_eff)
+            result["confidence"] = score
+            result["confidence_label"] = engine.confidence_label(score)
+            if score >= engine.NO_VERDICT_BELOW:
+                result["fair"] = est.range.as_minor()
+        return result
+
+    return app
+
+
+app = create_app() if os.environ.get("PRICEFAIR_NO_AUTOCREATE") != "1" else None

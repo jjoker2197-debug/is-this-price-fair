@@ -1,0 +1,14 @@
+{
+  "name": "Is This Price Fair?",
+  "short_name": "Price Fair?",
+  "description": "Photograph a bill or quote. See every line in plain words and the usual price in your area.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08080E",
+  "theme_color": "#08080E",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

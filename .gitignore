@@ -1,0 +1,19 @@
+# Build output
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+*.apk
+*.aab
+
+# Machine-specific (SDK path) and signing keys: never commit these
+android/local.properties
+*.jks
+*.keystore
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+backend/pricefair.db
+*.db

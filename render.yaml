@@ -1,0 +1,20 @@
+# Render Blueprint: the price server on Render's free plan (https://render.com/docs/blueprint-spec).
+# Free servers sleep after about 15 minutes without visits and take up to a minute to wake.
+# The database lives in /tmp: it starts again from the demo prices whenever the server restarts.
+services:
+  - type: web
+    name: pricefair-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn pricefair.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: PRICEFAIR_DB
+        value: /tmp/pricefair.db
+      - key: PRICEFAIR_SEED_DEMO
+        value: "1"
