@@ -13,6 +13,7 @@ A village with no bills of its own then borrows from its district, state and cou
 
 from __future__ import annotations
 
+import logging
 import re
 import threading
 import time
@@ -23,6 +24,7 @@ import httpx
 
 from . import store
 
+log = logging.getLogger("pricefair.places")
 PHOTON = "https://photon.komoot.io"
 USER_AGENT = "IsThisPriceFair/0.2 (+https://github.com/jjoker2197-debug/is-this-price-fair)"
 PHOTON_LANGS = {"en", "de", "fr"}  # other languages get the local name of each place
@@ -188,6 +190,7 @@ class PlaceSearch:
             r.raise_for_status()
             return r.json()
         except (httpx.HTTPError, ValueError) as exc:
+            log.warning("place search failed: %s %s", type(exc).__name__, exc)
             raise PlaceSearchUnavailable(str(exc)) from exc
 
     def _cached(self, key: str, make):
