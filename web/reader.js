@@ -124,7 +124,12 @@ const Reader = (() => {
       if (row) { row.words.push(w); row.y = row.words.reduce((s, q) => s + q.y, 0) / row.words.length; } else rows.push({ y: w.y, words: [w] });
     }
     rows.sort((a, b) => a.y - b.y);
-    return rows.map((r) => r.words.sort((a, b) => a.x - b.x).map((w) => w.t).join(" "));
+    // Arabic, Urdu and Hebrew rows are read from the right: name first, then quantity and price.
+    const RTL = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff]/g, LTR = /[a-z\u00c0-\u024f]/gi;
+    return rows.map((r) => {
+      const text = r.words.map((w) => w.t).join(""), rtl = (text.match(RTL) || []).length > (text.match(LTR) || []).length;
+      return r.words.sort((a, b) => (rtl ? b.x - a.x : a.x - b.x)).map((w) => w.t).join(" ");
+    });
   }
 
   function tidy(rows) {

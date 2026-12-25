@@ -1,0 +1,418 @@
+{
+ "any": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/82665c1382/",
+   "creator": "Shahana",
+   "source": "WordPress Photo Directory",
+   "title": "Street food extravaganza captured in a single frame, featuring a vibrant array of culinary delights...",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://wordpress.org/photos/photo/82665c1382/",
+   "creator": "Shahana",
+   "source": "WordPress Photo Directory",
+   "title": "Street food extravaganza captured in a single frame, featuring a vibrant array of culinary delights... (camera move made from the photo)",
+   "license": "CC0 1.0"
+  }
+ },
+ "food": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/3376b19588/",
+   "creator": "Bigul Malayi",
+   "source": "WordPress Photo Directory",
+   "title": "A delicious assortment of grilled kebabs, paneer, and other tandoori dishes served with flatbread and...",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/chef-in-black-suit-cooking-with-fire-4118/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "Chef in black suit cooking with fire",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "grocery": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/6076925855/",
+   "creator": "Bigul Malayi",
+   "source": "WordPress Photo Directory",
+   "title": "Bright red capsicums with smooth, glossy skin are arranged closely at a hypermarket in Kozhikode, Kerala",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/a-woman-choosing-fruit-at-a-market-993/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "A woman choosing fruit at a market",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "bike": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/7496a6ab2b/",
+   "creator": "Brandon Aguirre Ortiz",
+   "source": "WordPress Photo Directory",
+   "title": "A shiny red motorcycle parked on a street beside a white scooter",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/motorcyclist-going-down-a-road-seen-from-the-front-39930/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "Motorcyclist going down a road seen from the front",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "car": {
+  "photo": {
+   "page": "https://commons.wikimedia.org/wiki/File:Mach_5._(Unsplash).jpg",
+   "creator": "Alessio Lin (lin_alessio)",
+   "source": "Wikimedia Commons",
+   "title": "Mach 5. (Unsplash)",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://commons.wikimedia.org/wiki/File:Mach_5._(Unsplash).jpg",
+   "creator": "Alessio Lin (lin_alessio)",
+   "source": "Wikimedia Commons",
+   "title": "Mach 5. (Unsplash) (camera move made from the photo)",
+   "license": "CC0 1.0"
+  }
+ },
+ "fuel": {
+  "photo": {
+   "page": "https://commons.wikimedia.org/wiki/File:McKeown_Dunedin_Orari_St_petrol_station,_26_Jun_2026.jpg",
+   "creator": "Andykatib",
+   "source": "Wikimedia Commons",
+   "title": "McKeown Dunedin Orari St petrol station, 26 Jun 2026",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://commons.wikimedia.org/wiki/File:McKeown_Dunedin_Orari_St_petrol_station,_26_Jun_2026.jpg",
+   "creator": "Andykatib",
+   "source": "Wikimedia Commons",
+   "title": "McKeown Dunedin Orari St petrol station, 26 Jun 2026 (camera move made from the photo)",
+   "license": "CC0 1.0"
+  }
+ },
+ "travel": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/5676abde06/",
+   "creator": "Yam B Chhetri",
+   "source": "WordPress Photo Directory",
+   "title": "Airplane wing above a sea of clouds during a colorful sunset",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/pink-sunset-seen-from-a-plane-window-4204/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "Pink sunset seen from a plane window",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "hotel": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/13561ef8ec/",
+   "creator": "Martin Sauter",
+   "source": "WordPress Photo Directory",
+   "title": "Hotel room",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/minimalist-room-with-a-couple-of-beds-3109/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "Minimalist room with a couple of beds",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "health": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/8266470866/",
+   "creator": "sreejagroups",
+   "source": "WordPress Photo Directory",
+   "title": "Hospital bed, made and unused",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/scientist-mixing-liquids-in-a-laboratory-4719/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "Scientist mixing liquids in a laboratory",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "electronics": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/98654cf682/",
+   "creator": "Ajith R N",
+   "source": "WordPress Photo Directory",
+   "title": "A circuit board with a broken capacitor",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/circuit-board-2381/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "Circuit board",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "appliance": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/2677f83d4a/",
+   "creator": "Nilo Velez",
+   "source": "WordPress Photo Directory",
+   "title": "A row of large industrial washing machines in a laundromat, each labeled with numbers and price information",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/interior-view-of-a-spacious-modern-kitchen-43033/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "Interior view of a spacious modern kitchen",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "home": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/395634db9b/",
+   "creator": "Jennifer Bourn",
+   "source": "WordPress Photo Directory",
+   "title": "Train Mechanic Wrenches And Tools",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/a-drill-drilling-steel-2248/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "A drill drilling steel",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "build": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/12664ef761/",
+   "creator": "vatoyiit",
+   "source": "WordPress Photo Directory",
+   "title": "Construction workers standing in front of a big work truck",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/buildings-under-construction-aerial-view-4010/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "Buildings under construction, aerial view",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "utility": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/444696a6c7/",
+   "creator": "Bijay Kumal",
+   "source": "WordPress Photo Directory",
+   "title": "A vintage-style light bulb hangs from a braided rope, glowing with a warm orange light",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/lit-filament-reflected-in-a-light-bulb-3655/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "Lit filament reflected in a light bulb",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "fashion": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/1356b0c021/",
+   "creator": "myun",
+   "source": "WordPress Photo Directory",
+   "title": "Colorful Bingata fabric costumes hanging on display",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/closeup-of-a-sewing-needle-stitching-an-orange-fabric-51012/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "Closeup of a sewing needle stitching an orange fabric",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "beauty": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/3865bfd4dd/",
+   "creator": "Makarand Mane",
+   "source": "WordPress Photo Directory",
+   "title": "Tools of transformation: Explore the enchanting array of makeup brushes nestled in this sophisticated...",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/a-complete-and-colorful-set-of-makeup-tool-neatly-arranged-52033/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "A complete and colorful set of makeup tool neatly arranged on the table for optimal use",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "jewellery": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/484677fa27/",
+   "creator": "Vaibhav Singh Web",
+   "source": "WordPress Photo Directory",
+   "title": "Kolhapuri Saaj – A Traditional Kolhapuri Jewellery",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/a-delicate-womans-hand-with-red-polish-nails-receives-a-51651/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "A delicate woman's hand with red polish nails receives a wedding ring on her finger with flickering flames in the background",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "furniture": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/9566aceb87/",
+   "creator": "Mohammed Kateregga",
+   "source": "WordPress Photo Directory",
+   "title": "Four glowing brass table lamps with perforated lattice shades set on side tables behind a dark blue...",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://wordpress.org/photos/photo/9566aceb87/",
+   "creator": "Mohammed Kateregga",
+   "source": "WordPress Photo Directory",
+   "title": "Four glowing brass table lamps with perforated lattice shades set on side tables behind a dark blue... (camera move made from the photo)",
+   "license": "CC0 1.0"
+  }
+ },
+ "education": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/26369e450b/",
+   "creator": "Rachel Cortés Torres",
+   "source": "WordPress Photo Directory",
+   "title": "The image depicts an indoor bookstore with tall bookshelves filled with colorful books",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/library-shelf-full-of-books-50729/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "Library shelf full of books",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "event": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/859694919e/",
+   "creator": "bezils",
+   "source": "WordPress Photo Directory",
+   "title": "Strings of lights hanging up the sky lighting the red carpet pathway at some wedding reception entrance!",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://wordpress.org/photos/photo/859694919e/",
+   "creator": "bezils",
+   "source": "WordPress Photo Directory",
+   "title": "Strings of lights hanging up the sky lighting the red carpet pathway at some wedding reception entrance! (camera move made from the photo)",
+   "license": "CC0 1.0"
+  }
+ },
+ "fun": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/9676222e25/",
+   "creator": "Josh Pollock",
+   "source": "WordPress Photo Directory",
+   "title": "Blue lights coming from a concert stage",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://wordpress.org/photos/photo/9676222e25/",
+   "creator": "Josh Pollock",
+   "source": "WordPress Photo Directory",
+   "title": "Blue lights coming from a concert stage (camera move made from the photo)",
+   "license": "CC0 1.0"
+  }
+ },
+ "pets": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/3606b1d8f2/",
+   "creator": "kemblystefy",
+   "source": "WordPress Photo Directory",
+   "title": "A happy dog sits on a gravel path, with its tongue out and a joyful expression on its face",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/white-cat-lying-among-the-grasses-seen-up-close-22732/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "White cat lying among the grasses seen up close",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "farm": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/8986a25831/",
+   "creator": "shirishpoudel07",
+   "source": "WordPress Photo Directory",
+   "title": "Lush green rice fields and a village farmhouse with the iconic Machhapuchhre peak towering above",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/a-road-between-a-big-green-agriculture-field-827/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "A road between a big green agriculture field",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "courier": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/271678cf25/",
+   "creator": "Nilo Velez",
+   "source": "WordPress Photo Directory",
+   "title": "A person wearing a jacket and gloves rides a bicycle with a large yellow delivery backpack through a...",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/delivering-a-package-to-a-woman-at-home-42130/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "Delivering a package to a woman at home",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "office": {
+  "photo": {
+   "page": "https://mixkit.co/free-stock-video/person-signing-a-contract-307/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "Person signing a contract (still from the video)",
+   "license": "Mixkit Stock Video Free License"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/person-signing-a-contract-307/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "Person signing a contract",
+   "license": "Mixkit Stock Video Free License"
+  }
+ },
+ "rent": {
+  "photo": {
+   "page": "https://wordpress.org/photos/photo/40469d7679/",
+   "creator": "ugnebrusokaite",
+   "source": "WordPress Photo Directory",
+   "title": "City in the night time",
+   "license": "CC0 1.0"
+  },
+  "video": {
+   "page": "https://mixkit.co/free-stock-video/aerial-shot-of-a-city-at-night-42342/",
+   "creator": "Mixkit (author not named)",
+   "source": "Mixkit",
+   "title": "Aerial shot of a city at night",
+   "license": "Mixkit Stock Video Free License"
+  }
+ }
+}

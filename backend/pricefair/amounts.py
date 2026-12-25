@@ -24,8 +24,8 @@ _CURRENCY_SYMBOLS = re.compile(
 )
 _CURRENCY_WORDS = (
     "rs", "inr", "usd", "eur", "gbp", "ngn", "kes", "ugx", "tzs", "rwf", "etb", "ghs", "zar", "egp",
-    "mad", "xof", "xaf", "idr", "php", "myr", "thb", "vnd", "pkr", "bdt", "npr", "lkr", "mmk", "khr",
-    "cny", "rmb", "jpy", "krw", "brl", "mxn", "cop", "pen", "clp", "ars", "try", "rub", "uah", "kzt",
+    "xof", "xaf", "idr", "php", "myr", "thb", "vnd", "pkr", "bdt", "npr", "lkr", "mmk", "khr",
+    "cny", "rmb", "jpy", "krw", "brl", "mxn", "clp", "ars", "uah", "kzt",
     "sar", "aed", "qar", "kwd", "omr", "bhd", "jod", "iqd", "irr", "afn", "ils",
     "rs.", "inr.", "ksh", "ksh.", "tsh", "ush", "rp", "rp.", "rm", "tk", "tk.", "kr", "zł", "lei", "đ", "dh", "dhs",
     "रु", "रू", "रुपये", "रुपए", "रुपया", "টাকা", "টা", "ரூ", "ரூபாய்", "రూ", "ರೂ", "രൂ", "રૂ", "ਰੁ",
@@ -40,8 +40,12 @@ _CURRENCY_WORD_RE = re.compile(
 )
 
 
+# Codes that are also words on bills ("Pen 10", "Balm rub 90"): money only when they touch the number ("PEN25").
+_CODE_OR_WORD_RE = re.compile(rf"(?<!{_LETTER})(?:pen|try|rub|mad|cop)(?=\d)|(?<=\d)(?:pen|try|rub|mad|cop)(?!{_LETTER})", re.IGNORECASE)
+
+
 def strip_currency(text: str) -> str:
-    return _CURRENCY_WORD_RE.sub(" ", _CURRENCY_SYMBOLS.sub(" ", text))
+    return _CODE_OR_WORD_RE.sub(" ", _CURRENCY_WORD_RE.sub(" ", _CURRENCY_SYMBOLS.sub(" ", text)))
 
 
 def parse_amount(token: str, decimal_sep: str = ".") -> Decimal | None:

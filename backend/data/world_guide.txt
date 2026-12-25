@@ -43,12 +43,12 @@ Grilled chicken;roast chicken;half grilled chicken | 250 | 600
 Steak;beef steak;ribeye;sirloin | 600 | 1800
 Grilled salmon;grilled fish | 600 | 1500
 Fish and chips | 350 | 750
-Lamb chops | 600 | 1500
+Lamb chops;lamb shank;rack of lamb;mixed grill | 600 | 1500
 Kebab platter;seekh kebab;shawarma plate;kebab | 200 | 500
 Sushi platter;sushi;sashimi | 500 | 1500
 Ramen;ramen bowl;pho | 350 | 800
 Pad thai;thai curry;green curry | 300 | 650
-Tacos;burrito;quesadilla | 200 | 500
+Tacos | 200 | 500
 
 ## food.rice_bread | plate | part | dining
 Veg biryani;vegetable biryani | 140 | 320
@@ -104,14 +104,14 @@ Papad;masala papad;roasted papad | 20 | 70
 Raita;curd;boondi raita;dahi | 40 | 120
 Nachos;garlic bread;starter platter | 120 | 320
 Popcorn;movie popcorn | 100 | 400
-Breakfast platter;english breakfast;continental breakfast;pancakes;waffles | 180 | 500
+Breakfast platter;english breakfast;continental breakfast | 180 | 500
 
 ## food.sweet | piece | part | dining
 Gulab jamun;rasgulla;rasmalai | 40 | 130
 Ice cream scoop;ice cream;kulfi;gelato | 50 | 180
 Brownie;brownie with ice cream;cheesecake;pastry;cake slice;dessert | 80 | 280
 Halwa;kheer;gajar halwa;jalebi | 50 | 150
-Donut;doughnut;muffin;croissant;cookie | 60 | 200
+Donut;doughnut;muffin;cookie | 60 | 200
 
 ## food.drink | glass | part | dining
 Tea;chai;masala chai;cutting chai;चाय | 10 | 60
@@ -127,10 +127,10 @@ Milkshake;shake;smoothie;mango shake | 90 | 260
 Mocktail;virgin mojito;blue lagoon | 130 | 320
 Beer;beer pint;draught beer;kingfisher beer | 180 | 450
 Beer pitcher | 700 | 1600
-Whisky peg;whiskey;rum;vodka;gin;30 ml whisky;single malt | 200 | 700
+Whisky peg;whiskey;30 ml whisky;single malt | 200 | 700
 Cocktail;mojito;margarita;long island | 350 | 900
-Glass of wine;wine glass;house wine | 350 | 900
-Bottle of wine;wine bottle | 1200 | 4000
+Glass of wine;wine glass;house wine;wine;red wine;white wine;prosecco;champagne | 350 | 900
+Bottle of wine;wine bottle;wine bottle 750 ml;red wine bottle;white wine bottle | 1200 | 4000
 Hookah;sheesha | 400 | 1200
 
 ## food.charges | job | fee | dining
@@ -162,7 +162,7 @@ Moong dal;green gram;mung beans | 110 | 180
 Chana dal;bengal gram | 75 | 130
 Urad dal;black gram | 110 | 190
 Masoor dal;red lentils;lentils | 80 | 140
-Rajma beans;kidney beans | 120 | 220
+Rajma beans;kidney beans;black beans;baked beans | 120 | 220
 Kabuli chana;chickpeas | 100 | 190
 Poha packet;flattened rice;murmura | 55 | 110
 Oats;rolled oats;muesli;corn flakes;breakfast cereal;cereal | 180 | 500
@@ -178,7 +178,7 @@ Tea powder;tea leaves;chai patti;loose tea | 350 | 750
 Coffee powder;ground coffee;coffee beans;instant coffee | 600 | 2200
 Almonds;badam | 750 | 1200
 Cashews;cashew nuts;kaju | 850 | 1400
-Raisins;kishmish;dates | 250 | 600
+Raisins;kishmish | 250 | 600
 Walnuts;pistachios;pista | 1000 | 2000
 Peanuts;groundnuts | 120 | 220
 
@@ -233,17 +233,17 @@ Banana;bananas;केला | 35 | 80
 Mango;mangoes;alphonso | 70 | 300
 Orange;oranges;mosambi;sweet lime | 55 | 150
 Grapes | 70 | 200
-Papaya;watermelon;muskmelon;pineapple | 25 | 90
+Papaya;pineapple | 25 | 90
 Pomegranate;anar | 120 | 280
 Guava;pear;peaches;plums | 60 | 220
-Strawberries;kiwi;avocado;blueberries;berries | 250 | 800
+Strawberries;kiwi;blueberries;berries | 250 | 800
 
 ## grocery.meat | kg | part | grocery
 Chicken;broiler chicken;whole chicken;raw chicken;चिकन | 180 | 320
 Chicken breast;boneless chicken | 320 | 520
 Mutton;goat meat;lamb meat | 700 | 1000
 Beef;minced beef;ground beef;buff | 350 | 700
-Pork;bacon;ham;sausages | 350 | 800
+Pork | 350 | 800
 Fish;rohu fish;katla;fresh fish | 180 | 500
 Salmon;tuna;seer fish;surmai;pomfret | 700 | 2000
 Prawns;shrimp | 400 | 900
@@ -258,17 +258,17 @@ Instant noodles;maggi;noodles packet | 14 | 60
 Baby diapers pack;diapers;nappies | 300 | 1100
 Baby formula;infant formula;cerelac | 300 | 900
 Toilet paper;tissue roll;kitchen roll;tissues | 40 | 250
-Garbage bags;aluminium foil;cling film | 60 | 220
+Garbage bags | 60 | 220
 Soap;bath soap;soap bar;dove soap;lux soap | 30 | 90
 Shampoo;shampoo bottle;conditioner | 120 | 500
 Toothpaste;colgate | 50 | 190
 Toothbrush | 25 | 120
-Detergent powder;washing powder;surf excel;ariel | 100 | 350
+Detergent powder;washing powder;surf excel;ariel;detergent;laundry detergent | 100 | 350
 Hair oil;body lotion;moisturiser;face wash;deodorant | 120 | 450
 Sanitary pads;sanitary napkins;tampons | 40 | 350
 Razor;shaving foam;shaving cream | 60 | 350
 Mosquito repellent;all out refill;good knight | 70 | 180
-Agarbatti;incense sticks;matchbox;candles | 10 | 150
+Agarbatti;incense sticks | 10 | 150
 Carry bag;shopping bag | 3 | 25
 Cigarettes pack;cigarettes | 100 | 400
 
@@ -373,10 +373,10 @@ Thermometer;digital thermometer | 100 | 350
 Blood pressure monitor;bp machine | 1200 | 3000
 Glucometer;glucose meter;test strips;sugar test strips | 500 | 1400
 Protein powder;whey protein;horlicks;ensure | 300 | 3500
-Syringe;iv set;cannula;saline bottle;iv fluid;gloves | 10 | 200
+Syringe;iv set;cannula;saline bottle;iv fluid | 10 | 200
 Pregnancy test kit | 50 | 120
 Condoms | 30 | 250
-Wheelchair;walker;crutches | 1000 | 9000
+Wheelchair | 1000 | 9000
 Hearing aid | 12000 | 80000
 ## health.hospital | day | fee | expert
 General ward bed;ward charges;hospital bed;bed charges;ward rent | 800 | 3000
@@ -444,7 +444,7 @@ Keyboard;wireless keyboard;mechanical keyboard | 400 | 4500
 Mouse;wireless mouse;gaming mouse | 250 | 2500
 Webcam | 1000 | 5000
 WiFi router;router;mesh wifi | 1000 | 6000
-Pen drive;usb flash drive;memory card;sd card | 300 | 1800
+Pen drive;usb flash drive;memory card;sd card;usb drive;flash drive;usb stick | 300 | 1800
 External hard disk;hard drive;portable ssd;1tb ssd | 3800 | 12000
 Graphics card;gpu | 15000 | 90000
 UPS;computer ups | 2500 | 7000
@@ -456,7 +456,7 @@ Bluetooth speaker;portable speaker | 900 | 10000
 Smartwatch;fitness band;smart watch | 1200 | 12000
 Apple Watch | 25000 | 85000
 Power bank | 800 | 2800
-Data cable;usb cable;type c cable;charging cable;hdmi cable | 100 | 800
+Data cable;type c cable;charging cable | 100 | 800
 Digital camera;dslr camera;mirrorless camera | 35000 | 150000
 Camera lens | 10000 | 90000
 Tripod;gimbal;ring light | 600 | 9000
@@ -474,7 +474,7 @@ Android phone;new mobile phone;samsung galaxy;redmi phone;vivo phone;oppo phone;
 Samsung flagship phone;galaxy s ultra;google pixel phone;foldable phone | 50000 | 160000
 Basic mobile phone;keypad phone;feature phone;nokia phone | 1000 | 3000
 Used phone;second hand mobile;refurbished phone | 4000 | 40000
-Mobile charger;phone charger;fast charger;adapter | 300 | 2000
+Mobile charger;phone charger;fast charger | 300 | 2000
 Mobile phone insurance;phone extended warranty | 500 | 6000
 ## electronics.repair | job | labour | service
 CCTV installation;cctv camera installation | 400 | 1500
@@ -501,10 +501,10 @@ Induction cooktop;induction stove | 1500 | 4000
 Gas stove;gas stove 2 burner;gas hob;cooktop | 1500 | 9000
 Pressure cooker;cooker | 1000 | 3500
 Air fryer | 3000 | 10000
-Electric kettle;toaster;sandwich maker;rice cooker | 700 | 3000
+Electric kettle | 700 | 3000
 Coffee machine;coffee maker;espresso machine | 2500 | 30000
 Ceiling fan;bldc fan | 1400 | 4000
-Table fan;pedestal fan;exhaust fan | 1200 | 3500
+Table fan | 1200 | 3500
 Air cooler;desert cooler | 4500 | 13000
 Room heater;oil heater | 1000 | 10000
 New geyser;water heater 15 litre;instant geyser | 3500 | 13000
@@ -513,7 +513,7 @@ Vacuum cleaner;robot vacuum | 3500 | 28000
 Iron;steam iron;electric iron;garment steamer | 600 | 3500
 Dishwasher;new dishwasher | 24000 | 60000
 Kitchen chimney;new chimney | 7000 | 22000
-Hair dryer;trimmer;hair straightener;electric shaver | 700 | 5000
+Hair dryer;hair straightener | 700 | 5000
 Sewing machine | 5000 | 18000
 Air purifier;dehumidifier | 6000 | 28000
 Inverter with battery;home inverter;ups inverter | 14000 | 32000
@@ -562,7 +562,7 @@ Tile grout;white cement;plaster of paris | 60 | 900
 ## build.piece | piece | part | parts
 Red brick;bricks;ईंट | 7 | 13
 Concrete block;aac block;fly ash brick;hollow block | 30 | 90
-Plywood sheet;ply 8x4;plywood 19mm;mdf board;laminate sheet | 900 | 4500
+Plywood sheet;ply 8x4;plywood 19mm;mdf board;laminate sheet;Plywood;plywood 8x4;sunmica | 900 | 4500
 Wooden door;flush door;main door;pvc door | 2500 | 25000
 Aluminium window;upvc window;sliding window | 4000 | 25000
 Roofing sheet;tin sheet;asbestos sheet;metal roofing sheet | 500 | 1800
@@ -584,7 +584,7 @@ Sand;river sand;m sand;रेत | 40 | 110
 Gravel;aggregate;crushed stone;gitti | 35 | 75
 Ready mix concrete;rmc concrete | 140 | 210
 ## build.area | sq_ft | part | parts
-Floor tiles;vitrified tiles;ceramic tiles;wall tiles | 40 | 150
+Floor tiles;vitrified tiles;ceramic tiles;wall tiles;tiles;tile;marble tiles | 40 | 150
 Marble;marble stone;granite;granite slab | 70 | 350
 Wooden flooring;laminate flooring;vinyl flooring;parquet | 70 | 400
 False ceiling;gypsum ceiling;pop ceiling | 65 | 150
@@ -653,14 +653,14 @@ Dress;frock;gown;skirt;maxi dress;top;blouse top | 400 | 3000
 Suit;blazer;men suit;two piece suit | 3000 | 14000
 Jacket;winter jacket;leather jacket;coat;overcoat | 1200 | 7000
 Sweater;hoodie;sweatshirt;cardigan;pullover | 600 | 2800
-Underwear;innerwear;vest;briefs;bra;lingerie | 100 | 900
-Socks;handkerchief;tie | 40 | 500
+Underwear;innerwear;vest;briefs | 100 | 900
+Socks;handkerchief | 40 | 500
 Night suit;nightwear;pyjamas | 350 | 1500
 Kids clothes;baby clothes;kids dress;romper | 250 | 1800
 School uniform;uniform set | 500 | 2000
-Dupatta;scarf;shawl;stole | 200 | 2500
+Dupatta | 200 | 2500
 Burqa;abaya;hijab | 300 | 4000
-Raincoat;umbrella | 250 | 1500
+Raincoat | 250 | 1500
 Fabric per metre;cloth per metre;dress material | 100 | 900
 Bed sheet;bedsheet set;pillow cover;towel;blanket;curtains | 300 | 2500
 ## fashion.footwear | pair | part | clothes
@@ -675,7 +675,7 @@ Shoe repair;sole replacement;cobbler | 50 | 700
 Handbag;ladies bag;purse;tote bag | 500 | 4500
 Backpack;school bag;laptop bag | 500 | 3000
 Suitcase;trolley bag;luggage | 1800 | 8500
-Wallet;belt;leather belt | 250 | 1800
+Wallet | 250 | 1800
 Sunglasses;ray ban sunglasses;goggles | 300 | 8000
 Wrist watch;watch;titan watch;casio watch | 800 | 10000
 Cap;hat;beanie;gloves winter | 150 | 900
@@ -717,35 +717,35 @@ Sunscreen;serum;face cream;night cream | 200 | 1500
 Gold 22k per gram;gold 22 carat;22k gold;gold jewellery;gold chain;gold ring;gold bangle;सोना | 9500 | 14500
 Gold 24k per gram;gold 24 carat;24k gold;gold coin;gold bar | 10500 | 15500
 Gold 18k per gram;18k gold;rose gold | 7800 | 12000
-Silver per gram;silver jewellery;silver payal;silver coin;चांदी | 110 | 260
+Silver per gram;silver payal;silver coin;चांदी | 110 | 260
 Platinum per gram;platinum ring | 3500 | 8000
 ## jewellery.percent | percent | fee | none
 Making charges;making charge;wastage charges;wastage | 5 | 20
 ## jewellery.piece | piece | part | goods
-Diamond ring;diamond earrings;diamond pendant;solitaire ring;engagement ring | 20000 | 200000
-Artificial jewellery;imitation jewellery;fashion earrings;necklace set | 150 | 3000
+Diamond ring;diamond earrings;diamond pendant;solitaire ring;engagement ring;wedding ring | 20000 | 200000
+Artificial jewellery;imitation jewellery;necklace set | 150 | 3000
 Hallmarking charge;hallmark charges | 40 | 60
 Jewellery polishing;ring resizing;jewellery repair | 200 | 2000
 Pearl necklace;gemstone ring;gemstone | 1500 | 30000
 
 ## furniture.item | piece | part | clothes
 Sofa set;sofa;3 seater sofa;recliner sofa;couch | 14000 | 65000
-Double bed;king size bed;queen bed;wooden bed;cot | 10000 | 48000
+Double bed;king size bed;queen bed;wooden bed;cot;Bed;single bed;queen size bed;bunk bed;bed frame | 10000 | 48000
 Mattress;foam mattress;spring mattress;king mattress | 6000 | 32000
 Wardrobe;almirah;steel almirah;cupboard;closet | 8000 | 45000
 Dining table;dining table set;6 seater dining table | 12000 | 60000
 Chair;plastic chair;wooden chair;dining chair | 500 | 5000
 Office chair;ergonomic chair;gaming chair | 3000 | 18000
-Study table;computer table;desk;office desk | 2500 | 16000
-Coffee table;centre table;side table;tv unit;tv stand | 2000 | 16000
+Study table;computer table | 2500 | 16000
+Coffee table;centre table;side table;tv unit | 2000 | 16000
 Bookshelf;shoe rack;shelf;rack | 1200 | 9000
 Pillow;cushion;cushion cover | 150 | 1200
-Carpet;rug;door mat | 300 | 9000
-Lamp;floor lamp;chandelier;decor light | 500 | 9000
-Mirror;wall clock;wall art;painting frame;showpiece | 300 | 5000
-Crib;baby cot;kids bed | 5000 | 22000
+Carpet;rug | 300 | 9000
+Lamp;floor lamp;decor light | 500 | 9000
+Mirror;wall art;painting frame;showpiece | 300 | 5000
+Crib;baby cot;kids bed;Baby crib;cradle | 5000 | 22000
 Utensils set;dinner set;cookware set;kadhai;tawa;crockery | 500 | 6000
-Bucket;mop;broom;plastic container;storage box | 60 | 900
+Bucket;plastic container;storage box | 60 | 900
 Sofa repair;sofa reupholstery;furniture repair | 1500 | 15000
 
 ## education.fee | month | fee | expert
@@ -769,7 +769,7 @@ Library fee;lab fee;sports fee;activity fee | 200 | 4000
 Notebook 200 pages;notebook;exercise book;long book;copy;register | 35 | 130
 Textbook;school book;reference book;guide book | 150 | 900
 Novel;story book;paperback;book | 150 | 700
-Pen;pencil;gel pen;eraser;sharpener;marker | 5 | 80
+Pen;pencil;gel pen;eraser;sharpener;marker;ball pen;pencils;highlighter | 5 | 80
 Pencil box;geometry box;crayons;colour pencils;sketch pens;water colours | 40 | 400
 Photocopy per page;xerox;printout;printing per page | 1 | 12
 Spiral binding;lamination;thesis binding | 20 | 350
@@ -791,7 +791,7 @@ Wedding planner;event planner | 30000 | 250000
 Pandit;priest fee;puja dakshina;pooja | 500 | 11000
 Wedding invitation card;invitation cards;visiting cards;flex banner | 10 | 1200
 Bouquet;flower bouquet;roses;garland;flowers | 100 | 1500
-Gift hamper;gift box;dry fruit box;sweets box;mithai box | 300 | 2500
+Gift hamper;dry fruit box;sweets box;mithai box | 300 | 2500
 Horse for baraat;baraat band;vintage car rental wedding | 5000 | 45000
 Fireworks;crackers | 500 | 15000
 Birthday party package;kids party package;magician;clown | 3000 | 30000
@@ -819,10 +819,10 @@ OTT subscription;netflix;prime video;hotstar;spotify;youtube premium;streaming s
 Cricket bat;tennis racket;badminton racket;hockey stick | 400 | 6000
 Football;cricket ball;basketball;shuttlecock | 100 | 1500
 Bicycle;cycle;mountain bike;kids cycle;साइकिल | 4500 | 25000
-Treadmill;exercise bike;dumbbells;gym equipment | 1000 | 45000
-Guitar;keyboard piano;musical instrument;tabla;violin | 2500 | 25000
-Toy;toys;doll;remote control car;lego;board game;soft toy | 150 | 3000
-Tent;sleeping bag;camping gear;yoga mat | 400 | 6000
+Treadmill;exercise bike;gym equipment | 1000 | 45000
+Guitar;musical instrument | 2500 | 25000
+Toy;toys;doll;lego;board game;soft toy | 150 | 3000
+Tent;camping gear | 400 | 6000
 Court booking;turf booking;ground booking;box cricket | 500 | 2500
 
 ## pets.care | job | labour | expert
@@ -854,7 +854,7 @@ Hybrid seeds packet;vegetable seeds;cotton seeds;maize seeds;seeds;बीज | 6
 Sprayer pump;battery sprayer;knapsack sprayer | 900 | 4500
 Drip irrigation kit;sprinkler;irrigation pipe | 1000 | 25000
 Shovel;sickle;garden tools;hoe | 100 | 900
-Plant sapling;plants;nursery plant;flower pot;potting soil | 30 | 700
+Plant sapling;plants;nursery plant;potting soil | 30 | 700
 Tarpaulin;shade net;fencing wire | 500 | 6000
 ## farm.work | job | labour | service
 Ploughing per acre;tractor ploughing;rotavator per acre;tilling | 900 | 2200
@@ -901,10 +901,10 @@ Website design;website development;web design | 10000 | 80000
 Logo design;graphic design;brochure design | 1000 | 15000
 Mobile app development;software development;app development | 80000 | 800000
 Digital marketing monthly;seo monthly;social media management;google ads management | 8000 | 45000
-Video editing;video production;content writing | 1000 | 25000
+Video editing;video production | 1000 | 25000
 Domain name;web hosting;email hosting;cloud hosting | 500 | 9000
 Consulting fee per hour;consultant hourly;freelancer per hour | 500 | 5000
-Data entry;typing work;virtual assistant | 500 | 12000
+Data entry;virtual assistant | 500 | 12000
 Coworking desk;coworking space;day pass office | 350 | 9000
 Meeting room hire;conference call | 400 | 3000
 Rubber stamp;id card printing;letterhead printing | 80 | 1500
@@ -1000,3 +1000,113 @@ Used motorcycle;second hand bike;used scooter | 18000 | 75000
 New car;new hatchback;new suv | 500000 | 2200000
 Used car;second hand car | 150000 | 900000
 E rickshaw;auto rickshaw vehicle;truck tyre | 9000 | 200000
+
+# ---- around the house
+## home.goods | piece | part | clothes
+Frying pan;non stick pan;tawa pan;saucepan;wok;cooking pot | 350 | 2500
+Kitchen knife;knife;knife set;chopping board;peeler | 60 | 1200
+Lunch box;tiffin box;food container;storage container;thermos;flask;steel water bottle | 150 | 1500
+Gas lighter;kitchen lighter;cigarette lighter | 20 | 250
+Umbrella;folding umbrella | 200 | 1200
+Wall clock;alarm clock;table clock | 200 | 2500
+Flower vase;vase;decorative showpiece | 150 | 2500
+Flower pot;planter;clay pot;plant pot | 40 | 800
+Curtain rod;curtain rail;curtain bracket | 150 | 1500
+Door mat;bath mat;floor mat | 100 | 1000
+Mop;floor mop;spin mop | 150 | 2000
+Broom;jhadu;dustpan;cleaning brush | 40 | 350
+Ladder;step ladder;aluminium ladder | 1200 | 9000
+Hammer;pliers;spanner;wrench;hand saw;chisel | 100 | 900
+Screwdriver set;tool kit;tool box;spanner set | 200 | 4000
+Drill machine;electric drill;power drill;angle grinder;power tools | 1200 | 9000
+Padlock;door lock;lock and key;smart lock | 100 | 5000
+Extension cord;extension board;power strip;spike guard | 150 | 1500
+Torch;flashlight;led torch;emergency light | 100 | 1500
+Garden hose;hose pipe;water pipe 10 m | 250 | 2000
+Fire extinguisher;fire extinguisher 2 kg | 800 | 4000
+First aid kit;first aid box | 200 | 1500
+Chandelier;ceiling light;hanging light | 1200 | 25000
+Candle;candles;scented candle | 20 | 700
+Matchbox;match box;matches | 1 | 40
+Aluminium foil;foil roll;cling film;baking paper | 60 | 350
+Gift wrap;gift box;wrapping paper;gift packing | 20 | 400
+Glue;fevicol;super glue;adhesive;tape;sellotape | 10 | 300
+## appliance.small | piece | part | goods
+Electric fan;fan;ceiling fan new;pedestal fan;exhaust fan | 1200 | 5000
+Toaster;pop up toaster;sandwich maker | 1000 | 4000
+Rice cooker;electric rice cooker;slow cooker;multi cooker | 1500 | 7000
+Kettle;tea kettle;whistling kettle | 500 | 2500
+Trimmer;electric shaver;beard trimmer;hair clipper | 600 | 5000
+## build.goods | piece | part | parts
+Paint tin;paint;wall paint;enamel paint;primer;wood polish;varnish | 180 | 3500
+Toilet seat;toilet seat cover;commode seat | 350 | 3000
+## fashion.goods | piece | part | clothes
+Swimsuit;swimwear;bikini;swimming trunks;swimming costume | 400 | 3000
+Belt;leather belt | 250 | 2500
+Tie;necktie;bow tie | 200 | 1800
+Bra;sports bra;lingerie | 200 | 2000
+Gloves;winter gloves;hand gloves;riding gloves | 100 | 1800
+Scarf;muffler;shawl;stole | 200 | 2500
+Umbrella hat;sun hat | 150 | 1200
+## jewellery.goods | piece | part | goods
+Earrings;ear rings;studs;jhumka;fashion earrings | 100 | 4000
+Necklace;chain necklace;pendant;fashion necklace | 200 | 8000
+Silver ring;silver chain;silver bracelet;silver jewellery | 400 | 6000
+## health.goods | piece | part | parts
+Reading glasses;glasses;eyeglasses;spectacles;specs;spectacle frame | 500 | 8000
+Crutches;walking stick;walker;walking frame | 300 | 3000
+Surgical gloves;box of gloves;disposable gloves;face mask box | 100 | 700
+Baby feeding bottle;feeding bottle;milk bottle;pacifier;sipper | 120 | 900
+Baby stroller;stroller;pram;baby car seat;baby walker | 2000 | 20000
+## electronics.goods | piece | part | goods
+HDMI cable;usb cable;lan cable;adapter;converter | 150 | 1200
+## furniture.goods | piece | part | clothes
+TV stand;tv cabinet;tv unit stand;wall unit | 2500 | 25000
+Desk;office desk;computer desk;work table | 2500 | 25000
+## fun.gear | piece | part | goods
+Skateboard;roller skates;scooter kids;kick scooter | 1000 | 8000
+Piano;digital piano;keyboard piano;casio keyboard;synthesizer | 5000 | 120000
+Drum set;drum kit;tabla;drums;dholak;cajon | 3000 | 60000
+Violin;flute;ukulele;harmonica;saxophone;trumpet | 800 | 40000
+Yoga mat;exercise mat;gym mat;skipping rope;resistance band | 200 | 2000
+Dumbbells;dumbbell set;weight plates;kettlebell;barbell | 500 | 8000
+Fishing rod;fishing reel;fishing kit | 700 | 8000
+Sleeping bag;camping mat | 800 | 6000
+Puzzle;jigsaw puzzle;rubik cube;playing cards;chess set;carrom board | 80 | 2500
+Lego set;building blocks;remote control car;rc car | 300 | 9000
+## education.goods | piece | part | parts
+Stapler;staples;punch machine;scissors;paper cutter | 40 | 400
+Whiteboard;blackboard;notice board;white board marker set | 400 | 4000
+## food.world | plate | part | dining
+Shawarma;chicken shawarma;doner;doner kebab;gyros;shawarma roll | 80 | 280
+Falafel;falafel wrap;falafel plate | 100 | 300
+Hummus;hummus with pita;baba ganoush;mezze platter | 120 | 380
+Pancakes;pancake;waffle;waffles;crepe | 120 | 380
+Croissant;danish pastry;cinnamon roll;puff pastry;patties | 40 | 220
+Crab;crab curry;lobster;chilli crab;crab dish | 400 | 1800
+Burrito;quesadilla;enchilada;fajita | 150 | 450
+## food.wine | glass | part | dining
+Vodka;gin;rum;tequila;vodka shot;gin and tonic;rum and coke | 150 | 700
+## grocery.more | kg | part | grocery
+Sweet corn;corn;corn cob;maize cob;bhutta | 20 | 90
+Tofu;soya paneer;soy chunks | 200 | 450
+Mixed nuts;nuts;dry fruits;dry fruit mix;pistachio | 700 | 2200
+Dates;khajoor;medjool dates | 150 | 1200
+Turkey;turkey meat;duck;duck meat;quail | 400 | 1100
+Sausages;sausage;chicken sausages;hot dog sausages;salami;pepperoni | 300 | 900
+Bacon;ham;prosciutto | 500 | 1500
+Avocado;avocados | 200 | 700
+Watermelon;melon;muskmelon | 15 | 50
+## farm.animals | piece | part | parts
+Goat;live goat;bakra;sheep;live sheep | 6000 | 30000
+Cow;dairy cow;buffalo;milking cow;cattle | 30000 | 130000
+Hen;live chicken;chicks;rooster;desi hen | 40 | 900
+Hay bale;hay;straw;fodder;silage | 50 | 1800
+## farm.hire | hour | labour | service
+Tractor rent;tractor hire;tractor hour;rotavator hire;harvester hire | 600 | 3000
+## event.farewell | job | fee | service
+Funeral;funeral service;cremation;burial;last rites | 5000 | 90000
+Coffin;casket;urn | 3000 | 60000
+## office.words | job | labour | expert
+Translation;document translation;certified translation;interpreter;typing work;proofreading | 200 | 3000
+Resume writing;content writing;transcription | 300 | 6000

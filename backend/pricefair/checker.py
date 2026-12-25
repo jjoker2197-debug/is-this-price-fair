@@ -400,7 +400,11 @@ def check_bill(conn: sqlite3.Connection, catalogue: Catalogue, explainer: Explai
 
         # No item fits: the closest one, or the usual range for this kind of bill, gives a rough answer.
         if item is None and line.unit_price_minor > 0:
-            rough = _rough(conn, catalogue, req, match, theme, line)
+            # A mixed bill (a sofa, a shirt, something unknown) has no theme: its other, well known lines say what it is
+            # about. The line's own weak guess does not count.
+            others = Counter(m.item.theme for k, m in enumerate(matches) if m and k != idx and m.confidence >= 0.55)
+            kind_of_bill = theme or (others.most_common(1)[0][0] if others else None)
+            rough = _rough(conn, catalogue, req, match, kind_of_bill, line)
             if rough:
                 near, code = rough
                 verdict = _rough_verdict(line.unit_price_minor, near)

@@ -61,7 +61,29 @@ def load_guide(path: Path) -> list[tuple[Item, float, float, float]]:
         item = Item(code=code, category=category, subcategory=sub, name_en=all_names[0], unit=unit, line_kind=kind,
                     quality_tiers="", names=all_names)
         out.append((item, float(low), float(high), SCALE[scale]))
+    _add_world_names(path.with_name("world_names.txt"), {item.name_en: item for item, *_ in out})
     return out
+
+
+NAME_LANGUAGES = "hi bn mr ta te gu kn ml pa ur ar sw id es pt fr de it ru tr vi th zh ja ko".split()
+
+
+def _add_world_names(path: Path, by_name: dict[str, Item]) -> None:
+    """The everyday items' names in other languages, so that a bill in Tamil or Arabic finds them too."""
+    if not path.exists():
+        return
+    for no, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not raw.strip() or raw.startswith("#"):
+            continue
+        name, *columns = (c.strip() for c in raw.split("|"))
+        if name not in by_name or len(columns) > len(NAME_LANGUAGES):
+            raise ValueError(f"{path.name}:{no}: {name!r} is not in the guide, or the line has too many columns")
+        item = by_name[name]
+        for lang, column in zip(NAME_LANGUAGES, columns):
+            for word in filter(None, (w.strip() for w in column.split("/"))):
+                item.names_by_lang.setdefault(lang, []).append(word)
+                if word not in item.names:
+                    item.names.append(word)
 
 
 # ---------------------------------------------------------------- exchange rates

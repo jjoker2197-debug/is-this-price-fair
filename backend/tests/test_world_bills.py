@@ -180,3 +180,26 @@ def test_answering_which_one_sets_the_theme(client):
     assert first["theme"] is None
     car = next(o["category"] for o in first["lines"][0]["clarify_options"] if o["label"] == "Car battery")
     assert check(client, ["Battery 5500"], line_categories={"1": car})["theme"] == "car"
+
+
+@pytest.mark.parametrize("row,word", [("Pen 10", "Pen"), ("Pen drive 64GB 500", "Pen drive"), ("Frying pan 700", "Frying pan"),
+                                      ("First aid kit 400", "First aid kit"), ("Paint 900", "Paint"), ("Bed 20000", "bed")])
+def test_everyday_things_are_found(client, row, word):
+    line = check(client, [row])["lines"][0]
+    assert word.lower() in line["plain_name"].lower() and line["verdict"] == "fair"
+
+
+def test_a_currency_code_that_is_also_a_word():
+    assert parse_rows(["Lomo saltado PEN25"]).lines[0].line_total_minor == 2500
+    assert parse_rows(["Pen 2 20"]).lines[0].qty == 2
+
+
+@pytest.mark.parametrize("rows,region,currency", [
+    (["மசாலா தோசை 2 180.00", "காபி 2 80.00", "மொத்தம் 260.00"], "geo:country:IN", "INR"),
+    (["شاي 2 10.00", "دجاج مشوي 1 45.00", "المجموع 55.00"], "geo:country:AE", "AED"),
+    (["Cerveza 3.50", "Patatas fritas 4.50", "Total 8.00"], "geo:country:ES", "EUR"),
+    (["ข้าวผัด 60", "น้ำเปล่า 10"], "geo:country:TH", "THB"),
+    (["молоко 90", "хлеб 50"], "geo:country:RU", "RUB")])
+def test_bills_in_other_languages_get_a_verdict(client, rows, region, currency):
+    bill = check(client, rows, region_id=region, currency=currency)
+    assert bill["verdict"] == "fair" and all(line["item_code"] and line["fair"] for line in bill["lines"])
