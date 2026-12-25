@@ -1,0 +1,1002 @@
+# World price guide: usual price ranges in India (rupees, late 2026) for everyday bills of every kind.
+# These are typical ranges written for this app, NOT prices collected from shops. The app always labels them "estimate".
+# Other countries start from these ranges, converted by exchange rate and price level (see pricefair/guide.py).
+#
+# ## category.subcategory | unit | line kind | scale
+# Name;other name;other name | low | high
+# scale: how prices differ between countries. goods = same world price, fuel, parts, clothes, energy, grocery,
+#        hotel, rent, dining, ride, lab, service = local labour, expert = doctors, lawyers, teachers.
+
+## food.main | plate | part | dining
+Paneer butter masala;paneer makhani;butter paneer;पनीर बटर मसाला | 180 | 380
+Shahi paneer | 190 | 380
+Palak paneer | 170 | 340
+Kadai paneer;karahi paneer | 190 | 380
+Matar paneer;mutter paneer | 160 | 320
+Paneer tikka;paneer tikka dry | 200 | 420
+Paneer bhurji | 160 | 320
+Malai kofta | 180 | 360
+Dal makhani;daal makhani;दाल मखनी | 150 | 340
+Dal tadka;yellow dal;dal fry;दाल तड़का | 110 | 260
+Chana masala;chole;chole masala | 120 | 260
+Rajma;rajma masala | 110 | 240
+Mix veg;mixed vegetable curry;veg curry;sabzi | 120 | 280
+Aloo gobi;aloo jeera;aloo matar | 100 | 220
+Mushroom masala;mushroom curry | 170 | 340
+Butter chicken;chicken makhani;murgh makhani;बटर चिकन | 260 | 560
+Chicken curry;chicken masala | 200 | 420
+Chicken tikka masala | 260 | 520
+Kadai chicken;chicken kadai | 240 | 480
+Chicken tikka | 240 | 460
+Tandoori chicken;chicken tandoori full | 380 | 720
+Chicken 65;chilli chicken;chicken lollipop | 180 | 380
+Mutton curry;mutton rogan josh;mutton masala;rogan josh | 320 | 680
+Mutton korma;mutton keema | 300 | 620
+Fish curry | 240 | 520
+Fish fry;fried fish | 200 | 480
+Prawn curry;prawns masala;shrimp curry | 300 | 680
+Egg curry;anda curry | 100 | 220
+Veg thali;vegetarian thali;थाली | 120 | 350
+Non veg thali;chicken thali;mutton thali | 200 | 500
+Buffet meal;lunch buffet;dinner buffet;unlimited buffet | 500 | 1500
+Grilled chicken;roast chicken;half grilled chicken | 250 | 600
+Steak;beef steak;ribeye;sirloin | 600 | 1800
+Grilled salmon;grilled fish | 600 | 1500
+Fish and chips | 350 | 750
+Lamb chops | 600 | 1500
+Kebab platter;seekh kebab;shawarma plate;kebab | 200 | 500
+Sushi platter;sushi;sashimi | 500 | 1500
+Ramen;ramen bowl;pho | 350 | 800
+Pad thai;thai curry;green curry | 300 | 650
+Tacos;burrito;quesadilla | 200 | 500
+
+## food.rice_bread | plate | part | dining
+Veg biryani;vegetable biryani | 140 | 320
+Chicken biryani;चिकन बिरयानी | 180 | 420
+Mutton biryani | 280 | 580
+Egg biryani | 140 | 280
+Hyderabadi biryani family pack;biryani family pack;biryani handi | 500 | 1200
+Steamed rice;plain rice;boiled rice;rice plate | 60 | 150
+Jeera rice | 90 | 200
+Fried rice;veg fried rice;egg fried rice;chicken fried rice | 120 | 300
+Pulao;veg pulao | 120 | 260
+Curd rice;lemon rice;sambar rice | 70 | 170
+Tandoori roti;roti;chapati;phulka;रोटी | 10 | 35
+Butter roti | 15 | 45
+Naan;plain naan | 30 | 70
+Butter naan;बटर नान | 40 | 90
+Garlic naan | 50 | 110
+Cheese naan;stuffed naan;kulcha | 60 | 150
+Paratha;aloo paratha;lachha paratha;paneer paratha | 40 | 130
+Poori bhaji;puri sabzi;poori | 50 | 130
+
+## food.snack | plate | part | dining
+Masala dosa;मसाला डोसा | 70 | 180
+Plain dosa;rava dosa;paper dosa | 55 | 150
+Idli;idli sambar;इडली | 35 | 100
+Vada;medu vada;vada sambar | 40 | 110
+Uttapam | 70 | 160
+Upma;poha | 30 | 90
+Samosa;समोसा | 12 | 40
+Pakora;bhajiya;onion pakoda | 40 | 140
+Vada pav | 15 | 45
+Pav bhaji | 80 | 190
+Pani puri;golgappa;chaat;bhel puri;sev puri | 30 | 100
+Chole bhature | 80 | 200
+Kathi roll;egg roll;chicken roll;paneer roll;frankie | 60 | 180
+Momos;veg momos;chicken momos;dumplings | 60 | 180
+Hakka noodles;veg noodles;chowmein;chicken noodles | 110 | 270
+Manchurian;gobi manchurian;veg manchurian | 130 | 280
+Spring rolls | 120 | 260
+Veg burger;burger | 60 | 220
+Chicken burger;cheeseburger;hamburger | 110 | 320
+Pizza;margherita pizza;medium pizza | 200 | 550
+Large pizza;pepperoni pizza;family pizza | 400 | 900
+Pasta;white sauce pasta;red sauce pasta;spaghetti;lasagna | 180 | 450
+Sandwich;grilled sandwich;club sandwich;veg sandwich | 70 | 250
+French fries;fries;peri peri fries;chips portion | 80 | 200
+Fried chicken;chicken wings;chicken nuggets;chicken strips | 160 | 400
+Hot dog | 90 | 250
+Omelette;omelet;boiled eggs;scrambled eggs | 40 | 150
+Soup;tomato soup;manchow soup;sweet corn soup;hot and sour soup | 80 | 220
+Green salad;salad;caesar salad;greek salad | 70 | 320
+Papad;masala papad;roasted papad | 20 | 70
+Raita;curd;boondi raita;dahi | 40 | 120
+Nachos;garlic bread;starter platter | 120 | 320
+Popcorn;movie popcorn | 100 | 400
+Breakfast platter;english breakfast;continental breakfast;pancakes;waffles | 180 | 500
+
+## food.sweet | piece | part | dining
+Gulab jamun;rasgulla;rasmalai | 40 | 130
+Ice cream scoop;ice cream;kulfi;gelato | 50 | 180
+Brownie;brownie with ice cream;cheesecake;pastry;cake slice;dessert | 80 | 280
+Halwa;kheer;gajar halwa;jalebi | 50 | 150
+Donut;doughnut;muffin;croissant;cookie | 60 | 200
+
+## food.drink | glass | part | dining
+Tea;chai;masala chai;cutting chai;चाय | 10 | 60
+Filter coffee;hot coffee;black coffee;espresso | 25 | 150
+Cappuccino;latte;flat white;americano;mocha | 120 | 300
+Cold coffee;iced coffee;frappe | 90 | 280
+Lassi;sweet lassi;buttermilk;chaas | 30 | 120
+Fresh lime soda;lime soda;lemonade;nimbu pani | 40 | 130
+Fresh juice;orange juice;mango juice;apple juice | 60 | 200
+Soft drink;coke;pepsi;sprite;cola;thums up;fanta;soda | 30 | 110
+Mineral water;water bottle;bottled water;bisleri;packaged water | 20 | 60
+Milkshake;shake;smoothie;mango shake | 90 | 260
+Mocktail;virgin mojito;blue lagoon | 130 | 320
+Beer;beer pint;draught beer;kingfisher beer | 180 | 450
+Beer pitcher | 700 | 1600
+Whisky peg;whiskey;rum;vodka;gin;30 ml whisky;single malt | 200 | 700
+Cocktail;mojito;margarita;long island | 350 | 900
+Glass of wine;wine glass;house wine | 350 | 900
+Bottle of wine;wine bottle | 1200 | 4000
+Hookah;sheesha | 400 | 1200
+
+## food.charges | job | fee | dining
+Packing charge;packaging charge;parcel charge;container charge | 5 | 40
+Food delivery fee;delivery fee;delivery charge;delivery partner fee | 20 | 80
+Platform fee | 3 | 20
+Cover charge;table charge;corkage | 200 | 1200
+
+## food.percent | percent | fee | none
+Service charge;restaurant service charge | 0 | 10
+Tip;gratuity | 5 | 18
+
+## food.catering | person | part | dining
+Catering per plate;catering;veg catering per plate | 300 | 900
+Non veg catering per plate | 450 | 1300
+Birthday cake;cake;chocolate cake;black forest cake | 400 | 1500
+
+## grocery.staples | kg | part | grocery
+Rice;sona masoori;raw rice;चावल | 45 | 90
+Basmati rice;basmati | 90 | 220
+Wheat flour;atta;aashirvaad atta;chakki atta;आटा | 38 | 70
+Maida;refined flour;all purpose flour;sooji;rava;semolina | 38 | 75
+Besan;gram flour | 90 | 150
+Sugar;चीनी | 42 | 60
+Salt;tata salt;iodised salt | 20 | 35
+Jaggery;gur | 55 | 120
+Toor dal;arhar dal;tur dal;तूर दाल | 120 | 200
+Moong dal;green gram;mung beans | 110 | 180
+Chana dal;bengal gram | 75 | 130
+Urad dal;black gram | 110 | 190
+Masoor dal;red lentils;lentils | 80 | 140
+Rajma beans;kidney beans | 120 | 220
+Kabuli chana;chickpeas | 100 | 190
+Poha packet;flattened rice;murmura | 55 | 110
+Oats;rolled oats;muesli;corn flakes;breakfast cereal;cereal | 180 | 500
+Pasta packet;macaroni | 90 | 280
+Turmeric powder;haldi | 220 | 420
+Red chilli powder;mirchi powder;chilli powder | 300 | 600
+Coriander powder;dhania powder | 220 | 420
+Garam masala;masala powder;spices | 600 | 1200
+Cumin seeds;jeera | 280 | 520
+Black pepper;pepper | 800 | 1400
+Cardamom;elaichi | 2500 | 4500
+Tea powder;tea leaves;chai patti;loose tea | 350 | 750
+Coffee powder;ground coffee;coffee beans;instant coffee | 600 | 2200
+Almonds;badam | 750 | 1200
+Cashews;cashew nuts;kaju | 850 | 1400
+Raisins;kishmish;dates | 250 | 600
+Walnuts;pistachios;pista | 1000 | 2000
+Peanuts;groundnuts | 120 | 220
+
+## grocery.dairy | kg | part | grocery
+Paneer;cottage cheese block | 340 | 520
+Butter;amul butter | 520 | 660
+Ghee;desi ghee;cow ghee;घी | 550 | 900
+Cheese;cheese slices;cheddar;mozzarella | 450 | 900
+Curd pack;yogurt;yoghurt;dahi pack | 65 | 140
+Milk powder | 400 | 650
+Honey | 250 | 650
+Jam;peanut butter | 250 | 600
+Chocolate;chocolate bar;dairy milk | 700 | 1500
+Ketchup;tomato ketchup;sauce;mayonnaise | 110 | 280
+Pickle;achar | 180 | 400
+
+## grocery.liquid | litre | part | grocery
+Milk;toned milk;full cream milk;amul milk;दूध | 52 | 80
+Sunflower oil;refined oil;cooking oil;vegetable oil;soybean oil;fortune oil | 125 | 190
+Mustard oil;sarson oil;सरसों तेल | 150 | 220
+Groundnut oil;peanut oil;rice bran oil | 160 | 260
+Olive oil | 700 | 1500
+Coconut oil | 250 | 480
+Packaged juice;tetra pack juice;fruit juice pack | 90 | 170
+Soft drink bottle;cola bottle | 40 | 75
+Floor cleaner;phenyl;lizol;toilet cleaner;harpic | 120 | 280
+Dishwash liquid;vim liquid;dish soap | 180 | 320
+Liquid detergent;fabric softener;laundry liquid | 180 | 380
+Hand wash;handwash refill | 120 | 320
+
+## grocery.produce | kg | part | grocery
+Tomato;tomatoes;टमाटर | 20 | 80
+Onion;onions;प्याज | 20 | 65
+Potato;potatoes;आलू | 18 | 45
+Carrot;carrots;beetroot;radish | 30 | 80
+Cauliflower;cabbage;gobi | 25 | 70
+Broccoli;zucchini;lettuce;exotic vegetables | 100 | 300
+Spinach;palak;leafy vegetables;methi | 30 | 90
+Okra;bhindi;lady finger | 40 | 100
+Brinjal;eggplant;aubergine | 30 | 80
+Capsicum;bell pepper | 50 | 140
+Green chilli;green chillies | 50 | 140
+Green peas;peas;french beans;beans | 60 | 160
+Cucumber;bottle gourd;lauki;pumpkin | 25 | 65
+Ginger | 70 | 200
+Garlic;lahsun | 120 | 350
+Lemon;lemons;limes | 60 | 180
+Coriander leaves;mint leaves;curry leaves | 60 | 250
+Mushrooms;button mushroom | 180 | 350
+Apple;apples;सेब | 110 | 260
+Banana;bananas;केला | 35 | 80
+Mango;mangoes;alphonso | 70 | 300
+Orange;oranges;mosambi;sweet lime | 55 | 150
+Grapes | 70 | 200
+Papaya;watermelon;muskmelon;pineapple | 25 | 90
+Pomegranate;anar | 120 | 280
+Guava;pear;peaches;plums | 60 | 220
+Strawberries;kiwi;avocado;blueberries;berries | 250 | 800
+
+## grocery.meat | kg | part | grocery
+Chicken;broiler chicken;whole chicken;raw chicken;चिकन | 180 | 320
+Chicken breast;boneless chicken | 320 | 520
+Mutton;goat meat;lamb meat | 700 | 1000
+Beef;minced beef;ground beef;buff | 350 | 700
+Pork;bacon;ham;sausages | 350 | 800
+Fish;rohu fish;katla;fresh fish | 180 | 500
+Salmon;tuna;seer fish;surmai;pomfret | 700 | 2000
+Prawns;shrimp | 400 | 900
+
+## grocery.packaged | piece | part | grocery
+Eggs dozen;eggs 12;dozen eggs;tray of eggs | 75 | 130
+Egg;eggs;loose eggs | 6 | 11
+Bread;bread loaf;brown bread;white bread | 40 | 70
+Biscuits;biscuit packet;parle g;cookies packet;crackers | 10 | 60
+Chips packet;crisps;lays;kurkure;namkeen;bhujia | 10 | 110
+Instant noodles;maggi;noodles packet | 14 | 60
+Baby diapers pack;diapers;nappies | 300 | 1100
+Baby formula;infant formula;cerelac | 300 | 900
+Toilet paper;tissue roll;kitchen roll;tissues | 40 | 250
+Garbage bags;aluminium foil;cling film | 60 | 220
+Soap;bath soap;soap bar;dove soap;lux soap | 30 | 90
+Shampoo;shampoo bottle;conditioner | 120 | 500
+Toothpaste;colgate | 50 | 190
+Toothbrush | 25 | 120
+Detergent powder;washing powder;surf excel;ariel | 100 | 350
+Hair oil;body lotion;moisturiser;face wash;deodorant | 120 | 450
+Sanitary pads;sanitary napkins;tampons | 40 | 350
+Razor;shaving foam;shaving cream | 60 | 350
+Mosquito repellent;all out refill;good knight | 70 | 180
+Agarbatti;incense sticks;matchbox;candles | 10 | 150
+Carry bag;shopping bag | 3 | 25
+Cigarettes pack;cigarettes | 100 | 400
+
+## fuel.liquid | litre | part | fuel
+Petrol;gasoline;unleaded;speed petrol;पेट्रोल | 94 | 112
+Premium petrol;power petrol;xp95 | 102 | 125
+Diesel;डीज़ल | 86 | 100
+Kerosene | 60 | 100
+AdBlue;def fluid | 50 | 100
+## fuel.gas | kg | part | fuel
+CNG;compressed natural gas | 74 | 98
+Auto LPG | 55 | 80
+## fuel.cylinder | piece | part | energy
+LPG cylinder 14.2 kg;domestic gas cylinder;gas cylinder refill;indane gas;गैस सिलेंडर | 800 | 1100
+Commercial LPG cylinder 19 kg;commercial gas cylinder | 1550 | 2100
+## fuel.ev | kwh | part | energy
+EV charging;electric vehicle charging;ev charge | 10 | 24
+## fuel.station | job | fee | service
+Air filling;nitrogen air filling;tyre air | 5 | 50
+Pollution certificate;puc certificate;emission test | 60 | 150
+
+## travel.ride | km | fee | ride
+Taxi fare per km;taxi per km;cab per km;outstation cab per km | 11 | 22
+Auto rickshaw per km;auto per km;tuk tuk per km | 10 | 18
+Bike taxi per km;rapido per km | 5 | 12
+## travel.trip | trip | fee | ride
+City taxi ride;taxi;cab ride;uber;ola;cab fare;taxi fare | 120 | 700
+Auto rickshaw ride;auto fare;tuk tuk | 40 | 250
+Airport transfer;airport taxi;airport pickup;airport drop | 500 | 1800
+City bus ticket;bus fare;bus ticket | 10 | 60
+Metro ticket;metro fare;subway fare;local train ticket | 10 | 70
+Intercity bus ticket;volvo bus;sleeper bus;ac bus ticket | 500 | 2000
+Train ticket sleeper;sleeper class ticket | 200 | 800
+Train ticket 3AC;3 tier ac ticket;ac train ticket;train ticket | 700 | 2500
+Train ticket first class;1ac ticket;2ac ticket | 1500 | 5000
+Ferry ticket;boat ride | 50 | 600
+Parking;parking fee;parking charge | 20 | 150
+Toll;toll plaza;toll tax;fastag toll | 45 | 250
+## travel.flight | person | fee | goods
+Domestic flight;flight ticket;air ticket;airfare | 3000 | 9500
+International flight;international air ticket | 15000 | 75000
+Excess baggage;extra baggage;baggage fee | 500 | 5000
+Seat selection fee;seat selection;priority boarding | 150 | 1800
+Flight cancellation fee;cancellation charge;date change fee | 2000 | 5000
+Travel insurance | 300 | 2500
+Visa fee;tourist visa | 1500 | 16000
+Airport lounge | 800 | 2500
+## travel.rental | day | fee | hotel
+Self drive car rental;car rental per day;rental car;car hire | 1200 | 3500
+Taxi for full day;cab with driver per day;tempo traveller per day | 2000 | 6000
+Scooter rental per day;bike rental;motorcycle rental | 350 | 1200
+Bicycle rental;cycle rental | 100 | 500
+Tour guide per day;tour guide | 1000 | 3500
+Holiday package per person;tour package | 8000 | 40000
+Travel agent fee;booking fee | 100 | 1000
+
+## hotel.room | night | fee | hotel
+Budget hotel room;standard room;non ac room;guest house room;oyo room;hotel room | 900 | 2800
+Deluxe room;ac room;double room;superior room;deluxe double | 1800 | 5500
+Executive suite;suite;luxury room;premium room;sea view room | 5000 | 18000
+Hostel dorm bed;dorm bed;hostel bed | 350 | 1100
+Homestay;apartment stay;airbnb;villa per night | 1800 | 8000
+Resort room;resort stay | 4000 | 15000
+Extra bed;extra mattress;extra person charge | 400 | 1500
+## hotel.service | job | fee | dining
+Room service meal;in room dining | 250 | 1200
+Hotel breakfast;breakfast per person;breakfast buffet | 200 | 700
+Minibar;mini bar | 100 | 800
+Hotel laundry;guest laundry;laundry;laundry charges | 100 | 600
+Early check in;late check out | 500 | 2500
+Spa massage;full body massage;ayurvedic massage;massage | 1000 | 3500
+Resort fee;city tax;tourist tax;tourism fee | 50 | 1000
+Banquet hall hire;conference room hire | 10000 | 100000
+
+## health.pharmacy | strip | part | parts
+Paracetamol;paracetamol 650;crocin;dolo 650;calpol;acetaminophen;tylenol;पेरासिटामोल | 10 | 40
+Ibuprofen;combiflam;brufen;painkiller tablets | 15 | 60
+Cetirizine;levocetirizine;allergy tablets;antihistamine | 15 | 100
+Pantoprazole;omeprazole;pan 40;pan d;antacid tablets;rabeprazole | 40 | 230
+Azithromycin;azithral;azee 500 | 60 | 140
+Amoxicillin;augmentin;amoxyclav;antibiotic;cefixime | 80 | 260
+Metformin;glycomet;diabetes tablets;glimepiride | 20 | 160
+Amlodipine;telmisartan;blood pressure tablets;losartan | 25 | 220
+Atorvastatin;rosuvastatin;cholesterol tablets | 50 | 320
+Thyroxine;thyronorm;eltroxin;levothyroxine | 90 | 220
+Vitamin C tablets;limcee;multivitamin;becosules;zincovit | 25 | 150
+Vitamin D3 capsules;calcium tablets;shelcal | 60 | 250
+Montelukast;montair;asthma tablets | 100 | 260
+Contraceptive pills;emergency pill | 70 | 350
+## health.medicine | piece | part | parts
+Cough syrup;syrup;benadryl;cough medicine | 80 | 200
+ORS sachet;ors;electral | 20 | 30
+Antiseptic;dettol;betadine;antiseptic cream;ointment;burnol | 50 | 220
+Pain relief gel;volini;moov;pain spray | 90 | 300
+Eye drops;nasal spray;otrivin;ear drops | 60 | 250
+Insulin;insulin pen;insulin cartridge | 180 | 900
+Inhaler;asthalin inhaler;foracort | 150 | 550
+Bandage;band aid;crepe bandage;cotton roll;gauze | 20 | 200
+Face mask;n95 mask;surgical mask | 5 | 100
+Hand sanitizer;sanitizer | 40 | 200
+Thermometer;digital thermometer | 100 | 350
+Blood pressure monitor;bp machine | 1200 | 3000
+Glucometer;glucose meter;test strips;sugar test strips | 500 | 1400
+Protein powder;whey protein;horlicks;ensure | 300 | 3500
+Syringe;iv set;cannula;saline bottle;iv fluid;gloves | 10 | 200
+Pregnancy test kit | 50 | 120
+Condoms | 30 | 250
+Wheelchair;walker;crutches | 1000 | 9000
+Hearing aid | 12000 | 80000
+## health.hospital | day | fee | expert
+General ward bed;ward charges;hospital bed;bed charges;ward rent | 800 | 3000
+Private room hospital;single room hospital;private ward;semi private room | 3000 | 9000
+ICU charges;icu bed;intensive care | 6000 | 20000
+Nursing charges;nurse charges;home nurse | 300 | 1500
+Ventilator charges;oxygen charges | 1000 | 6000
+## health.procedure | job | labour | expert
+Emergency room visit;casualty charges;emergency consultation | 500 | 2000
+Hospital registration;registration fee;admission charges;file charges | 100 | 1000
+Ambulance;ambulance charges | 700 | 4000
+Normal delivery;childbirth;maternity package | 25000 | 90000
+Caesarean delivery;c section;cesarean | 50000 | 180000
+Cataract surgery;eye surgery | 15000 | 60000
+Lasik surgery;lasik | 30000 | 110000
+Appendix surgery;appendectomy | 35000 | 120000
+Hernia surgery | 40000 | 130000
+Gallbladder surgery;gall bladder removal | 45000 | 140000
+Knee replacement;hip replacement | 150000 | 400000
+Angioplasty;stent;heart stent | 120000 | 300000
+Bypass surgery;heart bypass;cabg | 200000 | 500000
+Angiography | 12000 | 35000
+Operation theatre charges;ot charges;theatre charges | 5000 | 40000
+Surgeon fee;surgery charges;anaesthesia charges;anaesthetist fee | 5000 | 60000
+Dialysis;dialysis session | 1500 | 4000
+Endoscopy;colonoscopy | 2500 | 9000
+Biopsy | 2000 | 10000
+Plaster cast;fracture plaster;stitches;suturing | 500 | 4000
+Vaccination;vaccine;flu shot;hepatitis vaccine | 200 | 3500
+Nebulisation;iv drip;drip charges | 150 | 800
+Psychologist session;therapy session;counselling;psychiatrist consultation | 700 | 2500
+Dietitian consultation;nutritionist | 400 | 1500
+Skin specialist consultation;dermatologist | 500 | 1500
+Laser treatment;chemical peel;laser hair removal | 1500 | 8000
+Hair transplant | 30000 | 120000
+IVF treatment;ivf cycle | 100000 | 250000
+Braces;dental braces;orthodontic treatment;aligners | 25000 | 120000
+Dental implant;tooth implant | 20000 | 50000
+Teeth whitening | 4000 | 15000
+Dentures | 8000 | 40000
+Homeopathy consultation;ayurvedic consultation | 200 | 1000
+## health.labtest | job | fee | lab
+Full body checkup;health checkup package;master health checkup | 1000 | 4500
+Dengue test;malaria test;typhoid test;widal test | 300 | 1200
+Covid test;rtpcr test;covid rt pcr | 300 | 1200
+Iron studies;ferritin test;calcium test;crp test;esr test | 100 | 900
+HIV test;hepatitis b test;std panel | 300 | 1500
+Pregnancy blood test;beta hcg test;hormone test;prolactin;testosterone test | 400 | 1200
+Allergy test panel;allergy test | 1500 | 6000
+Echo test;2d echo;echocardiogram;tmt test;treadmill test | 1200 | 3500
+Mammography;mammogram;dexa scan;bone density test | 1200 | 4000
+PET scan;pet ct scan | 9000 | 25000
+Sleep study;eeg;emg;pft test | 1500 | 9000
+Stool test;urine culture;blood culture | 150 | 1200
+
+## electronics.device | piece | part | goods
+Laptop;new laptop;notebook computer;gaming laptop | 35000 | 110000
+MacBook;macbook air;macbook pro | 80000 | 220000
+Tablet;ipad;android tablet;samsung tab | 12000 | 75000
+Desktop computer;desktop pc;gaming pc;cpu | 25000 | 110000
+Monitor;led monitor;computer monitor | 7000 | 28000
+Printer;inkjet printer;laser printer | 5000 | 22000
+Printer ink;ink cartridge;toner cartridge | 400 | 3500
+Keyboard;wireless keyboard;mechanical keyboard | 400 | 4500
+Mouse;wireless mouse;gaming mouse | 250 | 2500
+Webcam | 1000 | 5000
+WiFi router;router;mesh wifi | 1000 | 6000
+Pen drive;usb flash drive;memory card;sd card | 300 | 1800
+External hard disk;hard drive;portable ssd;1tb ssd | 3800 | 12000
+Graphics card;gpu | 15000 | 90000
+UPS;computer ups | 2500 | 7000
+Earphones;wired earphones;neckband | 300 | 2000
+Wireless earbuds;tws earbuds;boat airdopes | 900 | 6000
+AirPods;airpods pro | 11000 | 25000
+Headphones;bluetooth headphones;noise cancelling headphones | 1200 | 25000
+Bluetooth speaker;portable speaker | 900 | 10000
+Smartwatch;fitness band;smart watch | 1200 | 12000
+Apple Watch | 25000 | 85000
+Power bank | 800 | 2800
+Data cable;usb cable;type c cable;charging cable;hdmi cable | 100 | 800
+Digital camera;dslr camera;mirrorless camera | 35000 | 150000
+Camera lens | 10000 | 90000
+Tripod;gimbal;ring light | 600 | 9000
+CCTV camera;security camera;wifi camera | 1200 | 4500
+PlayStation;ps5;xbox;game console;nintendo switch | 28000 | 60000
+Video game;ps5 game;game cd | 1500 | 5500
+Drone | 20000 | 120000
+Calculator;scientific calculator | 200 | 1500
+Software licence;antivirus;windows licence;microsoft office | 500 | 12000
+Smart plug;smart bulb;alexa;echo dot;smart speaker | 700 | 6000
+Projector | 6000 | 60000
+## electronics.phone | piece | part | goods
+iPhone;apple iphone;new iphone;iphone 15;iphone 16;iphone 17 | 50000 | 150000
+Android phone;new mobile phone;samsung galaxy;redmi phone;vivo phone;oppo phone;realme phone;oneplus phone;smartphone 5g | 9000 | 45000
+Samsung flagship phone;galaxy s ultra;google pixel phone;foldable phone | 50000 | 160000
+Basic mobile phone;keypad phone;feature phone;nokia phone | 1000 | 3000
+Used phone;second hand mobile;refurbished phone | 4000 | 40000
+Mobile charger;phone charger;fast charger;adapter | 300 | 2000
+Mobile phone insurance;phone extended warranty | 500 | 6000
+## electronics.repair | job | labour | service
+CCTV installation;cctv camera installation | 400 | 1500
+Printer repair;printer service | 400 | 1800
+Data recovery;hard disk data recovery | 2500 | 15000
+Smartwatch repair;tablet screen repair;ipad screen repair | 1500 | 9000
+Computer repair;desktop repair;pc service;virus removal | 400 | 1800
+Camera repair;speaker repair;headphone repair | 500 | 5000
+
+## appliance.buy | piece | part | goods
+Split air conditioner 1.5 ton;new split ac;inverter ac;air conditioner 1.5 ton | 30000 | 52000
+Window air conditioner;window ac unit | 24000 | 36000
+Refrigerator single door;new fridge;single door fridge | 12000 | 22000
+Refrigerator double door;double door fridge;side by side refrigerator | 22000 | 90000
+Washing machine top load;new washing machine;fully automatic washing machine | 13000 | 28000
+Washing machine front load;front load washer | 26000 | 48000
+Semi automatic washing machine | 8000 | 14000
+LED TV 32 inch;smart tv 32 inch;32 inch tv | 9000 | 18000
+LED TV 43 inch;smart tv 43 inch;43 inch tv | 20000 | 38000
+LED TV 55 inch;smart tv 55 inch;4k tv;65 inch tv;oled tv | 32000 | 110000
+Microwave oven;new microwave;convection microwave;otg oven | 5500 | 16000
+Mixer grinder;blender;juicer mixer;food processor | 1800 | 7000
+Induction cooktop;induction stove | 1500 | 4000
+Gas stove;gas stove 2 burner;gas hob;cooktop | 1500 | 9000
+Pressure cooker;cooker | 1000 | 3500
+Air fryer | 3000 | 10000
+Electric kettle;toaster;sandwich maker;rice cooker | 700 | 3000
+Coffee machine;coffee maker;espresso machine | 2500 | 30000
+Ceiling fan;bldc fan | 1400 | 4000
+Table fan;pedestal fan;exhaust fan | 1200 | 3500
+Air cooler;desert cooler | 4500 | 13000
+Room heater;oil heater | 1000 | 10000
+New geyser;water heater 15 litre;instant geyser | 3500 | 13000
+Water purifier;ro water purifier;new ro purifier | 7000 | 20000
+Vacuum cleaner;robot vacuum | 3500 | 28000
+Iron;steam iron;electric iron;garment steamer | 600 | 3500
+Dishwasher;new dishwasher | 24000 | 60000
+Kitchen chimney;new chimney | 7000 | 22000
+Hair dryer;trimmer;hair straightener;electric shaver | 700 | 5000
+Sewing machine | 5000 | 18000
+Air purifier;dehumidifier | 6000 | 28000
+Inverter with battery;home inverter;ups inverter | 14000 | 32000
+Generator;portable generator | 20000 | 80000
+Water dispenser | 5000 | 13000
+## appliance.contract | job | fee | service
+AC annual maintenance contract;ac amc;amc charges | 1500 | 4500
+RO annual maintenance contract;ro amc;water purifier amc | 2000 | 5500
+Extended warranty;extended warranty plan | 700 | 6000
+Dishwasher repair;mixer repair;fan repair;iron repair;small appliance repair | 200 | 1500
+Gas stove repair;gas stove service | 250 | 900
+Air cooler repair;heater repair | 300 | 1200
+
+## home.service | job | labour | service
+Handyman visit;handyman;odd jobs | 250 | 900
+Locksmith;key making;duplicate key;lock opening | 80 | 900
+Curtain rod installation;picture hanging;drilling charge;wall drilling | 100 | 500
+Furniture assembly;bed assembly;wardrobe assembly | 400 | 1500
+Glass replacement;window glass;mirror fitting | 400 | 2500
+Mosquito net installation;window mesh | 800 | 4000
+Gardening;gardener;lawn mowing;garden maintenance | 400 | 2500
+Septic tank cleaning;sewage cleaning | 1500 | 6000
+Carpet cleaning;mattress cleaning;curtain cleaning | 400 | 2500
+Window cleaning | 300 | 2000
+Swimming pool cleaning;pool maintenance | 1500 | 6000
+Solar panel cleaning;solar maintenance | 500 | 3000
+Water tanker;water tanker 5000 litre | 600 | 2500
+Rodent control;rat control;cockroach control;bed bug treatment | 800 | 3500
+Storage unit rent;warehouse storage;self storage | 1500 | 8000
+Intercity packers and movers;house shifting intercity;moving company | 15000 | 60000
+## home.staff | month | labour | service
+Maid salary;house maid;domestic help;cleaning lady monthly;part time maid | 2000 | 9000
+Cook salary;home cook;monthly cook | 3000 | 13000
+Driver salary;personal driver;monthly driver | 13000 | 24000
+Nanny;babysitter monthly;ayah | 9000 | 26000
+Elderly care attendant;patient attendant;caretaker monthly | 13000 | 30000
+Security guard;watchman | 11000 | 24000
+## home.hourly | hour | labour | service
+House cleaning per hour;cleaner per hour;hourly maid | 100 | 350
+Babysitting per hour;babysitter | 100 | 400
+Technician labour per hour;hourly labour;labour per hour | 150 | 600
+
+## build.material | bag | part | parts
+Cement bag 50 kg;cement;ultratech cement;acc cement;सीमेंट | 340 | 480
+Tile grout;white cement;plaster of paris | 60 | 900
+## build.piece | piece | part | parts
+Red brick;bricks;ईंट | 7 | 13
+Concrete block;aac block;fly ash brick;hollow block | 30 | 90
+Plywood sheet;ply 8x4;plywood 19mm;mdf board;laminate sheet | 900 | 4500
+Wooden door;flush door;main door;pvc door | 2500 | 25000
+Aluminium window;upvc window;sliding window | 4000 | 25000
+Roofing sheet;tin sheet;asbestos sheet;metal roofing sheet | 500 | 1800
+Water tank;sintex tank;water tank 1000 litre | 4500 | 10000
+Wash basin;sink;kitchen sink | 1200 | 9000
+Toilet;western commode;wc;ewc;commode | 3000 | 16000
+Shower;shower mixer;health faucet;faucet;water tap | 400 | 7000
+PVC pipe;cpvc pipe;gi pipe | 150 | 1200
+Wire bundle 90m;electric wire coil;havells wire;copper wire | 1000 | 4000
+Modular switch;switch;socket;mcb box | 30 | 700
+LED bulb;tube light;led panel light;downlight | 70 | 700
+Paint bucket 20 litre;emulsion paint 20l;exterior paint bucket;asian paints 20l | 2500 | 9500
+Nails;screws;hardware items;nuts bolts;hinges | 20 | 500
+## build.weight | kg | part | parts
+TMT steel bar;tmt bar;steel rod;rebar;sariya;iron rod;सरिया | 52 | 78
+Binding wire;welding rods | 75 | 220
+## build.bulk | cubic_ft | part | parts
+Sand;river sand;m sand;रेत | 40 | 110
+Gravel;aggregate;crushed stone;gitti | 35 | 75
+Ready mix concrete;rmc concrete | 140 | 210
+## build.area | sq_ft | part | parts
+Floor tiles;vitrified tiles;ceramic tiles;wall tiles | 40 | 150
+Marble;marble stone;granite;granite slab | 70 | 350
+Wooden flooring;laminate flooring;vinyl flooring;parquet | 70 | 400
+False ceiling;gypsum ceiling;pop ceiling | 65 | 150
+Wallpaper;wall panelling;wall panel | 40 | 300
+Glass partition;toughened glass | 200 | 700
+## build.work | sq_ft | labour | service
+House construction per sq ft;construction cost;civil work;building construction | 1600 | 3200
+Plastering;wall plaster;cement plaster | 20 | 55
+Bricklaying;masonry work;brick work | 25 | 90
+Marble polishing;floor polishing | 10 | 50
+Exterior painting;outside painting | 10 | 35
+Texture paint;designer wall paint;stencil painting | 45 | 200
+Welding work;grill work;steel fabrication;railing work | 80 | 400
+Demolition;dismantling;debris removal | 15 | 90
+Interior design per sq ft;interior work | 700 | 3000
+## build.job | job | labour | service
+Mason per day;mason labour;mistri per day;राजमिस्त्री | 700 | 1200
+Construction helper per day;labour per day;helper per day;coolie;मज़दूर | 450 | 850
+Modular kitchen | 80000 | 400000
+Bathroom renovation;bathroom remodel | 50000 | 250000
+Borewell drilling;borewell | 60000 | 250000
+Solar rooftop system;solar panel installation 3kw;solar panels | 130000 | 260000
+Architect fee;house plan;structural drawing | 15000 | 150000
+Crane hire;jcb hire;excavator per hour | 900 | 2500
+Lift installation;home elevator | 600000 | 2000000
+
+## utility.electricity | kwh | part | energy
+Electricity;electricity units;energy charge;power units;kwh charge;बिजली | 4 | 11
+## utility.fixed | month | fee | energy
+Electricity fixed charge;meter rent;fixed charge;demand charge | 50 | 500
+Monthly electricity bill;electricity bill;light bill | 600 | 4500
+Water bill;water charges;water supply | 100 | 900
+Sewerage charge;drainage charge | 30 | 400
+Piped gas bill;png bill;gas bill;natural gas bill | 300 | 1300
+Garbage collection;waste collection;trash fee | 50 | 300
+Society maintenance;apartment maintenance;hoa fee;building maintenance | 1500 | 8000
+## utility.telecom | month | fee | energy
+Mobile recharge;prepaid recharge;recharge 28 days;mobile plan;jio recharge;airtel recharge | 199 | 480
+Mobile annual recharge;365 days recharge | 1800 | 4200
+Postpaid bill;postpaid plan;mobile bill;phone bill | 399 | 1200
+Broadband;internet bill;wifi bill;fiber internet;broadband plan | 450 | 1300
+Landline bill;landline | 150 | 500
+DTH recharge;cable tv;dish tv recharge;tata play;cable bill | 200 | 650
+International roaming pack;roaming | 500 | 4500
+## utility.once | job | fee | service
+New electricity connection;new meter connection | 1500 | 9000
+New gas connection;gas connection deposit | 2000 | 7500
+Broadband installation;internet installation;router installation | 300 | 1500
+Reconnection charge;late payment fee;late fee | 50 | 500
+SIM card;new sim | 0.01 | 300
+
+## fashion.clothes | piece | part | clothes
+T shirt;tshirt;tee;polo t shirt;टी शर्ट | 250 | 1300
+Shirt;formal shirt;casual shirt;शर्ट | 500 | 2200
+Jeans;denim jeans;जींस | 700 | 3000
+Trousers;pants;chinos;formal pants;cargo pants | 600 | 2500
+Shorts;track pants;joggers;leggings | 250 | 1500
+Kurti;kurta;ladies kurta;कुर्ती | 350 | 1900
+Salwar suit;kurta set;churidar set;punjabi suit | 900 | 4500
+Saree;cotton saree;sari;साड़ी | 600 | 4500
+Silk saree;kanjivaram saree;banarasi saree | 4000 | 25000
+Lehenga;ghagra choli | 3000 | 25000
+Bridal lehenga;bridal dress;wedding dress;wedding gown | 20000 | 150000
+Sherwani;wedding suit | 6000 | 35000
+Dress;frock;gown;skirt;maxi dress;top;blouse top | 400 | 3000
+Suit;blazer;men suit;two piece suit | 3000 | 14000
+Jacket;winter jacket;leather jacket;coat;overcoat | 1200 | 7000
+Sweater;hoodie;sweatshirt;cardigan;pullover | 600 | 2800
+Underwear;innerwear;vest;briefs;bra;lingerie | 100 | 900
+Socks;handkerchief;tie | 40 | 500
+Night suit;nightwear;pyjamas | 350 | 1500
+Kids clothes;baby clothes;kids dress;romper | 250 | 1800
+School uniform;uniform set | 500 | 2000
+Dupatta;scarf;shawl;stole | 200 | 2500
+Burqa;abaya;hijab | 300 | 4000
+Raincoat;umbrella | 250 | 1500
+Fabric per metre;cloth per metre;dress material | 100 | 900
+Bed sheet;bedsheet set;pillow cover;towel;blanket;curtains | 300 | 2500
+## fashion.footwear | pair | part | clothes
+Shoes;casual shoes;sneakers;canvas shoes;जूते | 700 | 4000
+Sports shoes;running shoes;nike shoes;adidas shoes;football boots | 1500 | 9000
+Formal shoes;leather shoes | 1200 | 5000
+Sandals;heels;ladies sandals;flats | 400 | 2500
+Slippers;flip flops;chappal;crocs | 120 | 1500
+School shoes;kids shoes | 400 | 1500
+Shoe repair;sole replacement;cobbler | 50 | 700
+## fashion.accessory | piece | part | clothes
+Handbag;ladies bag;purse;tote bag | 500 | 4500
+Backpack;school bag;laptop bag | 500 | 3000
+Suitcase;trolley bag;luggage | 1800 | 8500
+Wallet;belt;leather belt | 250 | 1800
+Sunglasses;ray ban sunglasses;goggles | 300 | 8000
+Wrist watch;watch;titan watch;casio watch | 800 | 10000
+Cap;hat;beanie;gloves winter | 150 | 900
+Perfume;eau de parfum;fragrance;attar | 300 | 6000
+Watch repair;watch battery;watch strap | 100 | 900
+## fashion.stitching | piece | labour | service
+Lehenga stitching;gown stitching;dress stitching | 1200 | 6000
+Kurta stitching;pyjama stitching;frock stitching | 350 | 1000
+Saree fall pico;fall and pico;saree polish | 80 | 400
+Curtain stitching | 100 | 500
+Three piece suit stitching;blazer stitching | 3000 | 10000
+Shoe cleaning;shoe laundry;blanket dry cleaning;carpet dry cleaning | 150 | 900
+Embroidery work;zardozi work;print on t shirt | 200 | 4000
+
+## beauty.treatment | job | labour | service
+Kids haircut;child haircut;baby haircut | 100 | 450
+Hair styling;blow dry;hair wash and blow dry;hair setting | 250 | 1200
+Hair straightening;keratin treatment;smoothening;rebonding | 2500 | 9000
+Hair highlights;global hair colour;balayage | 2000 | 8000
+Root touch up | 500 | 1800
+Party makeup;makeup;makeup artist | 1500 | 7000
+Bridal makeup;bridal package;wedding makeup | 10000 | 45000
+Mehndi;mehendi;henna;bridal mehndi | 300 | 6000
+Bleach;detan;face cleanup;clean up | 250 | 1000
+Full body waxing;bikini wax;full arms waxing | 700 | 3000
+Nail art;gel nails;nail extension;acrylic nails;gel polish | 500 | 3000
+Eyelash extension;lash lift;microblading | 1500 | 10000
+Body massage;swedish massage;deep tissue massage;foot massage;reflexology | 900 | 3500
+Tattoo;tattoo small | 1500 | 9000
+Ear piercing;nose piercing;piercing | 200 | 1500
+Beard styling;hair cut and beard;haircut and shave | 150 | 500
+Dandruff treatment;hair fall treatment;hair treatment | 500 | 3000
+## beauty.product | piece | part | parts
+Lipstick;lip balm;kajal;eyeliner;mascara;nail polish | 80 | 1200
+Foundation;compact powder;concealer;makeup kit | 250 | 3500
+Sunscreen;serum;face cream;night cream | 200 | 1500
+
+## jewellery.metal | gram | part | goods
+Gold 22k per gram;gold 22 carat;22k gold;gold jewellery;gold chain;gold ring;gold bangle;सोना | 9500 | 14500
+Gold 24k per gram;gold 24 carat;24k gold;gold coin;gold bar | 10500 | 15500
+Gold 18k per gram;18k gold;rose gold | 7800 | 12000
+Silver per gram;silver jewellery;silver payal;silver coin;चांदी | 110 | 260
+Platinum per gram;platinum ring | 3500 | 8000
+## jewellery.percent | percent | fee | none
+Making charges;making charge;wastage charges;wastage | 5 | 20
+## jewellery.piece | piece | part | goods
+Diamond ring;diamond earrings;diamond pendant;solitaire ring;engagement ring | 20000 | 200000
+Artificial jewellery;imitation jewellery;fashion earrings;necklace set | 150 | 3000
+Hallmarking charge;hallmark charges | 40 | 60
+Jewellery polishing;ring resizing;jewellery repair | 200 | 2000
+Pearl necklace;gemstone ring;gemstone | 1500 | 30000
+
+## furniture.item | piece | part | clothes
+Sofa set;sofa;3 seater sofa;recliner sofa;couch | 14000 | 65000
+Double bed;king size bed;queen bed;wooden bed;cot | 10000 | 48000
+Mattress;foam mattress;spring mattress;king mattress | 6000 | 32000
+Wardrobe;almirah;steel almirah;cupboard;closet | 8000 | 45000
+Dining table;dining table set;6 seater dining table | 12000 | 60000
+Chair;plastic chair;wooden chair;dining chair | 500 | 5000
+Office chair;ergonomic chair;gaming chair | 3000 | 18000
+Study table;computer table;desk;office desk | 2500 | 16000
+Coffee table;centre table;side table;tv unit;tv stand | 2000 | 16000
+Bookshelf;shoe rack;shelf;rack | 1200 | 9000
+Pillow;cushion;cushion cover | 150 | 1200
+Carpet;rug;door mat | 300 | 9000
+Lamp;floor lamp;chandelier;decor light | 500 | 9000
+Mirror;wall clock;wall art;painting frame;showpiece | 300 | 5000
+Crib;baby cot;kids bed | 5000 | 22000
+Utensils set;dinner set;cookware set;kadhai;tawa;crockery | 500 | 6000
+Bucket;mop;broom;plastic container;storage box | 60 | 900
+Sofa repair;sofa reupholstery;furniture repair | 1500 | 15000
+
+## education.fee | month | fee | expert
+School fees;monthly school fee;tuition fee school;school fee;स्कूल फीस | 1000 | 8000
+Playschool fee;kindergarten fee;daycare;creche fee | 1800 | 9000
+Home tuition;private tutor;tuition classes;coaching monthly | 1000 | 6000
+Music class;dance class;guitar class;drawing class;art class;karate class;yoga class | 700 | 3500
+School bus fee;school transport;van fee | 700 | 3000
+Hostel fee;boarding fee;mess fee;pg with food | 5000 | 16000
+## education.term | job | fee | expert
+School term fee;quarterly school fee;school fees term;term fee | 5000 | 45000
+School admission fee;annual charges school;development fee | 5000 | 60000
+College fee per year;college semester fee;university fee;semester fee | 20000 | 200000
+Competitive exam coaching;neet coaching;jee coaching;upsc coaching;yearly coaching | 40000 | 180000
+Online course;certification course;udemy course | 500 | 15000
+Computer course;spoken english course;language course;ielts coaching | 3000 | 18000
+Driving school;driving lessons;driving classes;learn driving | 3500 | 9000
+Exam fee;ielts exam;application fee;entrance exam fee | 500 | 18000
+Library fee;lab fee;sports fee;activity fee | 200 | 4000
+## education.supplies | piece | part | parts
+Notebook 200 pages;notebook;exercise book;long book;copy;register | 35 | 130
+Textbook;school book;reference book;guide book | 150 | 900
+Novel;story book;paperback;book | 150 | 700
+Pen;pencil;gel pen;eraser;sharpener;marker | 5 | 80
+Pencil box;geometry box;crayons;colour pencils;sketch pens;water colours | 40 | 400
+Photocopy per page;xerox;printout;printing per page | 1 | 12
+Spiral binding;lamination;thesis binding | 20 | 350
+A4 paper ream;paper ream | 230 | 420
+School kit;stationery set;files folders | 100 | 1000
+
+## event.wedding | job | fee | service
+Wedding photography;wedding photographer;photography and videography;wedding video | 25000 | 150000
+Pre wedding shoot;maternity shoot;baby photoshoot;portfolio shoot | 8000 | 40000
+Event photography;birthday photography;photographer per day | 5000 | 25000
+Passport size photos;passport photo;photo print | 30 | 200
+Wedding decoration;stage decoration;mandap decoration;flower decoration | 20000 | 200000
+Birthday decoration;balloon decoration;party decoration | 1500 | 12000
+DJ;dj for party;sound system;dj and sound | 6000 | 35000
+Live band;singer;anchor;emcee;dhol | 3000 | 60000
+Wedding venue;marriage hall;function hall rent;party hall;lawn rent | 25000 | 300000
+Tent house;tent and chairs;shamiana | 5000 | 50000
+Wedding planner;event planner | 30000 | 250000
+Pandit;priest fee;puja dakshina;pooja | 500 | 11000
+Wedding invitation card;invitation cards;visiting cards;flex banner | 10 | 1200
+Bouquet;flower bouquet;roses;garland;flowers | 100 | 1500
+Gift hamper;gift box;dry fruit box;sweets box;mithai box | 300 | 2500
+Horse for baraat;baraat band;vintage car rental wedding | 5000 | 45000
+Fireworks;crackers | 500 | 15000
+Birthday party package;kids party package;magician;clown | 3000 | 30000
+Chair rental;table rental;generator rental | 8 | 3500
+
+## fun.ticket | person | fee | dining
+Movie ticket;cinema ticket;pvr ticket;multiplex ticket | 130 | 450
+3D movie ticket;imax ticket;recliner seat movie | 300 | 900
+Concert ticket;live show ticket;standup comedy ticket | 500 | 6000
+Cricket match ticket;football match ticket;sports ticket | 500 | 6000
+Amusement park ticket;theme park;water park ticket | 700 | 2500
+Zoo ticket;museum ticket;monument entry;entry ticket;entry fee | 20 | 500
+Trampoline park;bowling;arcade games;gaming zone;escape room | 250 | 1200
+Nightclub entry;club entry;pub entry | 500 | 3000
+Adventure activity;paragliding;scuba diving;rafting;bungee jumping;zip line;trekking | 500 | 6000
+Safari;jungle safari;jeep safari | 800 | 4500
+## fun.member | month | fee | service
+Gym membership;gym monthly;gym fee;fitness club;जिम | 700 | 3000
+Annual gym membership;gym yearly;12 month gym membership | 6000 | 28000
+Personal trainer;personal training | 4000 | 16000
+Swimming classes;swimming pool membership;badminton court;tennis coaching | 800 | 5000
+Zumba class;crossfit;pilates;yoga membership | 900 | 5000
+OTT subscription;netflix;prime video;hotstar;spotify;youtube premium;streaming subscription | 99 | 700
+## fun.goods | piece | part | parts
+Cricket bat;tennis racket;badminton racket;hockey stick | 400 | 6000
+Football;cricket ball;basketball;shuttlecock | 100 | 1500
+Bicycle;cycle;mountain bike;kids cycle;साइकिल | 4500 | 25000
+Treadmill;exercise bike;dumbbells;gym equipment | 1000 | 45000
+Guitar;keyboard piano;musical instrument;tabla;violin | 2500 | 25000
+Toy;toys;doll;remote control car;lego;board game;soft toy | 150 | 3000
+Tent;sleeping bag;camping gear;yoga mat | 400 | 6000
+Court booking;turf booking;ground booking;box cricket | 500 | 2500
+
+## pets.care | job | labour | expert
+Vet consultation;veterinary consultation;vet visit;pet doctor | 300 | 1000
+Dog vaccination;cat vaccination;rabies vaccine pet;pet vaccination | 300 | 1200
+Pet neutering;dog spaying;cat spaying;sterilisation | 3000 | 12000
+Pet surgery;dog surgery | 6000 | 40000
+Pet blood test;pet x ray | 500 | 2500
+Pet deworming;tick treatment;flea treatment | 100 | 1000
+## pets.service | job | labour | service
+Dog grooming;pet grooming;cat grooming;dog bath | 600 | 2500
+Dog boarding per day;pet boarding;pet hostel;dog sitting | 400 | 1200
+Dog training;puppy training | 4000 | 15000
+Dog walking | 100 | 400
+## pets.goods | piece | part | parts
+Dog food 3 kg;dog food;pedigree;royal canin;cat food;whiskas;pet food | 300 | 2500
+Pet collar;dog leash;pet toy;pet bed;cat litter | 150 | 2000
+Aquarium;fish tank;bird cage | 800 | 9000
+Puppy;labrador puppy;kitten;persian cat | 5000 | 35000
+
+## farm.input | bag | part | parts
+Urea bag;urea 45 kg;यूरिया | 242 | 300
+DAP bag;dap fertiliser 50 kg;dap 50 kg | 1300 | 1500
+NPK fertiliser bag;potash bag;mop fertiliser;fertilizer;fertiliser;खाद | 1200 | 1950
+Cattle feed bag;cattle feed 50 kg;poultry feed;पशु आहार | 1100 | 1900
+## farm.supply | piece | part | parts
+Pesticide;insecticide;herbicide;weedicide;fungicide;कीटनाशक | 200 | 1500
+Hybrid seeds packet;vegetable seeds;cotton seeds;maize seeds;seeds;बीज | 60 | 1400
+Sprayer pump;battery sprayer;knapsack sprayer | 900 | 4500
+Drip irrigation kit;sprinkler;irrigation pipe | 1000 | 25000
+Shovel;sickle;garden tools;hoe | 100 | 900
+Plant sapling;plants;nursery plant;flower pot;potting soil | 30 | 700
+Tarpaulin;shade net;fencing wire | 500 | 6000
+## farm.work | job | labour | service
+Ploughing per acre;tractor ploughing;rotavator per acre;tilling | 900 | 2200
+Harvesting per acre;combine harvester per acre | 1500 | 3000
+Farm labour per day;agricultural labour | 350 | 700
+Veterinary visit cattle;cattle treatment;artificial insemination | 150 | 1000
+Soil test;water test | 50 | 700
+
+## courier.parcel | piece | fee | ride
+Courier local;local courier;document courier;courier;courier charges;same city parcel | 50 | 200
+Courier intercity;domestic courier 1 kg;parcel 1 kg;dtdc courier;blue dart;speed post | 70 | 450
+Heavy parcel 10 kg;parcel 5 kg;surface courier | 300 | 1500
+International courier;dhl;fedex international;ups international | 1500 | 6000
+Bike delivery;porter two wheeler;dunzo;same day delivery | 50 | 300
+Shipping charge;shipping fee;postage;shipping and handling;freight | 40 | 500
+Cash on delivery fee;cod charges | 20 | 100
+Mini truck hire;tata ace hire;goods tempo;porter truck;lorry hire | 500 | 3500
+Truck freight full load;ftl freight;container freight | 15000 | 90000
+Customs duty handling;customs clearance;import handling fee | 500 | 9000
+Packing material;carton box;bubble wrap | 20 | 500
+PO box rent;registered post;money order | 25 | 600
+
+## office.legal | job | labour | expert
+Lawyer consultation;advocate fee;legal consultation;attorney consultation | 500 | 5000
+Court case fee;lawyer appearance fee;litigation fee | 3000 | 40000
+Legal notice;legal notice drafting | 1500 | 7000
+Rent agreement;rental agreement;agreement drafting | 500 | 3500
+Notary;notary fee;affidavit;stamp paper | 50 | 700
+Property registration service;sale deed drafting;will drafting | 3000 | 25000
+Income tax return filing;itr filing;tax return;tax preparation | 500 | 3500
+GST registration;gst return filing;accountant monthly;bookkeeping | 700 | 6000
+Company registration;llp registration;business registration;trademark registration | 6000 | 20000
+Audit fee;ca certificate;chartered accountant fee | 2000 | 40000
+## office.government | job | fee | service
+Passport fee;passport renewal;पासपोर्ट | 1500 | 3500
+Driving licence;driving license fee;licence renewal;learner licence | 400 | 2500
+Vehicle registration;rc transfer;rto charges;hsrp number plate | 400 | 4500
+PAN card;aadhaar update;voter id;birth certificate;income certificate | 25 | 300
+Marriage registration;marriage certificate | 100 | 2500
+Traffic fine;traffic challan;parking fine;speeding fine;challan | 200 | 2000
+Police verification;document attestation;apostille;translation per page | 200 | 3000
+## office.business | job | labour | service
+Website design;website development;web design | 10000 | 80000
+Logo design;graphic design;brochure design | 1000 | 15000
+Mobile app development;software development;app development | 80000 | 800000
+Digital marketing monthly;seo monthly;social media management;google ads management | 8000 | 45000
+Video editing;video production;content writing | 1000 | 25000
+Domain name;web hosting;email hosting;cloud hosting | 500 | 9000
+Consulting fee per hour;consultant hourly;freelancer per hour | 500 | 5000
+Data entry;typing work;virtual assistant | 500 | 12000
+Coworking desk;coworking space;day pass office | 350 | 9000
+Meeting room hire;conference call | 400 | 3000
+Rubber stamp;id card printing;letterhead printing | 80 | 1500
+## office.finance | job | fee | service
+Bank charges;atm fee;account maintenance charge;sms charges;minimum balance fee | 15 | 700
+Credit card annual fee;card annual fee | 500 | 5000
+Loan processing fee;processing fee | 1000 | 15000
+Cheque bounce charge;cheque book;demand draft | 50 | 750
+Locker rent;bank locker | 1500 | 9000
+Money transfer fee;remittance fee;wire transfer fee | 50 | 1500
+## office.insurance | year | fee | service
+Health insurance premium;medical insurance;mediclaim;family health insurance | 8000 | 35000
+Term life insurance;life insurance premium;lic premium | 7000 | 40000
+Bike insurance;two wheeler insurance;scooter insurance | 750 | 3500
+Car insurance;motor insurance;comprehensive car insurance | 4000 | 28000
+Home insurance;property insurance | 1500 | 9000
+
+## rent.home | month | fee | rent
+1 BHK rent;one bedroom apartment rent;1bhk;studio apartment rent;studio rent | 7000 | 25000
+2 BHK rent;two bedroom apartment rent;2bhk;flat rent;apartment rent;house rent;monthly rent;rent;किराया | 11000 | 42000
+3 BHK rent;three bedroom apartment rent;3bhk;villa rent | 18000 | 75000
+Room rent;single room rent;pg rent;paying guest;shared room rent | 3500 | 14000
+Shop rent;office rent;commercial rent | 8000 | 90000
+Parking space rent;garage rent | 800 | 4000
+Furniture rental;appliance rental;fridge on rent;ac on rent | 400 | 2500
+## rent.once | job | fee | rent
+Security deposit;rent deposit | 15000 | 200000
+Brokerage;broker fee;agent commission;letting agent fee | 7000 | 45000
+Move in charges;society transfer fee | 1000 | 15000
+
+## vehicle.two_wheeler | piece | part | parts
+Helmet;isi helmet;full face helmet | 700 | 3500
+Bike seat cover;bike cover;mobile holder bike | 200 | 900
+Rear view mirror;bike mirror;side mirror set | 120 | 700
+Bike handlebar grip;foot rest;leg guard;crash guard | 100 | 1500
+Bike clutch lever;brake lever;gear lever | 80 | 500
+Bike speedometer;meter assembly | 700 | 4500
+Bike silencer;exhaust pipe;silencer | 1500 | 6000
+Bike wheel bearing;wheel bearing;cone set;steering bearing | 150 | 900
+Bike headlight assembly;tail light;headlamp | 300 | 3000
+Bike horn;horn | 150 | 700
+Piston kit;cylinder kit;engine block kit | 1200 | 5000
+Cam chain;timing chain;tappet | 300 | 1500
+Bike control unit;cdi unit;ignition coil;stator coil | 400 | 3000
+Scooter drive belt;cvt belt;variator;clutch shoe | 350 | 1800
+Bike fuel tank;petrol tank;fuel tap;petrol cock | 150 | 7000
+Bike rim;alloy wheel bike;spokes | 700 | 4500
+Fork oil;gear oil;coolant bike | 60 | 400
+Number plate | 100 | 700
+## vehicle.two_wheeler | job | labour | service
+Engine overhaul;engine rebuild;engine repair bike;engine work | 3000 | 12000
+Bike painting;bike body painting;bike wrap | 1500 | 9000
+Tyre fitting;tyre change labour;tubeless tyre repair | 50 | 300
+Bike teflon coating;bike polishing;ceramic coating bike | 300 | 3000
+Brake adjustment;clutch adjustment;tappet setting;chain adjustment;tuning | 30 | 400
+Bike breakdown service;bike towing;bike pickup | 200 | 1500
+## vehicle.car | piece | part | parts
+Car brake pads rear;rear brake pads | 1200 | 4500
+Car headlight assembly;car tail light;car headlamp | 1500 | 15000
+Car bumper;front bumper;rear bumper | 2000 | 14000
+Car windshield;windscreen;front windshield glass | 3500 | 15000
+Car side mirror;car mirror;orvm | 600 | 6000
+Car alternator;alternator;car starter motor | 3000 | 12000
+Car radiator;radiator | 2500 | 10000
+Car water pump;water pump car | 1200 | 5000
+Car AC compressor;ac compressor car | 7000 | 24000
+Car seat covers;car floor mats;car accessories | 800 | 9000
+Car music system;car stereo;dashcam;reverse camera | 1500 | 18000
+Car ball joint;tie rod end;lower arm;link rod | 400 | 4500
+Car wheel bearing;car axle;drive shaft;cv joint | 1200 | 9000
+Car silencer;catalytic converter;car exhaust | 2500 | 30000
+Alloy wheel;alloy rim car | 3500 | 14000
+Transmission fluid;gearbox oil;differential oil | 400 | 2500
+Engine mount;engine mounting;gasket;head gasket | 600 | 6000
+Fuel pump car;fuel injector;oxygen sensor;sensor | 1500 | 14000
+Turbocharger;turbo repair | 12000 | 60000
+Hybrid battery;ev battery pack | 60000 | 600000
+## vehicle.car | job | labour | service
+Car full service package;complete car service;car service package | 3000 | 9500
+Car detailing;ceramic coating;ppf coating;interior cleaning car;teflon coating car | 1200 | 25000
+Car engine overhaul;car engine repair;engine rebuild car | 20000 | 80000
+Gearbox repair;transmission repair | 6000 | 45000
+Suspension work;suspension overhaul | 1500 | 9000
+Car battery jump start;jump start;roadside assistance | 300 | 1500
+Car inspection;mot test;vehicle inspection;pre purchase inspection | 500 | 2500
+Rust treatment;underbody coating | 1500 | 6000
+Car denting painting full body;full body paint | 18000 | 60000
+Car electrical work;car wiring repair;central lock repair;power window repair | 400 | 3500
+Flywheel resurfacing;disc skimming | 500 | 2500
+## vehicle.buy | piece | part | goods
+New motorcycle;new bike;new scooter;activa;splendor;electric scooter | 70000 | 160000
+Used motorcycle;second hand bike;used scooter | 18000 | 75000
+New car;new hatchback;new suv | 500000 | 2200000
+Used car;second hand car | 150000 | 900000
+E rickshaw;auto rickshaw vehicle;truck tyre | 9000 | 200000

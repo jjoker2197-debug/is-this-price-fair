@@ -4,8 +4,9 @@
    price it showed, its link and the date it was checked. Stored as source_type 'published'.
 2. World Bank price levels (data/price_levels.csv), so every other country starts from India's prices turned
    into its own money. Those ranges are labelled "estimate" (store.estimate).
-3. DEMO placeholders (data/demo_base_prices.csv) for items with no real price yet. Every demo price is made up
-   for testing the software and is labelled "demo" wherever it is shown. It is not market data.
+3. THE WORLD GUIDE (data/world_guide.txt): usual ranges for everyday items of every bill type, and a usual price
+   for repair items without a collected price (data/demo_base_prices.csv). Written estimates, labelled "estimate".
+4. DEMO regions ("Demo City", "Demo Village"): made-up places and prices for testing, labelled "demo".
 
 Bills people share (source types user_*) are never touched here.
 """
@@ -19,6 +20,8 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from . import store
+from .guide import default_scale, load_fx, load_guide
+from .taxonomy import Catalogue
 
 DEMO_REGIONS = [
     # id, name, parent, adjust (price level relative to parent)
@@ -30,7 +33,7 @@ DEMO_REGIONS = [
     ("geo:in", "IN", None, 1.0),
 ]
 # How many demo points each region gets per item: a covered state, a growing city, a thin village.
-POINTS_PER_REGION = {"demo-state": 25, "demo-city": 12, "demo-village": 2, "geo:in": 25}
+POINTS_PER_REGION = {"demo-state": 25, "demo-city": 12, "demo-village": 2}
 
 # Each published item gets about this many points, shared equally between its sources, so one source
 # never outweighs another and an item with real prices is as well covered as a demo item was.
@@ -76,12 +79,10 @@ def load_price_levels(conn, levels_csv: Path) -> int:
     return len(rows)
 
 
-def seed_demo(conn, base_prices_csv: Path, currency: str = "INR", today: date | None = None, rng_seed: int = 42,
-              skip_at_home: set[str] | None = None) -> int:
-    """Made-up placeholder prices. Items in skip_at_home have real prices, so India gets no demo points for them."""
+def seed_demo(conn, base_prices_csv: Path, currency: str = "INR", today: date | None = None, rng_seed: int = 42) -> int:
+    """Made-up prices for the made-up demo regions only."""
     today = today or date.today()
     rnd = random.Random(rng_seed)
-    skip_at_home = skip_at_home or set()
     for region_id, name, parent, adjust in DEMO_REGIONS:
         store.add_region(conn, region_id, name, parent, adjust)
     adjust_of = {r[0]: r[3] for r in DEMO_REGIONS}
@@ -92,8 +93,6 @@ def seed_demo(conn, base_prices_csv: Path, currency: str = "INR", today: date | 
             level = adjust_of[region_id] * (adjust_of["demo-state"] if region_id.startswith("demo-") and region_id != "demo-state" else 1.0)
             for _ in range(n):
                 price = base_minor * level * math.exp(rnd.gauss(0, 0.18))  # about +/-18% spread
-                if region_id == "geo:in" and row["item_code"] in skip_at_home:
-                    continue  # keep the random sequence the same either way
                 store.add_point(
                     conn, item_code=row["item_code"], region_id=region_id, price_minor=max(1, int(price)),
                     currency=currency, source_type="demo",
@@ -104,18 +103,52 @@ def seed_demo(conn, base_prices_csv: Path, currency: str = "INR", today: date | 
     return count
 
 
+GUIDE_POINTS = 20                       # points per guide item, evenly spread over its range
+USUAL_LOW, USUAL_HIGH = 0.7, 1.4        # the range around a repair item's single usual price
+
+
+def _spread(low: float, high: float, n: int) -> list[float]:
+    low, high = max(low, 0.01), max(high, 0.01)
+    return [low * (high / low) ** (i / (n - 1)) for i in range(n)]
+
+
+def seed_guide(conn, data_dir: Path, today: date | None = None) -> int:
+    """The world guide as India's starting ranges, plus every item's scale for other countries."""
+    day = (today or date.today()).isoformat()
+    guide = load_guide(data_dir / "world_guide.txt")
+    ranges = {item.code: (low, high) for item, low, high, _ in guide if item.unit != "percent"}
+    scales = {item.code: scale for item, _, _, scale in guide}
+    collected = real_item_codes(data_dir / "real_prices.csv")
+    usual = {r["item_code"]: float(r["base_price_major"]) for r in _rows(data_dir / "demo_base_prices.csv")}
+    for item in Catalogue.load(data_dir / "catalogue.csv").items:
+        scales[item.code] = default_scale(item)
+        if item.code in usual and item.code not in collected:
+            ranges[item.code] = (usual[item.code] * USUAL_LOW, usual[item.code] * USUAL_HIGH)
+    trust = store.SOURCE_TRUST["guide"]
+    conn.executemany(
+        """INSERT INTO price_points (item_code, region_id, observed_on, price_minor, currency, source_type, trust)
+           VALUES (?, 'geo:in', ?, ?, 'INR', 'guide', ?)""",
+        [(code, day, max(1, round(p * 100)), trust) for code, (low, high) in ranges.items()
+         for p in _spread(low, high, GUIDE_POINTS)])
+    store.set_scales(conn, scales)
+    return len(ranges)
+
+
 def seed_all(conn, data_dir: Path, demo: bool = True, today: date | None = None) -> dict:
     """Replace the starting data (published, demo, price levels) and keep every price people shared."""
-    conn.execute("DELETE FROM price_points WHERE source_type IN ('published', 'demo')")
+    conn.execute("DELETE FROM price_points WHERE source_type IN ('published', 'demo', 'guide')")
     conn.execute("DELETE FROM price_refs")
     real_csv = data_dir / "real_prices.csv"
-    counts = {"published": 0, "demo": 0, "price_levels": 0}
+    counts = {"published": 0, "demo": 0, "price_levels": 0, "guide": 0}
+    if not store.region_exists(conn, "geo:in"):
+        store.add_region(conn, "geo:in", "IN", None, 1.0)
     if real_csv.exists():
         counts["published"] = seed_published(conn, real_csv, today=today)
     if (data_dir / "price_levels.csv").exists():
         counts["price_levels"] = load_price_levels(conn, data_dir / "price_levels.csv")
+    store.set_fx(conn, load_fx(data_dir / "fx_rates.csv"))
+    counts["guide"] = seed_guide(conn, data_dir, today)
     if demo:
-        counts["demo"] = seed_demo(conn, data_dir / "demo_base_prices.csv", today=today,
-                                   skip_at_home=real_item_codes(real_csv))
+        counts["demo"] = seed_demo(conn, data_dir / "demo_base_prices.csv", today=today)
     conn.commit()
     return counts

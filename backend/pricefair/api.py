@@ -12,11 +12,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import StringConstraints, BaseModel, Field
 
 from . import engine, store
-from .checker import CheckRequest, check_bill
+from .checker import CheckRequest, check_bill, guess_theme
 from .explain import Explainer
+from .guide import keep_fx_fresh, load_guide
 from .i18n import Translations
-from .places import CURRENCY, PlaceSearch, PlaceSearchUnavailable, ensure_area, make_id
+from .places import CURRENCY, PlaceSearch, PlaceSearchUnavailable, ensure_area, make_id, place_words
 from .persist import Persist
+from .research import MAX_LINES, Researcher
 from .seed import seed_all
 from .taxonomy import Catalogue, subcategory_hints
 
@@ -47,6 +49,10 @@ class CheckIn(BaseModel):
         default_factory=dict, max_length=300)
 
 
+class ThemeIn(BaseModel):
+    rows: list[Annotated[str, StringConstraints(max_length=500)]] = Field(min_length=1, max_length=60)
+
+
 class OutcomeIn(BaseModel):
     final_paid_minor: int | None = Field(default=None, ge=0)
     satisfaction: int | None = Field(default=None, ge=1, le=5)
@@ -57,13 +63,16 @@ class OutcomeIn(BaseModel):
 
 
 def create_app(db_path: str | None = None, demo: bool | None = None, place_search: PlaceSearch | None = None,
-               persist: Persist | None = None) -> FastAPI:
+               persist: Persist | None = None, researcher: Researcher | None = None) -> FastAPI:
     db_path = db_path or os.environ.get("PRICEFAIR_DB", str(Path(__file__).resolve().parent.parent / "pricefair.db"))
     demo = demo if demo is not None else os.environ.get("PRICEFAIR_SEED_DEMO", "1") == "1"
 
     conn = store.connect(db_path)
     lock = threading.Lock()  # one SQLite connection shared by request threads
     catalogue = Catalogue.load(DATA_DIR / "catalogue.csv", DATA_DIR / "synonyms.csv")
+    guide = load_guide(DATA_DIR / "world_guide.txt")
+    catalogue.add([item for item, _, _, _ in guide])
+    catalogue.percent = {item.code: (low, high) for item, low, high, _ in guide if item.unit == "percent"}
     translations = Translations(DATA_DIR / "i18n")
     explainer = Explainer(DATA_DIR, translations)
     places = place_search or PlaceSearch()
@@ -71,7 +80,17 @@ def create_app(db_path: str | None = None, demo: bool | None = None, place_searc
     keeper = persist or Persist(os.environ.get("DATABASE_URL"))
     reloaded = keeper.load_into(conn)  # prices people shared before the last restart
 
-    app = FastAPI(title="Is This Price Fair? API", version="0.3.0")
+    research = researcher or Researcher()
+
+    def new_rates(rates: dict[str, float]) -> None:
+        with lock:
+            store.set_fx(conn, rates)
+            conn.commit()
+
+    if os.environ.get("PRICEFAIR_FX", "1") == "1" and db_path != ":memory:":
+        keep_fx_fresh(new_rates)
+
+    app = FastAPI(title="Is This Price Fair? API", version="1.0.0")
     # The iPhone web app runs on another address (GitHub Pages) and calls this API from the browser.
     # No cookies or logins are used, so any site may call it; PRICEFAIR_CORS can narrow this down.
     app.add_middleware(
@@ -85,7 +104,7 @@ def create_app(db_path: str | None = None, demo: bool | None = None, place_searc
     def health() -> dict:
         return {"ok": True, "demo_data": demo, "real_prices": seeded["published"] > 0,
                 "countries_estimated": seeded["price_levels"], "shared_prices_kept": keeper.on,
-                "shared_prices": reloaded}
+                "shared_prices": reloaded, "items": len(catalogue.items), "web_search": research.web_search_on}
 
     @app.get("/v1/languages")
     def languages() -> list[dict]:
@@ -130,29 +149,75 @@ def create_app(db_path: str | None = None, demo: bool | None = None, place_searc
         return [{"item_code": i.code, "category": i.category, "subcategory": i.subcategory,
                  "name_en": i.name_en, "unit": i.unit, "line_kind": i.line_kind} for i in pool]
 
+    def request_for(body: CheckIn) -> CheckRequest:
+        """The checked place and options of a request. Call with the lock held."""
+        region_id = body.region_id
+        if region_id.startswith("geo:"):
+            region_id = ensure_area(conn, region_id)
+            if region_id is None:
+                raise HTTPException(422, detail="That place could not be read. Pick it again.")
+        elif not store.region_exists(conn, region_id):
+            raise HTTPException(404, detail=f"Unknown region '{region_id}'.")
+        return CheckRequest(
+            region_id=region_id, currency=body.currency, rows=[r[:500] for r in body.rows],
+            lines=[ln.model_dump() for ln in body.lines], category=body.category,
+            decimal_sep=body.decimal_sep, quality_tier=body.quality_tier,
+            contribute=body.contribute, device_id=body.device_id, language=body.language,
+            line_categories=dict(body.line_categories),
+        )
+
+    def run_check(req: CheckRequest) -> dict:
+        store.forget_old_pending(conn)
+        result = check_bill(conn, catalogue, explainer, req)
+        keeper.save(store.points_of_check(conn, result["check_id"]))  # only when sharing is on
+        result["web_search"] = research.web_search_on
+        return result
+
     @app.post("/v1/check")
     def check(body: CheckIn) -> dict:
         if not body.rows and not body.lines:
             raise HTTPException(422, detail="Send either rows (OCR text) or lines (structured).")
         with lock:
-            region_id = body.region_id
-            if region_id.startswith("geo:"):
-                region_id = ensure_area(conn, region_id)
-                if region_id is None:
-                    raise HTTPException(422, detail="That place could not be read. Pick it again.")
-            elif not store.region_exists(conn, region_id):
-                raise HTTPException(404, detail=f"Unknown region '{region_id}'.")
-            req = CheckRequest(
-                region_id=region_id, currency=body.currency, rows=[r[:500] for r in body.rows],
-                lines=[ln.model_dump() for ln in body.lines], category=body.category,
-                decimal_sep=body.decimal_sep, quality_tier=body.quality_tier,
-                contribute=body.contribute, device_id=body.device_id, language=body.language,
-                line_categories=dict(body.line_categories),
-            )
-            store.forget_old_pending(conn)
-            result = check_bill(conn, catalogue, explainer, req)
-            keeper.save(store.points_of_check(conn, result["check_id"]))  # only when sharing is on
-            return result
+            return run_check(request_for(body))
+
+    @app.post("/v1/theme")
+    def theme(body: ThemeIn) -> dict:
+        """What kind of bill these rows look like, so the app can change its look while someone is typing."""
+        return {"theme": guess_theme(catalogue, body.rows)}
+
+    @app.post("/v1/research")
+    def research_bill(body: CheckIn) -> dict:
+        """The same check, after looking up on the internet the lines that only have an estimate, or nothing."""
+        if not body.rows and not body.lines:
+            raise HTTPException(422, detail="Send either rows (OCR text) or lines (structured).")
+        with lock:
+            req = request_for(body)
+            # Prices are shared, if at all, by the first check; this one must not add them again.
+            req.contribute = False
+            first = run_check(req)
+        if not req.region_id.startswith("geo:"):
+            return first
+        place, country, country_name = place_words(body.region_id)
+        lines = [ln for ln in first["lines"] if ln.get("search") and not ln.get("searched")]
+        # Lines with no answer first, then rough ones, then estimates; the dearest first within each.
+        order = {"rough": 1, "estimate": 2}
+        lines.sort(key=lambda ln: (order.get((ln["basis"] or {}).get("kind"), 0), -ln["line_total_minor"]))
+        lines = lines[:MAX_LINES]
+        jobs = [{"text": ln["search"]["text"], "place": place, "country_code": country, "country_name": country_name,
+                 "currency": body.currency, "near": (ln["search"]["near_minor"] or ln["search"]["paid_minor"]) / 100,
+                 "item_name": ln["search"]["item"], "per_kg": ln["search"]["per_kg"], "decimal_sep": body.decimal_sep}
+                for ln in lines]
+        answers = research.look_up_many(jobs) if jobs else []  # outside the lock: other people's checks go on
+        found = 0
+        with lock:
+            for ln, (asked, price) in zip(lines, answers):
+                if asked:
+                    store.save_live(conn, ln["search"]["key"], country, body.currency, price)
+                    found += price is not None
+            conn.commit()
+            result = run_check(req) if found else first
+        result["researched"] = {"asked": sum(1 for a, _ in answers if a), "found": found}
+        return result
 
     @app.post("/v1/checks/{check_id}/outcome")
     def outcome(check_id: str, body: OutcomeIn) -> dict:

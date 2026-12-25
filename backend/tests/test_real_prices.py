@@ -40,22 +40,20 @@ def test_india_uses_real_prices_with_links(client):
     assert res["basis_kinds"] == ["real"]
 
 
-def test_items_without_real_prices_stay_labelled_demo(client):
-    demo_only = [r["item_code"] for r in csv.DictReader(open(DATA / "demo_base_prices.csv", encoding="utf-8"))
-                 if r["item_code"] not in real_item_codes(DATA / "real_prices.csv")]
-    assert "VEH-2W-011" in demo_only  # clutch plate: no fair source found yet
+def test_items_without_collected_prices_are_labelled_estimate(client):
+    uncollected = [r["item_code"] for r in csv.DictReader(open(DATA / "demo_base_prices.csv", encoding="utf-8"))
+                   if r["item_code"] not in real_item_codes(DATA / "real_prices.csv")]
+    assert "VEH-2W-011" in uncollected  # clutch plate: no fair source found yet
     res = client.post("/v1/check", json={"region_id": "geo:country:IN", "currency": "INR",
                                          "rows": ["Clutch plate 900"], "category": "vehicle.two_wheeler"}).json()
-    assert res["lines"][0]["basis"]["kind"] == "demo" and res["lines"][0]["basis"]["sources"] == []
+    assert res["lines"][0]["basis"]["kind"] == "estimate" and res["lines"][0]["basis"]["sources"] == []
 
 
-def test_no_demo_points_left_in_india_for_real_items():
+def test_no_demo_prices_outside_the_demo_regions():
     conn = store.connect(":memory:")
     seed_all(conn, DATA, demo=True)
-    real = real_item_codes(DATA / "real_prices.csv")
-    mixed = conn.execute(f"SELECT COUNT(*) FROM price_points WHERE region_id = 'geo:in' AND source_type = 'demo' "
-                         f"AND item_code IN ({','.join('?' * len(real))})", sorted(real)).fetchone()[0]
-    assert mixed == 0
+    places = {r[0] for r in conn.execute("SELECT DISTINCT region_id FROM price_points WHERE source_type = 'demo'")}
+    assert places == {"demo-state", "demo-city", "demo-village"}
 
 
 def test_reseeding_keeps_shared_prices():
@@ -74,10 +72,10 @@ def test_estimate_converts_and_widens():
     store.add_region(conn, "geo:gb", "GB", None, 1.0)
     home = store.estimate(conn, "HLT-LB-001", "geo:in", "INR")
     gb = store.estimate(conn, "HLT-LB-001", "geo:gb", "GBP")
-    per_rupee = conn.execute("SELECT per_rupee FROM price_levels WHERE country_code = 'GB'").fetchone()[0]
+    factor = store.conversion(conn, "HLT-LB-001", "GB", "GBP")
     assert gb.kind == "estimate" and gb.country == "geo:in"
-    assert gb.range.typical == pytest.approx(home.range.typical * per_rupee)
-    assert gb.range.low < home.range.low * per_rupee < home.range.high * per_rupee < gb.range.high
+    assert gb.range.typical == pytest.approx(home.range.typical * factor)
+    assert gb.range.low < home.range.low * factor < home.range.high * factor < gb.range.high
 
 
 def test_shared_bills_pull_an_estimate_toward_real_prices():

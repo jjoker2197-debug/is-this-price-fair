@@ -13,12 +13,15 @@ A village with no bills of its own then borrows from its district, state and cou
 
 from __future__ import annotations
 
+import csv
 import logging
 import re
 import threading
 import time
 import unicodedata
 from collections import OrderedDict
+from functools import lru_cache
+from pathlib import Path
 
 import httpx
 
@@ -185,6 +188,28 @@ def area_chain(place_id: str) -> list[tuple[str, str, str | None, float]] | None
         level = ADJUST.get(kind, 1.0) if last else (1.1 if kind in INSIDE_A_CITY and i == len(parts) - 2 else 1.0)
         chain.append((area, part, parent, level))
     return chain
+
+
+@lru_cache(maxsize=1)
+def country_names() -> dict[str, str]:
+    path = Path(__file__).resolve().parent.parent / "data" / "country_names.csv"
+    with open(path, encoding="utf-8", newline="") as f:
+        return {r["country_code"]: r["name"] for r in csv.DictReader(f)}
+
+
+def place_words(place_id: str) -> tuple[str, str, str]:
+    """(place for a web search, country code, country name): a big enough area, never the village itself.
+
+    Few pages list prices for one village, and a search does not need to know exactly where someone is.
+    """
+    m = _ID_RE.match(place_id or "")
+    if not m:
+        return "", "", ""
+    kind, cc = m.group(1), m.group(2)
+    country = country_names().get(cc, cc)
+    parts = [p for p in m.group(3).split("|") if p]
+    area = parts[-1] if parts and kind == "city" else parts[0] if parts else None
+    return (f"{area}, {country}" if area else country), cc, country
 
 
 def ensure_area(conn, place_id: str) -> str | None:

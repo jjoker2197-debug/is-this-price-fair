@@ -7,6 +7,7 @@ a contributor is a one-way hash, and regions are districts, not addresses.
 from __future__ import annotations
 
 import hashlib
+import json
 import sqlite3
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
@@ -58,6 +59,23 @@ CREATE TABLE IF NOT EXISTS price_levels (  -- World Bank price level: a rupee's 
     per_rupee REAL NOT NULL,
     year INTEGER
 );
+CREATE TABLE IF NOT EXISTS fx_rates (      -- market exchange rate: what one rupee buys
+    currency TEXT PRIMARY KEY,
+    per_inr REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS item_scale (    -- how strongly an item's price follows local living costs (guide.py)
+    item_code TEXT PRIMARY KEY,
+    scale REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS live_prices (   -- prices found online for one bill line in one country (research.py)
+    key TEXT NOT NULL,
+    country TEXT NOT NULL,
+    currency TEXT NOT NULL,
+    low REAL, typical REAL, high REAL,     -- major units; NULL when the search found nothing usable
+    sources TEXT NOT NULL,                 -- JSON [{source, url, price}]
+    checked_at TEXT NOT NULL,
+    PRIMARY KEY (key, country, currency)
+);
 CREATE TABLE IF NOT EXISTS pending_lines (  -- a checked bill's prices, kept 2 days in case the person says "I paid this"
     check_id TEXT NOT NULL,
     item_code TEXT NOT NULL,
@@ -84,6 +102,7 @@ SOURCE_TRUST = {
     "published": 0.9,   # a price posted online by a shop, clinic or service (real_prices.csv)
     "catalogue": 0.7,
     "user_quote": 0.6,
+    "guide": 0.9,       # the world price guide: written estimates (world_guide.txt)
     "demo": 0.8,
 }
 
@@ -171,7 +190,7 @@ class CellEstimate:
             return "demo"
         if any(s.startswith("user_") for s in self.sources):
             return "local"
-        if "estimate" in self.sources:
+        if "estimate" in self.sources or "guide" in self.sources:
             return "estimate"
         return "real"
 
@@ -183,19 +202,52 @@ HOME = "geo:in"
 POSTED_BAND = (0.10, 0.90)  # quantiles for prices posted online by many shops (see engine.fair_range)        # the country with collected prices; others are converted from it
 
 
-def _converted(conn, item_code: str, top_region: str, currency: str, today: date, window_days: int) -> CellEstimate | None:
-    """India's range for an item, turned into another country's money by the World Bank price level."""
-    if not top_region.startswith("geo:") or top_region == HOME or "/" in top_region:
+LEVEL_IF_UNKNOWN = 1.5   # price level against India, for the few countries the World Bank file leaves out
+
+
+def native_currency(conn, country: str) -> str | None:
+    row = conn.execute("SELECT currency FROM price_levels WHERE country_code = ?", (country,)).fetchone()
+    if row:
+        return row["currency"]
+    from .places import CURRENCY  # here, because places.py imports this module
+    return CURRENCY.get(country)
+
+
+def conversion(conn, item_code: str, country: str, currency: str) -> float | None:
+    """What India's price for an item is multiplied by in another country: exchange rate x price level ^ scale.
+
+    A phone costs about the same everywhere (scale near 0); a meal follows living costs (near 1); a doctor or a
+    plumber rises faster than living costs in rich countries (near 2).
+    """
+    rates = dict(conn.execute("SELECT currency, per_inr FROM fx_rates WHERE currency IN (?, ?)",
+                              (currency, native_currency(conn, country) or "")).fetchall())
+    fx = rates.get(currency)
+    if fx is None:
         return None
-    level = conn.execute("SELECT currency, per_rupee FROM price_levels WHERE country_code = ?",
-                         (top_region[4:].upper(),)).fetchone()
-    if level is None or level["currency"] != currency:
+    if country == HOME[4:].upper():
+        return fx
+    row = conn.execute("SELECT currency, per_rupee FROM price_levels WHERE country_code = ?", (country,)).fetchone()
+    native_fx = rates.get(row["currency"]) if row else None
+    level = row["per_rupee"] / native_fx if native_fx else LEVEL_IF_UNKNOWN
+    scale = conn.execute("SELECT scale FROM item_scale WHERE item_code = ?", (item_code,)).fetchone()
+    return fx * level ** (scale["scale"] if scale else 1.0)
+
+
+def _converted(conn, item_code: str, top_region: str, currency: str, today: date, window_days: int) -> CellEstimate | None:
+    """India's range for an item in another country, or in another currency."""
+    if not top_region.startswith("geo:") or "/" in top_region or (top_region == HOME and currency == "INR"):
+        return None
+    factor = conversion(conn, item_code, top_region[4:].upper(), currency)
+    if factor is None:
         return None
     home = estimate(conn, item_code, HOME, "INR", today, window_days, convert=False)
     if home is None:
         return None
-    r, f = home.range, level["per_rupee"]
-    rng = FairRange(r.low * f * ESTIMATE_LOW, r.typical * f, r.high * f * ESTIMATE_HIGH, 0, 0.0, r.spread)
+    r = home.range
+    if top_region == HOME:  # same place, other money: nothing is guessed except the exchange rate
+        return CellEstimate(FairRange(r.low * factor, r.typical * factor, r.high * factor, 0, 0.0, r.spread), 0,
+                            r.n_eff + home.borrowed_n_eff, home.sources, HOME)
+    rng = FairRange(r.low * factor * ESTIMATE_LOW, r.typical * factor, r.high * factor * ESTIMATE_HIGH, 0, 0.0, r.spread)
     sources = {"estimate"} | ({"demo"} if "demo" in home.sources else set())
     return CellEstimate(rng, 0, (r.n_eff + home.borrowed_n_eff) * ESTIMATE_WEIGHT, frozenset(sources), HOME)
 
@@ -228,7 +280,8 @@ def estimate(
     for idx, region in enumerate(top_down):
         found: set = set()
         pts = _points(conn, item_code, region["id"], currency, today, window_days, quality_tier, found)
-        local = fair_range(pts, *(POSTED_BAND if found == {"published"} else (0.25, 0.75)))
+        band = (0.0, 1.0) if found == {"guide"} else POSTED_BAND if found and found <= {"published", "guide"} else (0.25, 0.75)
+        local = fair_range(pts, *band)
         sources |= found
         if "published" in found:
             backing = region["id"]
@@ -257,6 +310,28 @@ def refs(conn, item_code: str, region_id: str | None, limit: int = 3) -> list[di
 def set_price_levels(conn, rows: list[tuple[str, str, float, int]]) -> None:
     conn.execute("DELETE FROM price_levels")
     conn.executemany("INSERT INTO price_levels (country_code, currency, per_rupee, year) VALUES (?, ?, ?, ?)", rows)
+
+
+def set_fx(conn, rates: dict[str, float]) -> None:
+    conn.executemany("INSERT OR REPLACE INTO fx_rates (currency, per_inr) VALUES (?, ?)", list(rates.items()))
+
+
+def set_scales(conn, scales: dict[str, float]) -> None:
+    conn.executemany("INSERT OR REPLACE INTO item_scale (item_code, scale) VALUES (?, ?)", list(scales.items()))
+
+
+def save_live(conn, key: str, country: str, currency: str, found: dict | None) -> None:
+    f = found or {}
+    conn.execute("INSERT OR REPLACE INTO live_prices VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                 (key, country, currency, f.get("low"), f.get("typical"), f.get("high"),
+                  json.dumps(f.get("sources", [])), datetime.now(timezone.utc).isoformat()))
+
+
+def get_live(conn, key: str, country: str, currency: str, max_age_days: int = 14) -> dict | None:
+    """The last online search for a line, found or not; None when it was never searched or is too old."""
+    row = conn.execute("""SELECT * FROM live_prices WHERE key = ? AND country = ? AND currency = ?
+                          AND julianday('now') - julianday(checked_at) <= ?""", (key, country, currency, max_age_days)).fetchone()
+    return None if row is None else {**dict(row), "sources": json.loads(row["sources"])}
 
 
 def save_check(conn, check_id: str, region_id: str, currency: str, total_minor: int, verdict: str) -> None:

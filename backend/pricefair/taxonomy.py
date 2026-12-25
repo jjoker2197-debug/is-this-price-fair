@@ -11,9 +11,11 @@ import csv
 import re
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
+from functools import lru_cache
 from pathlib import Path
 
 from .textnorm import has_no_space_script, is_no_space_char, is_word_char, norm
+from .themes import theme_of
 
 ABBREVIATIONS = {
     "brk": "brake", "brks": "brake", "frnt": "front", "fr": "front", "frt": "front", "rr": "rear",
@@ -38,7 +40,7 @@ DEVICE_WORDS: dict[str, list[str]] = {
     "farm.tractor": ["tractor", "trolley", "rotavator", "cultivator", "harvester", "ट्रैक्टर"],
     "farm.pump": ["submersible", "borewell", "monoblock", "सबमर्सिबल"],
     "electronics.phone": ["phone", "mobile", "smartphone", "iphone", "cellphone", "मोबाइल", "फोन", "फ़ोन"],
-    "electronics.laptop": ["laptop", "notebook", "macbook", "लैपटॉप"],
+    "electronics.laptop": ["laptop", "macbook", "लैपटॉप"],
     "appliance.fridge": ["fridge", "refrigerator", "freezer", "फ्रिज", "फ़्रिज"],
     "appliance.washing_machine": ["washing machine", "washer", "वॉशिंग मशीन"],
     "appliance.water_heater": ["geyser", "water heater", "गीज़र", "गीजर"],
@@ -67,6 +69,7 @@ def normalise(text: str) -> str:
     digits are kept; everything else becomes a space."""
     t = norm(text)
     t = "".join(ch if (is_word_char(ch) or ch.isspace()) else " " for ch in t)
+    t = re.sub(r"\b(\d)\s*(?:bhk|rk)\b", r"\1bhk", t)  # "2 BHK": the number is the thing's name, not a count
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -147,6 +150,10 @@ class Item:
     def key(self) -> str:
         return f"{self.category}.{self.subcategory}"
 
+    @property
+    def theme(self) -> str:
+        return theme_of(self.category, self.subcategory)
+
     def display_name(self, lang: str) -> str:
         """The item's name in the user's language if we have one, else English."""
         base = lang.split("-")[0]
@@ -168,8 +175,43 @@ class Match:
 
 class Catalogue:
     def __init__(self, items: list[Item]):
-        self.items = items
-        self.by_code = {item.code: item for item in items}
+        self.items: list[Item] = []
+        self.by_code: dict[str, Item] = {}
+        self.percent: dict[str, tuple[float, float]] = {}  # items charged as a share of the bill (tip, making charge)
+        self._names: dict[str, list[list[str]]] = {}      # item code -> the words of each of its names
+        self._index: dict[str, set[str]] = {}             # word -> codes of the items that use it
+        self._near: dict[str, tuple[str, ...]] = {}       # bill word -> catalogue words spelled almost the same
+        self.add(items)
+
+    def add(self, items: list[Item]) -> None:
+        for item in items:
+            self.items.append(item)
+            self.by_code[item.code] = item
+            self.reindex(item)
+
+    def reindex(self, item: Item) -> None:
+        """Call after an item gets more names."""
+        self._names[item.code] = [toks for name in item.names if (toks := tokens(name))]
+        for toks in self._names[item.code]:
+            for tok in toks:
+                self._index.setdefault(tok, set()).add(item.code)
+        self._near.clear()
+
+    def _codes_sharing_a_word(self, line_tokens: list[str]) -> set[str]:
+        """Only these items can match the line, so only these are scored."""
+        found: set[str] = set()
+        for tok in line_tokens:
+            if tok not in self._near:
+                # Misspelled words nearly always keep their first letter or their ending, which spares most comparisons.
+                close = [w for w in self._index if w == tok or (
+                    len(tok) > 3 and abs(len(w) - len(tok)) <= max(2, len(tok) // 3)
+                    and (w[0] == tok[0] or w[-2:] == tok[-2:]) and _similar(tok, w) >= 0.8)]
+                if len(self._near) > 5000:
+                    self._near.clear()
+                self._near[tok] = tuple(close)
+            for w in self._near[tok]:
+                found |= self._index[w]
+        return found
 
     @classmethod
     def load(cls, catalogue_csv: Path, synonyms_csv: Path | None = None) -> "Catalogue":
@@ -193,15 +235,23 @@ class Catalogue:
                         lang = (row.get("language") or "").strip()
                         if lang:
                             item.names_by_lang.setdefault(lang, []).append(row["name"])
+            for item in items:
+                cat.reindex(item)
         return cat
 
+    def rough_items(self, theme: str | None) -> list[Item]:
+        """Items that together show what one thing on this kind of bill usually costs."""
+        units = {"food": ("plate", "glass"), "grocery": ("piece", "kg", "litre"), "fuel": ("litre", "kg")}.get(theme or "", ())
+        return [i for i in self.items if i.theme == theme and i.unit in units]
+
     def candidates(self, category: str | None) -> list[Item]:
-        """Items in the given category ('vehicle' or 'vehicle.two_wheeler'), excluding generic lines."""
+        """Items in the given category ('vehicle', 'vehicle.two_wheeler') or theme ('food', 'bike')."""
         pool = [i for i in self.items if i.category != "any"]
         if not category:
             return pool
         main, _, sub = category.partition(".")
-        filtered = [i for i in pool if i.category == main and (not sub or i.subcategory in (sub, "any"))]
+        filtered = [i for i in pool if (i.category == main and (not sub or i.subcategory in (sub, "any")))
+                    or (not sub and i.theme == main)]
         return filtered or pool
 
     def match(self, text: str, category: str | None = None, prefer: list[str] | None = None,
@@ -216,20 +266,26 @@ class Catalogue:
             return None
         pool = self.candidates(category)
         if restrict:
-            narrowed = [i for i in pool if i.key in restrict] or [i for i in self.items if i.key in restrict]
-            pool = narrowed or pool
+            # The device's own items, and anything whose name says that device itself ("car insurance").
+            said = set().union(*(_DEVICE_TOKENS.get(k, set()) for k in restrict)) & set(line_tokens)
+            ours = [i for i in self.items if i.key in restrict]
+            named = [i for i in self.items if i.key not in restrict and any(said & set(n) for n in self._names[i.code])]
+            pool = (ours + named) or pool
         line_names_device = bool(subcategory_hints(text)[0])
         scored: list[tuple[float, Item]] = []
+        possible = self._codes_sharing_a_word(line_tokens)
         for item in pool:
+            if item.code not in possible:
+                continue
             # A device word is neutral for that device's own items: when the line names the device,
             # or names no device at all, it should not decide between "Brake pads" and "Car brake pads".
-            neutral = _DEVICE_TOKENS.get(item.key, set()) if (not line_names_device or (restrict and item.key in restrict)) else set()
+            # In the world guide the device can be the thing on sale ("iPhone"), so there it counts.
+            neutral = _DEVICE_TOKENS.get(item.key, set()) if not item.code.startswith("W-") and (not line_names_device or (restrict and item.key in restrict)) else set()
             line = [t for t in line_tokens if t not in neutral] or line_tokens
             best = 0.0
-            for name in item.names:
-                name_tokens = tokens(name)
+            for name_tokens in self._names[item.code]:
                 best = max(best, _score(line, [t for t in name_tokens if t not in neutral] or name_tokens))
-            if prefer and item.key in prefer:
+            if prefer and (item.key in prefer or item.theme in prefer):
                 best += PREFER_BOOST
             scored.append((best, item))
         scored.sort(key=lambda pair: pair[0], reverse=True)
@@ -246,10 +302,21 @@ def _opposites(a: str, b: str) -> bool:
     return any(a == p + b or b == p + a for p in ("un", "dis", "de"))
 
 
+@lru_cache(maxsize=200_000)
+def _similar(a: str, b: str) -> float:
+    """0..1. "tomatos" is "tomato", but short words must match exactly: "tea" is not "tee"."""
+    if a == b:
+        return 1.0
+    if _opposites(a, b) or (min(len(a), len(b)) <= 3 and a.isascii()):
+        return 0.0
+    m = SequenceMatcher(None, a, b)
+    return m.ratio() if m.real_quick_ratio() >= 0.8 and m.quick_ratio() >= 0.8 else 0.0
+
+
 def _token_hit(token: str, others: list[str]) -> float:
     if token in others:
         return 1.0
-    best = max((SequenceMatcher(None, token, o).ratio() for o in others if not _opposites(token, o)), default=0.0)
+    best = max((_similar(token, o) for o in others), default=0.0)
     return best if best >= 0.8 else 0.0
 
 
@@ -257,7 +324,8 @@ def _token_hit(token: str, others: list[str]) -> float:
 # "dental cleaning" into a geyser service.
 GENERIC_WORDS = {"service", "servicing", "cleaning", "clean", "repair", "repairing", "replacement", "change",
                  "installation", "install", "fitting", "charge", "charges", "fee", "fees", "labour", "work",
-                 "test", "visit", "visiting", "checkup", "check", "new", "complete", "full", "general", "kit"}
+                 "test", "visit", "visiting", "checkup", "check", "new", "complete", "full", "general", "kit",
+                 "session", "package", "plan", "item", "special", "extra"}
 
 
 def _score(line: list[str], name: list[str]) -> float:
@@ -267,10 +335,13 @@ def _score(line: list[str], name: list[str]) -> float:
     coverage = sum(_token_hit(t, line) for t in name) / len(name)
     hits = [_token_hit(t, name) for t in line]
     precision = sum(hits) / len(line)
-    shape = SequenceMatcher(None, " ".join(line), " ".join(name)).ratio()
-    score = 0.55 * coverage + 0.25 * precision + 0.20 * shape
+    score = 0.55 * coverage + 0.25 * precision
+    if score >= 0.3:  # below this the line cannot reach a usable score, so the slow comparison is skipped
+        score += 0.20 * SequenceMatcher(None, " ".join(line), " ".join(name)).ratio()
     matched = [t for t, h in zip(line, hits) if h]
     missed = [t for t, h in zip(line, hits) if not h and t not in GENERIC_WORDS]
     if matched and missed and all(t in GENERIC_WORDS for t in matched):
         score *= 0.6  # only a generic word agrees, while the word that names the thing does not
+    elif len(name) == 1 and len(missed) >= 2:
+        score *= 0.75  # "butter garlic prawns" is not butter
     return score

@@ -86,16 +86,19 @@ def test_other_countries_get_a_labelled_estimate(client):
     assert cbc["fair"]["high"] < 40_00
 
 
-def test_country_without_a_price_level_says_so(client):
+def test_country_without_a_price_level_still_gets_an_estimate(client):
     body = {"region_id": "geo:country:VE", "currency": "VES", "rows": ["Car AC service 90"]}
     res = client.post("/v1/check", json=body).json()
-    assert res["prices_here"] is False and res["lines"][0]["reason"] == "no_data"
+    assert res["prices_here"] is True and res["lines"][0]["basis"]["kind"] == "estimate"
 
 
-def test_estimate_only_in_the_country_currency(client):
-    body = {"region_id": "geo:country:DE", "currency": "USD", "rows": ["CBC test 10"]}
-    res = client.post("/v1/check", json=body).json()
-    assert res["lines"][0]["reason"] == "no_data"
+def test_bill_in_another_currency_is_converted(client):
+    def cbc(currency):
+        body = {"region_id": "geo:country:DE", "currency": currency, "rows": ["CBC test 10"]}
+        return client.post("/v1/check", json=body).json()["lines"][0]
+    euro, yen = cbc("EUR"), cbc("JPY")
+    assert euro["fair"] and yen["fair"]
+    assert yen["fair"]["typical"] > 50 * euro["fair"]["typical"]  # a euro is well over 50 yen
 
 
 @pytest.mark.parametrize("bad", ["geo:village:IND|Punjab", "geo:spaceship:IN|X", "geo:village:IN|a|b|c|d|e",

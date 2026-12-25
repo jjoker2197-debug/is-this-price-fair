@@ -77,12 +77,11 @@ def test_village_prices_are_lower_than_city(client):
     assert village["fair"]["typical"] < city["fair"]["typical"]
 
 
-def test_unknown_item_gets_no_verdict_but_an_explanation(client):
+def test_unknown_item_gets_no_invented_price(client):
     r = client.post("/v1/check", json={"region_id": "demo-city", "currency": "INR", "rows": ["Zzqx widget 999"]}).json()
     line = r["lines"][0]
     assert line["verdict"] == "unknown" and line["fair"] is None
-    assert line["explanation"]["what_it_is"]
-    assert r["verdict"] == "unknown"
+    assert r["verdict"] == "unknown" and r["theme"] is None
 
 
 def test_structured_lines_input(client):

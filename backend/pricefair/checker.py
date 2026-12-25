@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import sqlite3
 import uuid
 from collections import Counter
@@ -10,13 +11,28 @@ from decimal import Decimal
 
 from . import engine, store
 from .bill_parser import ParsedBill, ParsedLine, classify_kind, parse_rows
-from .explain import Explainer, format_money
+from .explain import Explainer, Explanation, format_money
 from .taxonomy import Catalogue, Item, Match, normalise, subcategory_hints
+from .themes import header_votes, theme_of
 
 MAP_MIN_CONFIDENCE = 0.55      # below this, we don't trust the item match enough to price it
+WORLD_MIN_CONFIDENCE = 0.68    # the world guide has many look-alikes ("garlic naan", "garlic prawns"), so it asks for more
 CONTRIBUTE_MIN_CONFIDENCE = 0.7
+THEME_VOTE = 3.0               # what the person said the bill is about, against one vote per recognised line
+ROUGH_MIN_CONFIDENCE = 0.38    # how close an item must be to serve as the 'closest match'
 MISC_SHARE_LIMIT = 0.10        # consumables above 10% of the bill get a flag
 TOTAL_TOLERANCE = 0.01
+
+
+HIGH = ("slightly_high", "high", "very_high")
+
+
+def _search_text(line: ParsedLine, item: Item | None) -> str:
+    """What to type into a web search for this line."""
+    unit = item.unit if item and item.unit in ("night", "day", "month", "hour", "km", "sq_ft", "kwh", "person") else None
+    per = f" per {unit.replace('_', ' ')}" if unit and f"per {unit}" not in line.description.lower() else ""
+    pack = f" {_pack_name(line.size, item.unit if item else 'kg')}" if line.size else ""
+    return f"{line.description}{pack}{per}"[:120]
 
 
 @dataclass
@@ -57,13 +73,24 @@ def _structured_to_bill(lines: list[dict]) -> ParsedBill:
     return bill
 
 
+def _match_one(catalogue: Catalogue, text: str, category: str | None, **how) -> Match | None:
+    """The chosen kind of bill first; the whole catalogue when a line clearly belongs elsewhere."""
+    match = catalogue.match(text, category, **how)
+    if category and (match is None or match.confidence < 0.7):
+        anywhere = catalogue.match(text, None, **how)
+        if anywhere and anywhere.confidence >= max(0.8, (match.confidence if match else 0) + 0.1):
+            return anywhere
+    return match
+
+
 def _match_lines(catalogue: Catalogue, bill: ParsedBill, category: str | None,
-                 answered: dict[int, str] | None = None) -> list[Match | None]:
-    """Match every line after reading the whole bill.
+                 answered: dict[int, str] | None = None) -> tuple[list[Match | None], str | None]:
+    """Match every line after reading the whole bill. Returns the matches and the bill's theme.
 
     A line that names its device ("tractor tyre", "laptop screen") is matched only against that
     device's items. Every other line leans toward what the rest of the bill is about, so "front brake
-    pads" on a bill that also lists "wheel alignment" is read as a car part, not a bike part.
+    pads" on a bill that also lists "wheel alignment" is read as a car part, not a bike part, and
+    "rice" is a plate on a restaurant bill but a kilogram on a grocery bill.
     """
     answered = answered or {}
     # A line the person already explained is matched as their answer says. It does not vote on what the
@@ -72,41 +99,167 @@ def _match_lines(catalogue: Catalogue, bill: ParsedBill, category: str | None,
              for i, line in enumerate(bill.lines)]
     voters = [(i, line, hint) for i, (line, hint) in enumerate(zip(bill.lines, hints)) if (i + 1) not in answered]
     votes: Counter[str] = Counter()
-    if category and "." in category:
-        votes[category] += 3
+    themes = header_votes(bill.skipped_rows)
+    if category:
+        themes[theme_of(*category.split(".")) if "." in category else category] += THEME_VOTE
+        if "." in category:
+            votes[category] += 3
     for _, _, (device, leaning) in voters:
         for key in device:
             votes[key] += 2
         for key in ([] if device else leaning):
             votes[key] += 1
     for _, line, (device, _) in voters:
-        first = catalogue.match(line.description, category, restrict=device or None)
+        first = _match_one(catalogue, line.description, category, restrict=device or None)
         if first and first.confidence >= 0.8:
             # Each line shares one vote among the kinds of thing it could be: "engine oil" (bike, car or
             # tractor) and "brake shoe" (bike) together make a bike bill even though no line says "bike".
             kinds = {first.item.key, *(alt.key for alt in first.alternatives)}
             for key in kinds:
                 votes[key] += 1 / len(kinds)
-    ranked = votes.most_common(2)
-    context = ranked[0][0] if ranked and (len(ranked) == 1 or ranked[0][1] > ranked[1][1]) else None
+            looks = {first.item.theme, *(alt.theme for alt in first.alternatives)}
+            for look in looks:
+                themes[look] += 1 / len(looks)
+    theme = _leader(themes)
+    # A bill's kind ("vehicle.car") when one leads, otherwise its theme ("food").
+    context = [c for c in (_leader(votes), theme) if c]
 
     matches: list[Match | None] = []
     for line, (device, leaning) in zip(bill.lines, hints):
         if device:
-            matches.append(catalogue.match(line.description, category, restrict=device))
+            matches.append(_match_one(catalogue, line.description, category, restrict=device))
         else:
-            matches.append(catalogue.match(line.description, category, prefer=[context] if context else (leaning or None)))
-    return matches
+            matches.append(_match_one(catalogue, line.description, category, prefer=context or leaning or None))
+    return matches, theme
 
 
-def _price(conn: sqlite3.Connection, req: CheckRequest, item: Item, map_confidence: float, unit_price_minor: int):
-    """(item, estimate, confidence score, verdict or None) for one candidate item; None without any data."""
+def guess_theme(catalogue: Catalogue, rows: list[str]) -> str | None:
+    """The bill's theme from its rows, with or without prices on them."""
+    bill = parse_rows(rows)
+    if not bill.lines:  # names without prices yet: give each a price so it is read as a line
+        bill = parse_rows([f"{r} 100" for r in rows])
+    return _match_lines(catalogue, bill, None)[1]
+
+
+def _leader(votes: Counter[str]) -> str | None:
+    ranked = votes.most_common(2)
+    return ranked[0][0] if ranked and (len(ranked) == 1 or ranked[0][1] > ranked[1][1] + 1e-9) else None
+
+
+@dataclass
+class AsSold:
+    """One bill line in the unit its item is priced in: 5 kg of flour at 285 is 57 a kilogram."""
+    qty: Decimal
+    unit_price_minor: int   # for one pack, night, plate...
+    size: float = 1.0       # catalogue units in one of those (5 for a 5 kg bag)
+    assumed: bool = False   # the bill did not give the weight, so the likeliest pack was taken
+
+
+WEIGHED = {"kg": 1.0, "litre": 1.0, "gram": 1000.0}
+PACKS = (0.05, 0.1, 0.2, 0.25, 0.5, 1.0, 2.0, 5.0, 10.0, 25.0)
+
+
+def _as_sold(line: ParsedLine, item: Item, typical_minor: float | None = None) -> AsSold:
+    if line.span:
+        n, unit = line.span
+        if unit == item.unit or {unit, item.unit} == {"day", "night"}:
+            return AsSold(Decimal(str(n)), int(round(line.line_total_minor / n)))
+    if item.unit in WEIGHED:
+        if line.size:
+            return AsSold(line.qty, line.unit_price_minor, line.size * WEIGHED[item.unit])
+        if item.category == "grocery" and typical_minor and line.qty == int(line.qty) and line.unit_price_minor > 0:
+            ratio = line.unit_price_minor / typical_minor
+            if not 0.6 <= ratio <= 1.7:
+                pack = min(PACKS, key=lambda p: abs(math.log(ratio / p)))
+                return AsSold(line.qty, line.unit_price_minor, pack, assumed=True)
+    return AsSold(line.qty, line.unit_price_minor)
+
+
+def _pack_name(size: float, unit: str) -> str:
+    small, big = ("g", "kg") if unit != "litre" else ("ml", "l")
+    return f"{size * 1000:g} {small}" if size < 1 else f"{size:g} {big}"
+
+
+@dataclass
+class Priced:
+    item: Item
+    sold: AsSold
+    est: store.CellEstimate
+    score: int
+    verdict: str | None
+
+    @property
+    def fair(self) -> engine.FairRange:
+        return _times(self.est.range, self.sold.size)
+
+
+def _times(r: engine.FairRange, f: float) -> engine.FairRange:
+    return engine.FairRange(r.low * f, r.typical * f, r.high * f, r.n, r.n_eff, r.spread)
+
+
+def _score(est: store.CellEstimate, map_confidence: float, home: bool) -> int:
+    """Collected prices earn confidence by their number. Written estimates get a fixed, modest score."""
+    if est.kind != "estimate" or "guide" not in est.sources and "estimate" not in est.sources:
+        return engine.confidence(est.range, map_confidence, est.borrowed_n_eff)
+    return max(engine.NO_VERDICT_BELOW, round((48 if home else 36) * (0.4 + 0.6 * map_confidence)))
+
+
+def _price(conn: sqlite3.Connection, req: CheckRequest, item: Item, map_confidence: float, line: ParsedLine) -> Priced | None:
+    """One candidate item's range and verdict for a line; None without any data."""
     est = store.estimate(conn, item.code, req.region_id, req.currency, quality_tier=req.quality_tier)
     if est is None:
         return None
-    score = engine.confidence(est.range, map_confidence, est.borrowed_n_eff)
-    verdict = engine.line_verdict(unit_price_minor, est.range) if score >= engine.NO_VERDICT_BELOW else None
-    return item, est, score, (None if verdict == "unknown" else verdict)
+    sold = _as_sold(line, item, est.range.typical)
+    score = _score(est, map_confidence, req.region_id.startswith("geo:in"))
+    if sold.assumed:
+        score = min(score, 39)
+    verdict = None
+    if score >= engine.NO_VERDICT_BELOW:
+        verdict = engine.line_verdict(sold.unit_price_minor, _times(est.range, sold.size))
+    return Priced(item, sold, est, score, None if verdict == "unknown" else verdict)
+
+
+def _percent_range(catalogue: Catalogue, item: Item, base_minor: int) -> engine.FairRange | None:
+    """Service charge, tip, making charge: fair as a share of the rest of the bill."""
+    share = catalogue.percent.get(item.code)
+    if share is None or base_minor <= 0:
+        return None
+    low, high = (base_minor * s / 100 for s in share)
+    return engine.FairRange(low, (low + high) / 2, high, 0, 0.0)
+
+
+def _rough(conn, catalogue: Catalogue, req: CheckRequest, match: Match | None, theme: str | None,
+           line: ParsedLine) -> tuple[engine.FairRange, str | None] | None:
+    """The best guide for a line no item fits: (range, name of the closest item, or None for the whole kind of bill)."""
+    ranges = []
+    for item in catalogue.rough_items(theme):
+        est = store.estimate(conn, item.code, req.region_id, req.currency)
+        if est:
+            ranges.append((est.range.low, est.range.high))
+    if len(ranges) >= 8:
+        lows, highs = sorted(r[0] for r in ranges), sorted(r[1] for r in ranges)
+        low, high = lows[len(lows) // 5], highs[len(highs) * 9 // 10]
+        return engine.FairRange(low, (low * high) ** 0.5, high, 0, 0.0), None
+    if match and match.confidence >= (ROUGH_MIN_CONFIDENCE if match.item.theme == theme else 0.55):
+        priced = _price(conn, req, match.item, match.confidence, line)
+        if priced:
+            r = priced.fair
+            return engine.FairRange(r.low * 0.6, r.typical, r.high * 1.5, 0, 0.0), match.item.code
+    return None
+
+
+def _rough_verdict(paid_minor: int, near: engine.FairRange) -> str:
+    """A rough guide never accuses: far outside it, the line is probably something else, so it says 'compare'."""
+    if not 0.4 * near.low <= paid_minor <= 2 * near.high:
+        return "unknown"
+    verdict = engine.line_verdict(paid_minor, near)
+    return "high" if verdict == "very_high" else verdict
+
+
+def live_key(line: ParsedLine) -> str:
+    """Names a line for the online price search: its words and its pack size."""
+    size = f" {round(line.size, 3):g}" if line.size else ""
+    return (normalise(line.description) + size)[:120]
 
 
 def check_bill(conn: sqlite3.Connection, catalogue: Catalogue, explainer: Explainer, req: CheckRequest) -> dict:
@@ -127,10 +280,14 @@ def check_bill(conn: sqlite3.Connection, catalogue: Catalogue, explainer: Explai
     basis_kinds: set[str] = set()
     shareable = 0  # lines clear enough to add to the prices of this place
 
-    matches = _match_lines(catalogue, bill, req.category, req.line_categories)
+    matches, theme = _match_lines(catalogue, bill, req.category, req.line_categories)
+    country = req.region_id[4:].split("/")[0].upper() if req.region_id.startswith("geo:") else None
+    rough_excess = 0
+    firm = False  # did any line get a verdict from a real range, not only from a rough guide?
     for idx, line in enumerate(bill.lines):
         match = matches[idx]
-        mapped = match is not None and match.confidence >= MAP_MIN_CONFIDENCE
+        mapped = match is not None and match.confidence >= (
+            WORLD_MIN_CONFIDENCE if match.item.code.startswith("W-") else MAP_MIN_CONFIDENCE)
         item = match.item if mapped else None
         kind = line.line_kind if line.line_kind == "consumable" else (item.line_kind if item else line.line_kind)
         entry: dict = {
@@ -154,76 +311,144 @@ def check_bill(conn: sqlite3.Connection, catalogue: Catalogue, explainer: Explai
         }
 
         ambiguous = False
-        if item:
+        world = item is not None and item.code.startswith("W-")
+        others = bill.lines_total_minor - line.line_total_minor
+        share = _percent_range(catalogue, item, others) if item else None
+        if share:
+            matched_any = had_prices = priced_any = firm = True
+            verdict = "fair" if line.line_total_minor <= share.high * 1.02 else engine.line_verdict(line.line_total_minor, share)
+            entry.update(fair=share.as_minor(), verdict=verdict, confidence=45, confidence_label="medium",
+                         basis={"kind": "estimate", "local_points": 0, "window_days": 180, "region_id": req.region_id, "sources": []})
+            basis_kinds.add("estimate")
+            if verdict in HIGH:
+                entry["overpay_minor"] = max(0, round(line.line_total_minor - share.high))
+                excess_total += entry["overpay_minor"]
+                triggers.append("any_high")
+        elif item:
             # Price the line against the matched item and any equally likely alternative (bike or car?
             # phone or laptop?). Only answer when they agree; when they don't, ask instead of guessing.
             priced = [p for cand in [item, *match.alternatives]
-                      if (p := _price(conn, req, cand, match.confidence, line.unit_price_minor)) is not None]
-            answered = [p for p in priced if p[3] is not None]
+                      if (p := _price(conn, req, cand, match.confidence, line)) is not None]
+            answered = [p for p in priced if p.verdict is not None]
             matched_any = True
             had_prices = had_prices or bool(priced)
             if priced:
-                entry["confidence"] = priced[0][2]
-                entry["confidence_label"] = engine.confidence_label(priced[0][2])
-            if len({p[3] for p in answered}) > 1 and match.confidence >= 0.8:
+                entry["confidence"] = priced[0].score
+                entry["confidence_label"] = engine.confidence_label(priced[0].score)
+            if len({p.verdict for p in answered}) > 1 and match.confidence >= 0.8:
                 # The price can settle it, but only in the safe direction: a price far too low for the
                 # dearer kind (bike oil at 420 can't be car oil at 2,800) means the cheaper kind. A price that
                 # fits only the dearer kind stays a question: it may be an overcharged bike service.
-                cheapest = min(answered, key=lambda p: p[1].range.typical)
-                if all(line.unit_price_minor < 0.6 * p[1].range.low for p in answered if p is not cheapest):
+                cheapest = min(answered, key=lambda p: p.fair.typical)
+                if all(p.sold.unit_price_minor < 0.6 * p.fair.low for p in answered if p is not cheapest):
                     answered = [cheapest]
-            if len({p[3] for p in answered}) > 1:
+            if len({p.verdict for p in answered}) > 1:
                 ambiguous = True
-                other = next(p for p in answered if p[3] != answered[0][3])
-                entry["clarify"] = tr.t(lang, "clarify", a=answered[0][0].display_name(lang), b=other[0].display_name(lang))
+                options: dict[str, Priced] = {}
+                for p in answered:
+                    options.setdefault(p.item.key, p)
+                if len(options) < 2:  # two items of one kind: the first is the better match
+                    answered, ambiguous = answered[:1], False
+            if ambiguous:
+                shown = list(options.values())[:4]
+                other = next((p for p in shown if p.verdict != shown[0].verdict), shown[1])
+                entry["clarify"] = tr.t(lang, "clarify", a=shown[0].item.display_name(lang), b=other.item.display_name(lang))
                 # One tap answers it: the app re-checks the whole bill with the chosen kind of item.
-                entry["clarify_options"] = [{"label": p[0].display_name(lang), "category": p[0].key}
-                                            for p in (answered[0], other)]
+                entry["clarify_options"] = [{"label": p.item.display_name(lang), "category": p.item.key} for p in shown]
                 entry["reason"] = "ambiguous"
             elif answered:
-                chosen, est, score, verdict = answered[0]
-                if chosen is not item:  # the matched item had no data but an equal alternative does
-                    item = chosen
+                best = answered[0]
+                if best.item is not item:  # the matched item had no data but an equal alternative does
+                    item = best.item
                     entry.update(item_code=item.code, plain_name=item.display_name(lang), unit=item.unit)
-                priced_any = True
-                entry["confidence"] = score
-                entry["confidence_label"] = engine.confidence_label(score)
-                entry["fair"] = est.range.as_minor()
-                entry["verdict"] = verdict
+                est, sold, verdict, fair = best.est, best.sold, best.verdict, best.fair
+                priced_any = firm = True
+                entry.update(confidence=best.score, confidence_label=engine.confidence_label(best.score),
+                             fair=fair.as_minor(), verdict=verdict, qty=float(sold.qty), unit_price_minor=sold.unit_price_minor)
+                if sold.size != 1 or line.size:
+                    entry["pack"] = _pack_name(line.size or sold.size / WEIGHED.get(item.unit, 1.0), item.unit)
+                    entry["pack_assumed"] = sold.assumed
                 entry["basis"] = {"local_points": est.local_n, "window_days": 180, "region_id": req.region_id,
                                   # demo | real | estimate | local: what the range rests on, shown as a label
                                   "kind": est.kind,
                                   "sources": store.refs(conn, item.code, est.country) if est.kind in ("real", "estimate") else []}
-                basis_kinds.add(est.kind)
-                if verdict in ("slightly_high", "high", "very_high"):
+                if verdict in HIGH:
                     # Measure overpayment against the most generous candidate, so it is never overstated.
-                    generous_high = max(p[1].range.high for p in answered)
-                    excess = int(round((line.unit_price_minor - generous_high) * float(line.qty)))
-                    entry["overpay_minor"] = max(0, excess)
-                    excess_total += max(0, excess)
+                    generous_high = max(p.fair.high for p in answered)
+                    entry["overpay_minor"] = max(0, int(round((sold.unit_price_minor - generous_high) * float(sold.qty))))
                     triggers.append("labour_high" if kind == "labour" else "part_high")
                     triggers.append("any_high")
                 elif verdict == "too_cheap":
                     triggers.append("too_cheap")
             else:
                 entry["reason"] = "no_data"
-            if not ambiguous and match.confidence >= CONTRIBUTE_MIN_CONFIDENCE and line.unit_price_minor > 0:
+            if not ambiguous and match.confidence >= CONTRIBUTE_MIN_CONFIDENCE and line.unit_price_minor > 0 and not entry.get("pack_assumed"):
                 shareable += 1
+                sold = _as_sold(line, item)
+                each = max(1, int(round(sold.unit_price_minor / sold.size)))  # stored per kilogram, night, plate...
                 if req.contribute and contributor:
                     store.add_point(
-                        conn, item_code=item.code, region_id=req.region_id, price_minor=line.unit_price_minor,
+                        conn, item_code=item.code, region_id=req.region_id, price_minor=each,
                         currency=req.currency, source_type="user_quote", quality_tier=req.quality_tier,
                         contributor=contributor, check_id=check_id,
                     )
                 else:  # kept two days, used only if the person taps "I paid this" and agrees to share
-                    store.add_pending(conn, check_id, item.code, req.quality_tier, req.region_id,
-                                      line.unit_price_minor, req.currency)
+                    store.add_pending(conn, check_id, item.code, req.quality_tier, req.region_id, each, req.currency)
+
+        # No item fits: the closest one, or the usual range for this kind of bill, gives a rough answer.
+        if item is None and line.unit_price_minor > 0:
+            rough = _rough(conn, catalogue, req, match, theme, line)
+            if rough:
+                near, code = rough
+                verdict = _rough_verdict(line.unit_price_minor, near)
+                priced_any = priced_any or verdict != "unknown"
+                entry.update(fair=near.as_minor(), verdict=verdict, confidence=20, confidence_label="low",
+                             basis={"kind": "rough", "local_points": 0, "window_days": 180, "region_id": req.region_id,
+                                    "sources": [], "closest": catalogue.by_code[code].display_name(lang) if code else None})
+                if verdict in HIGH:
+                    entry["overpay_minor"] = max(0, int(round((line.unit_price_minor - near.high) * float(line.qty))))
+                    triggers.append("any_high")
+
+        # Prices found online for this very line beat every estimate, but not collected or shared prices.
+        weak = entry["basis"] is None or entry["basis"]["kind"] in ("estimate", "rough", "demo")
+        if weak and country and not share and line.unit_price_minor > 0:
+            key = live_key(line)
+            typical = entry["fair"]["typical"] if entry["fair"] else None
+            entry["search"] = {"key": key, "text": _search_text(line, item), "near_minor": typical,
+                               "paid_minor": entry["unit_price_minor"], "item": item.name_en if item else None,
+                               "per_kg": bool(item and item.unit == "kg" and line.size in (None, 1.0))}
+            live = store.get_live(conn, key, country, req.currency)
+            if live:
+                entry["searched"] = True
+            if live and live["typical"]:
+                found = engine.FairRange(live["low"] * 100, live["typical"] * 100, live["high"] * 100, len(live["sources"]), 0.0)
+                verdict = engine.line_verdict(entry["unit_price_minor"], found)
+                ambiguous, priced_any, firm = False, True, True
+                for old in ("clarify", "clarify_options", "overpay_minor", "pack_assumed"):
+                    entry.pop(old, None)
+                score = 60 if len(live["sources"]) >= 3 else 42
+                entry.update(fair=found.as_minor(), verdict=verdict, reason=None, confidence=score,
+                             confidence_label=engine.confidence_label(score),
+                             basis={"kind": "live", "local_points": 0, "window_days": 14, "region_id": req.region_id,
+                                    "sources": live["sources"][:4], "checked_at": live["checked_at"]})
+                if verdict in HIGH:
+                    entry["overpay_minor"] = max(0, int(round((entry["unit_price_minor"] - found.high) * entry["qty"])))
+                    triggers.append("any_high")
+        if entry["basis"]:
+            basis_kinds.add(entry["basis"]["kind"])
+        if not share and entry.get("overpay_minor"):
+            if entry["basis"]["kind"] == "rough":
+                rough_excess += entry["overpay_minor"]
+            else:
+                excess_total += entry["overpay_minor"]
         if kind == "fee":
             triggers.append("fee")
         if entry["verdict"] == "unknown":
             triggers.append("unknown")
 
-        exp = explainer.explain_line(lang, entry["item_code"], entry["plain_name"], kind)
+        # The general sentences speak of parts and repairs, so everyday goods (a meal, a ticket) get none.
+        repair = item is not None and not world
+        exp = explainer.explain_line(lang, entry["item_code"], entry["plain_name"], kind) if repair else Explanation("", "", "")
         entry["explanation"] = {"what_it_is": exp.what_it_is, "why_needed": exp.why_needed, "optional": exp.optional}
 
         # Flags on single lines
@@ -256,17 +481,20 @@ def check_bill(conn: sqlite3.Connection, catalogue: Catalogue, explainer: Explai
                       "message": tr.t(lang, "flag.misc_share")})
         triggers.append("misc_share")
 
+    if not firm:  # only rough guides: they decide the bill's verdict because nothing better is known
+        excess_total = rough_excess
     verdict = engine.bill_verdict(excess_total, bill_total) if priced_any else "unknown"
     flag_money = sum(f["amount_minor"] for f in flags if f["type"] == "duplicate_line")
     flag_money += max(0, next((f["amount_minor"] for f in flags if f["type"] == "total_mismatch"), 0))
     overpay = excess_total + flag_money
-    high_lines = [e for e in out_lines if e["verdict"] in ("slightly_high", "high", "very_high")]
+    high_lines = [e for e in out_lines if e["verdict"] in HIGH]
 
     store.save_check(conn, check_id, req.region_id, req.currency, bill_total, verdict)
     conn.commit()
 
     return {
         "check_id": check_id,
+        "theme": theme,  # what kind of bill this is (themes.py), or None when it cannot be told
         "currency": req.currency,
         "verdict": verdict,
         "language": lang,
