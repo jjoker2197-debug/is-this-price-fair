@@ -165,3 +165,5 @@ dialog h3 { display: flex; align-items: center; justify-content: space-between; 
 .i.big { width: 58px; height: 58px; color: var(--accent); }
 [dir=rtl] .pin { direction: rtl; }
 [dir=rtl] #back .i { transform: scaleX(-1); }
+:is(h1, h2, .sec, .verdict h2):is(:lang(hi), :lang(mr), :lang(bn), :lang(ta), :lang(te), :lang(gu), :lang(kn), :lang(ml), :lang(pa), :lang(ur), :lang(ar)) { letter-spacing: 0; word-spacing: .08em; line-height: 1.25; }
+:is(.welcome h2, .hero h2):is(:lang(hi), :lang(mr), :lang(bn), :lang(ta), :lang(te), :lang(gu), :lang(kn), :lang(ml), :lang(pa)) { font-size: clamp(29px, 8.4vw, 44px); }

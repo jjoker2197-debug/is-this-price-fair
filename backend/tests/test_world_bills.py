@@ -173,3 +173,10 @@ def test_theme_is_known_while_typing(client):
 def test_polite_message_asks_about_parts_only_for_repairs(client):
     assert "brand" not in check(client, ["2 Masala Dosa 1800", "4 Butter Naan 200"])["negotiation_message"]
     assert "brand" in check(client, ["Brake shoe rear 9500", "Chain sprocket kit 1450"], category="bike")["negotiation_message"]
+
+
+def test_answering_which_one_sets_the_theme(client):
+    first = check(client, ["Battery 5500"])
+    assert first["theme"] is None
+    car = next(o["category"] for o in first["lines"][0]["clarify_options"] if o["label"] == "Car battery")
+    assert check(client, ["Battery 5500"], line_categories={"1": car})["theme"] == "car"

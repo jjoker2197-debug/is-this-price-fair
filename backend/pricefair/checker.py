@@ -131,6 +131,8 @@ def _match_lines(catalogue: Catalogue, bill: ParsedBill, category: str | None,
             matches.append(_match_one(catalogue, line.description, category, restrict=device))
         else:
             matches.append(_match_one(catalogue, line.description, category, prefer=context or leaning or None))
+    if theme is None and answered:  # "car or tractor?" was answered: that says what kind of bill it is
+        theme = _leader(Counter(m.item.theme for i, m in enumerate(matches) if m and (i + 1) in answered))
     return matches, theme
 
 
