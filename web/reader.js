@@ -128,7 +128,7 @@ const Reader = (() => {
   }
 
   function tidy(rows) {
-    const out = rows.map((r) => r.replace(/[|_~«»“”"•·©®]+/g, " ").replace(/(\d)\s*[.]\s+(\d{2})\b/g, "$1.$2").replace(/^[^\p{L}\p{N}₹$€£¥₦]+/u, "").replace(/\s+/g, " ").trim())
+    const out = rows.map((r) => r.replace(/[|_~«»“”"•·©®]+/g, " ").replace(/(\d)\s*[.]\s+(\d{2})\b/g, "$1.$2").replace(/(\d[.,]\d)[eoOcC]\b/g, "$10").replace(/^[^\p{L}\p{N}₹$€£¥₦]+/u, "").replace(/\s+/g, " ").trim())
       .filter((r) => r.length > 2 && /[\p{L}\p{N}]/u.test(r));
     // When the bill prints cents on its prices, "45000" among "120.00" and "950.00" lost its point: it is 450.00.
     const last = /(\d[\d,.]*)\D*$/, ends = out.map((r) => (/\p{L}{2}/u.test(r) ? r.match(last)?.[1] : null)).filter(Boolean);

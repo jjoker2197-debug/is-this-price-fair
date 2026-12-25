@@ -33,6 +33,24 @@ class RowGrouperTest {
         assertEquals(listOf("زيت المحرك 450"), RowGrouper.group(boxes))
     }
 
+    /** A bill with items on the left and three columns of numbers on the right, turned by [tilt]. */
+    private fun tilted(tilt: Double) = listOf("Masala Dosa" to "180.00", "Butter Naan" to "200.00", "Filter Coffee" to "80.00", "Total" to "460.00")
+        .flatMapIndexed { row, (name, price) ->
+            fun box(text: String, x: Int, width: Int): TextBox {
+                val y = (200 + row * 46 + (x + width / 2) * tilt).toInt()
+                return TextBox(text, x, y, x + width, y + 30)
+            }
+            listOf(box(name, 60, 190), box("2", 560, 15), box(price, 840, 100))
+        }
+
+    @Test
+    fun tiltedPhotosKeepItemsWithTheirPrices() {
+        val expected = listOf("Masala Dosa 2 180.00", "Butter Naan 2 200.00", "Filter Coffee 2 80.00", "Total 2 460.00")
+        for (degrees in -5..5) {
+            assertEquals("$degrees degrees", expected, RowGrouper.group(tilted(Math.tan(Math.toRadians(degrees.toDouble())))))
+        }
+    }
+
     @Test
     fun emptyInput() {
         assertEquals(emptyList<String>(), RowGrouper.group(emptyList()))

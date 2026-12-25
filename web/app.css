@@ -8,7 +8,7 @@
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { background: var(--bg); }
-body { margin: 0; min-height: 100dvh; color: var(--text); background: var(--bg); font: 500 16px/1.5 "Jakarta", system-ui, "Noto Sans", sans-serif;
+body { margin: 0; min-height: 100dvh; color: var(--text); font: 500 16px/1.5 "Jakarta", system-ui, "Noto Sans", sans-serif;
   -webkit-text-size-adjust: 100%; overflow-x: hidden; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -26,7 +26,7 @@ h1, h2, h3, p { margin: 0; }
 #scene video.on { opacity: 1; }
 #scene::after { content: ""; position: absolute; inset: 0; background:
   radial-gradient(120% 60% at 50% 0%, transparent 30%, rgba(8, 8, 14, .45) 100%),
-  linear-gradient(to bottom, rgba(8, 8, 14, .5) 0%, rgba(8, 8, 14, .12) 18%, rgba(8, 8, 14, .55) 48%, var(--bg) 77%); }
+  linear-gradient(to bottom, rgba(8, 8, 14, .5) 0%, rgba(8, 8, 14, .12) 18%, rgba(8, 8, 14, .62) 46%, var(--bg) 77%); }
 #scene::before { content: ""; position: absolute; z-index: 1; left: -20%; right: -20%; bottom: -10%; height: 60%;
   background: radial-gradient(60% 60% at 50% 100%, rgba(var(--glow), .2), transparent 70%); transition: background .8s; }
 #dust { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
@@ -37,7 +37,7 @@ body[data-screen="home"].down #scene, body[data-screen="result"].down #scene, bo
 /* ---------- frame ---------- */
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px;
   padding: calc(12px + var(--safe-t)) max(18px, calc(50vw - 292px)) 12px; }
-.top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(8, 8, 14, .8), transparent); opacity: 0; transition: opacity .3s; }
+.top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(8, 8, 14, .72); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); opacity: 0; transition: opacity .3s; }
 .down .top::before { opacity: 1; }
 .top h1 { flex: 1; min-width: 0; font-size: 17px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 12px rgba(0, 0, 0, .5); }
 main { max-width: 620px; margin: 0 auto; padding: 0 18px calc(40px + var(--safe-b)); display: flex; flex-direction: column; gap: 16px; }
@@ -72,6 +72,7 @@ main > :nth-child(n+5) { animation-delay: .2s; }
 /* ---------- welcome ---------- */
 .welcome { min-height: calc(100dvh - 90px - var(--safe-t)); justify-content: flex-end; display: flex; flex-direction: column; gap: 14px; padding-bottom: 8px; }
 .welcome h2, .hero h2 { font-size: clamp(34px, 10.4vw, 52px); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; text-wrap: balance; text-shadow: 0 2px 30px rgba(0, 0, 0, .55); }
+.welcome h2 { overflow-wrap: anywhere; }
 .welcome p, .hero p { color: #ececf2; font-size: 17px; text-wrap: pretty; text-shadow: 0 1px 14px rgba(0, 0, 0, .7); }
 .dots { display: flex; gap: 7px; } .dots i { width: 8px; height: 8px; border-radius: 9px; background: rgba(255, 255, 255, .35); transition: .3s; } .dots i.on { width: 28px; background: var(--accent); }
 
@@ -158,3 +159,5 @@ dialog h3 { display: flex; align-items: center; justify-content: space-between; 
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .i.big { width: 58px; height: 58px; color: var(--accent); }
+[dir=rtl] .pin { direction: rtl; }
+[dir=rtl] #back .i { transform: scaleX(-1); }

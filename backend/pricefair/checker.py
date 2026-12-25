@@ -499,7 +499,7 @@ def check_bill(conn: sqlite3.Connection, catalogue: Catalogue, explainer: Explai
         "currency": req.currency,
         "verdict": verdict,
         "language": lang,
-        "summary": explainer.summary(lang, verdict, overpay, req.currency),
+        "summary": explainer.summary(lang, verdict, 0, req.currency),
         "total_minor": bill_total,
         "lines_total_minor": bill.lines_total_minor,
         "tax_minor": bill.tax_minor,

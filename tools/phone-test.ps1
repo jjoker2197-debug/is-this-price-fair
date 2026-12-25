@@ -1,7 +1,5 @@
-# Runs the app on your own Android phone over Wi-Fi, talking to the price server on this computer.
-# Needs no admin rights, no USB drivers and no firewall change:
-#   - the phone connects with Android's "Wireless debugging" (Android 11 or newer),
-#   - "adb reverse" makes 127.0.0.1:8000 on the phone lead to the server here.
+# Builds the app and runs it on your own Android phone over Wi-Fi. It uses the live price server.
+# Needs no admin rights and no USB drivers: the phone connects with Android's "Wireless debugging" (Android 11 or newer).
 #
 # Start it by double-clicking tools\phone-test.bat, or:
 #   powershell -ExecutionPolicy Bypass -File tools\phone-test.ps1
@@ -15,41 +13,14 @@ $Tools  = Join-Path $env:USERPROFILE 'dev-tools'
 $Sdk    = Join-Path $Tools 'android-sdk'
 $Adb    = Join-Path $Sdk 'platform-tools\adb.exe'
 $Gradle = Join-Path $Tools 'gradle-8.9\bin\gradle.bat'
-$Venv   = Join-Path $Tools 'pricefair-venv'
 $Apk    = Join-Path $Root 'android\app\build\outputs\apk\debug\app-debug.apk'
-$Health = 'http://127.0.0.1:8000/health'
 
 function Step($text) { Write-Host "`n== $text" -ForegroundColor Green }
 function Fail($text) { Write-Host "`n$text" -ForegroundColor Red; Read-Host 'Press Enter to close'; exit 1 }
-function Test-Server {
-    try { (Invoke-WebRequest $Health -UseBasicParsing -TimeoutSec 2).StatusCode -eq 200 } catch { $false }
-}
 
 if (-not (Test-Path $Adb)) { Fail "adb not found at $Adb. Install the Android SDK platform-tools first (see README)." }
 
-# 1. Price server -------------------------------------------------------------------------------
-Step 'Price server'
-if (Test-Server) {
-    Write-Host 'Already running on this computer.'
-} else {
-    if (-not (Test-Path (Join-Path $Venv 'Scripts\python.exe'))) {
-        Write-Host 'First run: setting up Python packages (one time)...'
-        python -m venv $Venv
-        if ($LASTEXITCODE -ne 0) { Fail 'Python 3.11 or newer is needed. Install it from python.org (no admin needed: untick "for all users").' }
-        & (Join-Path $Venv 'Scripts\python.exe') -m pip install -q -r (Join-Path $Root 'backend\requirements.txt')
-        if ($LASTEXITCODE -ne 0) { Fail 'Could not install the server packages. Check the internet connection.' }
-    }
-    # 127.0.0.1 only: nothing on your network can reach it, so Windows asks no firewall question.
-    Start-Process -FilePath (Join-Path $Venv 'Scripts\python.exe') `
-        -ArgumentList '-m', 'uvicorn', 'pricefair.api:app', '--host', '127.0.0.1', '--port', '8000' `
-        -WorkingDirectory (Join-Path $Root 'backend') -WindowStyle Minimized
-    $ok = $false
-    foreach ($i in 1..30) { Start-Sleep -Milliseconds 700; if (Test-Server) { $ok = $true; break } }
-    if (-not $ok) { Fail 'The price server did not start. Run it by hand to see why (README, step 1).' }
-    Write-Host 'Started (minimised window titled python). Close that window to stop it.'
-}
-
-# 2. App ----------------------------------------------------------------------------------------
+# 1. App ----------------------------------------------------------------------------------------
 if (-not $SkipBuild -or -not (Test-Path $Apk)) {
     Step 'Building the app (about a minute)'
     $env:JAVA_HOME = (Get-ChildItem $Tools -Directory -Filter 'jdk-17*' | Select-Object -First 1).FullName
@@ -61,7 +32,7 @@ if (-not $SkipBuild -or -not (Test-Path $Apk)) {
     if (-not $built) { Fail 'The app did not build. Scroll up for the error.' }
 }
 
-# 3. Phone --------------------------------------------------------------------------------------
+# 2. Phone --------------------------------------------------------------------------------------
 Step 'Phone'
 & $Adb start-server | Out-Null
 $connected = (& $Adb devices) -match "`tdevice$"
@@ -83,14 +54,10 @@ On your Android phone (Android 11 or newer, on the SAME Wi-Fi as this computer):
 }
 Write-Host "Connected: $(($connected | Select-Object -First 1) -replace "`tdevice", '')"
 
-& $Adb reverse tcp:8000 tcp:8000 | Out-Null
-Write-Host 'Tunnel on: the phone reaches the price server at 127.0.0.1:8000.'
-
 Step 'Installing and opening the app'
 & $Adb install -r $Apk
 if ($LASTEXITCODE -ne 0) { Fail 'Install failed. If the phone asks to allow the install, tap Allow and run this again.' }
 & $Adb shell am start -n com.pricefair.app/.MainActivity | Out-Null
 
-Write-Host "`nDone. The app is open on your phone. Pick 'Demo City', then photograph a bill or type a few lines." -ForegroundColor Green
-Write-Host 'Keep this computer on and the phone on the same Wi-Fi while testing. Run this again any time.'
+Write-Host "`nDone. The app is open on your phone. Photograph a bill or type a few lines." -ForegroundColor Green
 Read-Host 'Press Enter to close'

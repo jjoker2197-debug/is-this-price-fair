@@ -461,7 +461,14 @@ const lineCard = (cur) => (l) => {
 
 // ---------------------------------------------------------------- reading and checking
 function photoFailed(e) { go({ name: "failed", problem: e.problem || "photo", rows: [] }); }
-function gotRows(rows, thumb) { go(rows.length ? { name: "review", rows, thumb } : { name: "failed", problem: "no_text", rows: [] }); }
+/* Leaves out what is not part of the prices: phone and tax numbers, dates, the address. They stay on the phone.
+ * The first row is kept: a shop's name often tells what kind of bill it is. */
+function pricesOnly(rows) {
+  const noise = (r) => /\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}|(?:\d[ -]?){9,}|\b(?:gstin|fssai|vat no)\b|\b(?:ph|tel|phone|mob(?:ile)?|bill|invoice|receipt|order|table|token)\s*(?:no|#|:|\.)/i.test(r) || /^\P{N}{0,40}@|www\.|https?:/i.test(r);
+  const first = rows.findIndex((r) => !noise(r) && /\p{L}{2}/u.test(r) && /\p{N}[\p{N}.,]*\W*$/u.test(r));
+  return rows.filter((r, i) => !noise(r) && (i === 0 || first < 0 || i >= first - 1));
+}
+function gotRows(all, thumb) { const rows = pricesOnly(all); go(rows.length ? { name: "review", rows, thumb } : { name: "failed", problem: "no_text", rows: [] }); }
 const billLangName = () => BILL_LANGS.find((l) => l[0] === S.billLang)?.[1];
 
 async function readPhoto(file) {

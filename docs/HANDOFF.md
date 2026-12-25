@@ -1,4 +1,4 @@
-# Hand-off: where "Is This Price Fair?" stands (21 Dec 2026)
+# Hand-off: where "Is This Price Fair?" stands (25 Dec 2026)
 
 Read this first when picking the work up again, in any account or on any computer.
 
@@ -22,37 +22,43 @@ fair for that place. Android app, iPhone/web app, and one small server. Everythi
 Commits are made as `jjoker2197-debug` with the GitHub no-reply address. Accounts (GitHub, Render) belong to the
 owner: they sign in and type any codes themselves. No passwords or keys are stored in this project.
 
-## What the app does today (v0.3.0)
-- 17 app languages (English first; people pick their own). Photos read in about 55 languages, on the phone.
-- Any place in the world: country, state, district, city, town, village (OpenStreetMap search via the server,
-  Nominatim backup). Location only on tap, rounded to about 1 km, never stored.
-- 219 everyday items (vehicle, phone/laptop, appliance, home repair, health, salon, tailoring, laundry, farm).
-- Prices, each line labelled with what it rests on:
-  - **Real** (India): `backend/data/real_prices.csv`, prices posted online, one row per source with link + date.
-  - **Estimate** (193 other countries): India's prices x World Bank price level, `backend/data/price_levels.csv`.
-  - **Demo**: made-up placeholders in `backend/data/demo_base_prices.csv` for items with no real price yet.
-  - **Shared here**: bills people share with "I paid this - share these prices".
+## What the app does today (v1.0.0)
+- Any kind of bill: 25 kinds (restaurant, groceries, bike, car, fuel, travel, hotel, hospital, phone, appliances, home
+  repair, building, utilities, clothes, beauty, jewellery, furniture, school, events, fun, pets, farm, courier, office,
+  rent), about 1,090 items. The whole app takes the look of the bill: photo, video, colour, particles.
+- 17 app languages. Photos read in about 55 languages, on the phone. Web and Android share the same screens (`web/`).
+- Any place in the world (OpenStreetMap search via the server). Location only on tap, rounded to about 1 km.
+- Every line says what its range rests on: real, live, shared here, estimate, rough guide (README, section 0).
+  **The guide prices in `world_guide.txt` were written from general knowledge, not collected.** They are a starting point.
+- A line nothing fits shows "Compare online" with a ready-made search, and is researched if the key below is set.
 - Unclear lines ("Battery 5500": bike or car?) ask "Which one?" with one tap.
 
 ## Still to do (most useful first)
-1. **Keep shared prices across restarts.** Render's free disk is wiped on restart. The code is ready: the owner
-   creates a free PostgreSQL database (for example neon.tech), copies its connection string and adds it in
-   Render > Environment as `DATABASE_URL`. `/health` then shows `"shared_prices_kept": true`.
-2. More real prices: salon (only chain prices found online), electrician/plumber visits, clutch plate, spark plug,
-   air filter, washing machine, TV and microwave repair, pest control (bills are per job, catalogue is per sq ft).
-3. Real price lists for other countries, to replace the estimates where people use the app most.
-4. Google Play / App Store listing (needs paid developer accounts, so not done in the free launch).
+1. **Turn on live research.** The owner makes a free account at https://app.tavily.com and adds the key in Render >
+   pricefair-api > Environment as `TAVILY_API_KEY`. `/health` then shows `"web_search": true`.
+2. **Let Android updates install over the old app.** Every release needs the same signing key. On the owner's computer
+   (Java needed), and keep the file and password safe, they can never be replaced:
+   `keytool -genkeypair -v -keystore pricefair.jks -alias pricefair -keyalg RSA -keysize 2048 -validity 10000`
+   Then in GitHub > Settings > Secrets and variables > Actions add `PRICEFAIR_KEYSTORE_BASE64` (the file as base64) and
+   `PRICEFAIR_KEYSTORE_PASSWORD`. Until then each release has its own key, and people must uninstall the old app first.
+3. **Keep shared prices across restarts.** Render's free disk is wiped on restart. The owner creates a free PostgreSQL
+   database (for example neon.tech) and adds its connection string in Render > Environment as `DATABASE_URL`.
+   `/health` then shows `"shared_prices_kept": true`.
+4. Replace guide prices with collected ones where people use the app most (`real_prices.csv`), first restaurants and groceries.
+5. A native speaker should check each translation (`"reviewed": false` in the files).
+6. Google Play / App Store listing (needs paid developer accounts).
 
 ## Work on it again
 ```
 git clone https://github.com/jjoker2197-debug/is-this-price-fair
 cd is-this-price-fair/backend
 python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
-.venv/Scripts/python -m pytest -q            # 147 tests
+.venv/Scripts/python -m pytest -q            # about 215 tests
 .venv/Scripts/python -m uvicorn pricefair.api:app --port 8000
 ```
-- Android: JDK 17 + Android SDK + Gradle 8.9, then `gradle assembleDebug testDebugUnitTest` in `android/`.
-  Screenshots of every screen are written to `android/app/build/screens/`.
+- Screens: serve `web/` from any web server; `web/config.json` says where the price server is.
+- Android: JDK 17 + Android SDK, then `gradlew assembleDebug testDebugUnitTest` in `android/`. Pushing to a `feat/...` branch
+  runs the app on a virtual phone and puts screenshots on the `ci-screens` branch.
 - Text in the apps lives in `backend/data/i18n/<lang>.json` ("app" section). After editing, run
   `python tools/gen_android_strings.py` and `python tools/gen_web_i18n.py`.
 - To add real prices: add rows to `backend/data/real_prices.csv` (item_code, low, high, source, url, checked_on).
@@ -62,6 +68,5 @@ python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
 - Never show demo or estimated prices as real; label them.
 - Photos never leave the phone. No names, phone numbers or addresses stored; contributors are one-way hashes.
 - The owner does every sign-in, verification code, payment and secret (like the database string) themselves.
-- Don't copy any other company's branding. Colours: #08080E background, #B6FF00 lime, #FFBE5D orange,
-  #FD5D5D coral, #2A2A2E cards.
+- Don't copy any other company's branding. Photos and videos: only free licences, listed in `web/media/credits.json`.
 - Free only: no paid services without asking first.

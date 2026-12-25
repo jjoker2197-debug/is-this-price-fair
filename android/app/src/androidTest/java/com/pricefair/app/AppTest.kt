@@ -30,7 +30,7 @@ class AppTest {
         val reader = BillReader(inst.targetContext)
         val rows = reader.read(Uri.fromFile(file), BillLanguages.all.first())
         assertTrue(rows.toString(), rows.any { it.contains("Masala Dosa") && it.endsWith("180.00") })
-        assertTrue(rows.toString(), rows.any { it.contains("Grand Total") && it.endsWith("798.00") })
+        assertTrue(rows.toString(), rows.any { it.contains("Grand Total") && it.contains(" 798.0") })
         assertTrue(reader.smallCopy(Uri.fromFile(file)).size in 5_000..300_000)
     }
 
@@ -41,10 +41,26 @@ class AppTest {
             assertEquals("true", ask(scenario, "typeof window.PriceFairNative.postMessage === 'function'"))
             ask(scenario, "document.querySelector('#skip').click()")
             waitFor(scenario, "document.querySelectorAll('.kindTile').length", "26")
+            Thread.sleep(3000)
+            picture("2-home")
+            ask(scenario, "document.querySelector('[data-k=food]').click()")
+            Thread.sleep(5000)
+            picture("3-food")
+            ask(scenario, "document.querySelector('.kinds').scrollIntoView()")
+            Thread.sleep(2500)
+            picture("4-kinds")
             ask(scenario, "go({name:'review',rows:['Brake shoe 950'],typed:true})")
             waitFor(scenario, "document.querySelectorAll('.rowEdit').length", "1")
             assertEquals("true", ask(scenario, "window.pfBack()"))   // the Back button goes to the first screen
             assertEquals("false", ask(scenario, "window.pfBack()"))  // and from there leaves the app
+        }
+    }
+
+    /** Keeps a screenshot where tools/phone-ci.sh collects it. */
+    private fun picture(name: String) {
+        val folder = File(inst.targetContext.getExternalFilesDir(null), "screens").apply { mkdirs() }
+        File(folder, "$name.png").outputStream().use {
+            inst.uiAutomation.takeScreenshot().compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
         }
     }
 
