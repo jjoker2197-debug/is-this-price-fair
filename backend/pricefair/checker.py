@@ -16,6 +16,7 @@ from .taxonomy import Catalogue, Item, Match, normalise, subcategory_hints
 from .themes import header_votes, theme_of
 
 MAP_MIN_CONFIDENCE = 0.55      # below this, we don't trust the item match enough to price it
+REPAIR_THEMES = {"bike", "car", "electronics", "appliance", "home", "farm"}  # bills where "which brand of part?" makes sense
 WORLD_MIN_CONFIDENCE = 0.68    # the world guide has many look-alikes ("garlic naan", "garlic prawns"), so it asks for more
 CONTRIBUTE_MIN_CONFIDENCE = 0.7
 THEME_VOTE = 3.0               # what the person said the bill is about, against one vote per recognised line
@@ -507,7 +508,7 @@ def check_bill(conn: sqlite3.Connection, catalogue: Catalogue, explainer: Explai
         "lines": out_lines,
         "flags": flags,
         "questions": explainer.questions_for(lang, req.category or _main_category(catalogue, out_lines), triggers),
-        "negotiation_message": explainer.negotiation_message(lang, high_lines, req.currency),
+        "negotiation_message": explainer.negotiation_message(lang, high_lines, req.currency, parts=theme in REPAIR_THEMES),
         "skipped_rows": bill.skipped_rows,
         "disclaimer": tr.t(lang, "disclaimer"),
         # False when the bill's items were recognised but this place has no prices yet in this currency.

@@ -1,4 +1,6 @@
-"""Turn backend/data/i18n/<lang>.json ("app" section) into Android strings.xml files.
+"""Write the app's name in every language into Android strings.xml files.
+
+Every other word is on the screens, which are the web files (see gen_web_i18n.py).
 
 Run from the project folder after editing any translation:
     python tools/gen_android_strings.py
@@ -30,7 +32,6 @@ def android_escape(text: str) -> str:
 
 
 def main() -> int:
-    english = json.loads((I18N / "en.json").read_text(encoding="utf-8"))["app"]
     written = 0
     for path in sorted(I18N.glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -40,7 +41,7 @@ def main() -> int:
         lines = ['<?xml version="1.0" encoding="utf-8"?>',
                  f"<!-- Generated from backend/data/i18n/{path.name} by tools/gen_android_strings.py. Do not edit. -->",
                  "<resources>"]
-        for key in english:  # English decides which keys exist; missing ones fall back to English
+        for key in ("app_name",):
             if key in app:
                 lines.append(f'    <string name="{key}">{android_escape(app[key])}</string>')
         lines.append("</resources>")

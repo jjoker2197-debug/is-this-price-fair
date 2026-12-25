@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Screens are drawn by Jetpack Compose. This AppCompat theme covers the window before Compose
-         starts, and AppCompat is what lets people switch the app's language inside the app. -->
-    <style name="Theme.PriceFair" parent="Theme.AppCompat.NoActionBar">
+    <!-- The window while the page loads: the same near-black as the app's background. -->
+    <style name="Theme.PriceFair" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/background</item>
-        <item name="colorPrimary">@color/lime</item>
-        <item name="colorAccent">@color/lime</item>
-        <item name="android:statusBarColor">@color/background</item>
-        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:colorAccent">@color/lime</item>
     </style>
     <color name="background">#FF08080E</color>
     <color name="lime">#FFB6FF00</color>

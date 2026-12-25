@@ -83,7 +83,7 @@ class Explainer:
             text += " " + self.tr.t(lang, "summary.overpay", amount=format_money(overpay_minor, currency))
         return text
 
-    def negotiation_message(self, lang: str, high_lines: list[dict], currency: str) -> str | None:
+    def negotiation_message(self, lang: str, high_lines: list[dict], currency: str, parts: bool = True) -> str | None:
         """Short, polite and firm. Uses ranges only for lines with medium or high confidence."""
         usable = [ln for ln in high_lines if ln.get("confidence_label") in ("medium", "high") and ln.get("fair")]
         if not usable:
@@ -93,4 +93,4 @@ class Explainer:
                       low=format_money(ln["fair"]["low"], currency), high=format_money(ln["fair"]["high"], currency))
             for ln in usable[:3]
         ]
-        return self.tr.t(lang, "negotiation.message", items=self.tr.t(lang, "negotiation.separator").join(items))
+        return self.tr.t(lang, "negotiation.message" if parts else "negotiation.message_plain", items=self.tr.t(lang, "negotiation.separator").join(items))

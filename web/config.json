@@ -1,4 +1,5 @@
 {
   "api": "https://pricefair-api.onrender.com",
+  "site": "https://jjoker2197-debug.github.io/is-this-price-fair/",
   "android": "https://github.com/jjoker2197-debug/is-this-price-fair/releases/latest/download/IsThisPriceFair.apk"
 }

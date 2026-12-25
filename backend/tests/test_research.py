@@ -110,3 +110,9 @@ def test_open_prices_for_loose_vegetables():
 def test_a_search_never_names_the_village():
     assert place_words("geo:village:IN|Punjab|Sangrur Tahsil|Andheri") == ("Punjab, India", "IN", "India")
     assert place_words("geo:country:US") == ("United States", "US", "United States")
+
+
+def test_app_is_only_told_a_search_is_possible_when_it_is():
+    client = TestClient(create_app(":memory:", demo=False, researcher=Researcher(key="")))
+    lines = client.post("/v1/check", json=body(["Atta 5 kg 285", "Tomato 1 kg 40", "Masala dosa 90"])).json()["lines"]
+    assert [ln["search"]["online"] for ln in lines] == [False, True, False]

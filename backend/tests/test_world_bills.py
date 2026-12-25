@@ -155,3 +155,8 @@ def test_theme_is_known_while_typing(client):
     assert theme("masala dosa") == "food"
     assert theme("CITY HOSPITAL", "x ray 400") == "health"
     assert theme("hello") is None
+
+
+def test_polite_message_asks_about_parts_only_for_repairs(client):
+    assert "brand" not in check(client, ["2 Masala Dosa 1800", "4 Butter Naan 200"])["negotiation_message"]
+    assert "brand" in check(client, ["Brake shoe rear 9500", "Chain sprocket kit 1450"], category="bike")["negotiation_message"]

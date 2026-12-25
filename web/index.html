@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Is This Price Fair?</title>
-  <meta name="description" content="Photograph a bill or quote. See every line in plain words and the usual price in your area.">
+  <meta name="description" content="Photograph any bill: restaurant, shop, garage, hospital, hotel, school. See the usual price of every line in your area.">
   <meta name="theme-color" content="#08080E">
   <!-- iPhone: "Add to Home Screen" opens this full screen, like an app. -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,18 +14,23 @@
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="icon" type="image/png" href="icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" as="image" href="media/any.webp">
   <link rel="stylesheet" href="app.css">
 </head>
 <body>
+  <div id="scene" aria-hidden="true"><canvas id="dust"></canvas></div>
   <header class="top">
     <button class="round" id="back" hidden aria-label="Back"><span class="i" style="--i:url(icons/arrow_back.svg)"></span></button>
     <div class="logo" id="logo"><span class="i" style="--i:url(icons/receipt_long.svg)"></span></div>
     <h1 data-t="app_name">Is This Price Fair?</h1>
-    <button class="pill" id="langBtn"><span class="i lime" style="--i:url(icons/translate.svg)"></span><span id="langName">English</span></button>
+    <button class="pill" id="langBtn"><span class="i" style="--i:url(icons/translate.svg)"></span><span id="langName">English</span></button>
   </header>
-  <main id="view" aria-live="polite"></main>
+  <main id="view"></main>
+  <div id="say" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
   <dialog id="sheet"></dialog>
   <noscript>This app needs JavaScript.</noscript>
+  <script src="themes.js"></script>
+  <script src="reader.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

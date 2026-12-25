@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Generated from design/graphics/svg/ic_verdict_fair.svg by tools/graphics/svg_to_vector.py. Edit the SVG, not this file. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="48" android:viewportHeight="48">
-    <path android:pathData="M2,24A22,22 0 1 0 46,24A22,22 0 1 0 2,24z" android:fillColor="#FFB6FF00" />
-    <path android:pathData="M14 24.5 l6.5 6.5 l13.5 -14" android:strokeColor="#FF08080E" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" />
-</vector>

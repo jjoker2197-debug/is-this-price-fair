@@ -19,6 +19,7 @@ import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
 import java.io.IOException
 
 /**
@@ -41,10 +42,12 @@ class BillReader(private val context: Context) {
         else -> false
     }
 
-    suspend fun read(uri: Uri, language: BillLanguage): List<String> {
+    /** The bill's rows. [started] is called when any download is over and the reading itself begins. */
+    suspend fun read(uri: Uri, language: BillLanguage, started: () -> Unit = {}): List<String> {
         val boxes = when (val engine = language.engine) {
             is OcrEngine.Tesseract -> {
                 tesseract.ensurePacks(engine.pack)
+                started()
                 val bitmap = loadBitmap(uri)
                 try { tesseract.read(bitmap, engine.pack) } finally { bitmap.recycle() }
             }
@@ -70,13 +73,21 @@ class BillReader(private val context: Context) {
         }
     }
 
-    /** Loads the photo for Tesseract: scaled to at most ~2400 px and turned upright using its EXIF data. */
-    private suspend fun loadBitmap(uri: Uri): Bitmap = withContext(Dispatchers.IO) {
+    /** A small JPEG of the photo, to show on screen while it is being read. */
+    suspend fun smallCopy(uri: Uri): ByteArray {
+        val bitmap = loadBitmap(uri, 700)
+        return withContext(Dispatchers.Default) {
+            ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.JPEG, 72, it); bitmap.recycle() }.toByteArray()
+        }
+    }
+
+    /** Loads a photo at up to twice [side] pixels, turned upright using its EXIF data. */
+    private suspend fun loadBitmap(uri: Uri, side: Int = MAX_SIDE): Bitmap = withContext(Dispatchers.IO) {
         val resolver = context.contentResolver
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
         var sample = 1
-        while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= MAX_SIDE) sample *= 2
+        while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= side) sample *= 2
         val opts = BitmapFactory.Options().apply { inSampleSize = sample }
         val bitmap = resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) }
             ?: throw IOException("Could not open photo")

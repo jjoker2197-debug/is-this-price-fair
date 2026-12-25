@@ -125,6 +125,10 @@ class Researcher:
     def web_search_on(self) -> bool:
         return bool(self.key)
 
+    def can_ask(self, item_name: str | None, per_kg: bool) -> bool:
+        """Whether any source could know this line. The app only says it is searching when this is true."""
+        return self.web_search_on or (per_kg and (item_name or "").lower() in OPEN_PRICES_TAGS)
+
     def _may_search(self) -> bool:
         with self._lock:
             if self._day != date.today():

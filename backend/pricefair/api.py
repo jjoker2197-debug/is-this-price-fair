@@ -171,6 +171,9 @@ def create_app(db_path: str | None = None, demo: bool | None = None, place_searc
         result = check_bill(conn, catalogue, explainer, req)
         keeper.save(store.points_of_check(conn, result["check_id"]))  # only when sharing is on
         result["web_search"] = research.web_search_on
+        for ln in result["lines"]:
+            if ln.get("search"):
+                ln["search"]["online"] = research.can_ask(ln["search"]["item"], ln["search"]["per_kg"])
         return result
 
     @app.post("/v1/check")
@@ -198,7 +201,7 @@ def create_app(db_path: str | None = None, demo: bool | None = None, place_searc
         if not req.region_id.startswith("geo:"):
             return first
         place, country, country_name = place_words(body.region_id)
-        lines = [ln for ln in first["lines"] if ln.get("search") and not ln.get("searched")]
+        lines = [ln for ln in first["lines"] if (ln.get("search") or {}).get("online") and not ln.get("searched")]
         # Lines with no answer first, then rough ones, then estimates; the dearest first within each.
         order = {"rough": 1, "estimate": 2}
         lines.sort(key=lambda ln: (order.get((ln["basis"] or {}).get("kind"), 0), -ln["line_total_minor"]))

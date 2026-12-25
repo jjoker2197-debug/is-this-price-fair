@@ -91,13 +91,3 @@ object BillLanguages {
         return all.firstOrNull { it.code == base }
     }
 }
-
-/** Languages the app's own screens are translated into (see backend/data/i18n). */
-object AppLanguages {
-    val all: List<Pair<String, String>> = listOf(
-        "en" to "English", "hi" to "हिन्दी", "bn" to "বাংলা", "mr" to "मराठी", "ta" to "தமிழ்",
-        "te" to "తెలుగు", "gu" to "ગુજરાતી", "kn" to "ಕನ್ನಡ", "ml" to "മലയാളം", "pa" to "ਪੰਜਾਬੀ",
-        "ur" to "اردو", "ar" to "العربية", "sw" to "Kiswahili", "id" to "Bahasa Indonesia",
-        "es" to "Español", "pt" to "Português", "fr" to "Français",
-    )
-}
