@@ -44,7 +44,9 @@ class AppTest {
             Thread.sleep(3000)
             picture("2-home")
             ask(scenario, "document.querySelector('[data-k=food]').click()")
-            Thread.sleep(5000)
+            // The video plays inside the app, or the app has noticed that this (virtual) phone is too slow for it.
+            waitFor(scenario, "Lite.on || !!document.querySelector('#scene video.on')", "true")
+            Thread.sleep(3000)
             picture("3-food")
             ask(scenario, "document.querySelector('.kinds').scrollIntoView()")
             Thread.sleep(2500)

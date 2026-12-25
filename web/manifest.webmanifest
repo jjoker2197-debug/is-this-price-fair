@@ -1,7 +1,7 @@
 {
   "name": "Is This Price Fair?",
   "short_name": "Price Fair?",
-  "description": "Photograph a bill or quote. See every line in plain words and the usual price in your area.",
+  "description": "Photograph any bill: restaurant, shop, garage, hospital, hotel, school. See the usual price of every line in your area.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
