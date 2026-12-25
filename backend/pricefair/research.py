@@ -117,7 +117,7 @@ class Researcher:
         self.key = key if key is not None else os.environ.get("TAVILY_API_KEY", "").strip()
         # The free plan has 1,000 searches a month: 32 a day never runs out before the month does.
         self.daily_limit = daily_limit if daily_limit is not None else int(os.environ.get("TAVILY_DAILY_LIMIT", "32"))
-        self.http = client or httpx.Client(timeout=12, headers={"User-Agent": "IsThisPriceFair/1.0"})
+        self.http = client or httpx.Client(timeout=12, headers={"User-Agent": "price-check-app/1.0"})
         self._lock = threading.Lock()
         self._day, self._used = date.today(), 0
 
@@ -174,7 +174,7 @@ class Researcher:
                         and (i.get("location") or {}).get("osm_address_country_code") == country)
         if len(prices) < 5:
             return True, None
-        link = {"source": f"Open Prices ({len(prices)} shops)", "price": round(statistics.median(prices), 2),
+        link = {"source": f"Open Prices ({len(prices)} prices)", "price": round(statistics.median(prices), 2),
                 "url": f"https://prices.openfoodfacts.org/categories/{tag}"}
         return True, _range(prices, [link])
 

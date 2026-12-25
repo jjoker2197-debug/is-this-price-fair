@@ -14,6 +14,16 @@ const THEMES = {
 };
 const THEME_IDS = Object.keys(THEMES);
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
+/* Light mode for slow phones: photos only, no blur, no moving particles. It turns itself on when the phone cannot keep up. */
+const Lite = {
+  get on() { return document.body.classList.contains("lite"); },
+  start() {
+    document.body.classList.add("lite");
+    try { localStorage.setItem("pf_lite", String(Date.now())); } catch { /* decided again next time */ }
+    document.querySelectorAll("#scene video").forEach((v) => { v.pause(); v.remove(); });
+  },
+};
+try { if (Date.now() - (+localStorage.getItem("pf_lite") || 0) < 30 * 864e5) document.body.classList.add("lite"); } catch { /* full look */ }
 
 const Scene = (() => {
   const root = document.getElementById("scene");
@@ -22,7 +32,7 @@ const Scene = (() => {
   function saveData() { const c = navigator.connection; return !!c && (c.saveData || /2g/.test(c.effectiveType || "")); }
 
   async function addVideo(id, into) {
-    if (calm.matches || saveData()) return;
+    if (calm.matches || Lite.on || saveData()) return;
     const v = document.createElement("video");
     v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
     v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.tabIndex = -1;
@@ -76,7 +86,7 @@ const Dust = (() => {
     glint: [30, 0, -7, 2.6, 6], pulse: [18, 0, -20, 8, 8], bit: [26, 0, -34, 3, 0], snow: [34, 6, 28, 2.6, 16],
     dust: [28, 5, -9, 2, 14], confetti: [34, 4, 52, 6, 34],
   };
-  let kind = "dust", rgb = [255, 255, 255], bits = [], w = 0, h = 0, last = 0, on = false;
+  let kind = "dust", rgb = [255, 255, 255], bits = [], w = 0, h = 0, last = 0, on = false, slow = 0, seen = 0;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const make = (anywhere) => {
     const [, vx, vy, size] = KIND[kind];
@@ -107,7 +117,11 @@ const Dust = (() => {
     if (!on) return;
     requestAnimationFrame(frame);
     if (now - last < 32 || document.hidden) return; // about 30 pictures a second is plenty and saves battery
-    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    const gap = now - last, dt = Math.min(.1, gap / 1000); last = now;
+    if (gap < 2000 && ++seen > 45) { // after the busy first second and a half: is the phone keeping up?
+      slow += gap > 85 ? 1 : -.5; if (slow < 0) slow = 0;
+      if (slow > 25) { on = false; x.clearRect(0, 0, w, innerHeight); Lite.start(); return; }
+    }
     x.clearRect(0, 0, w, innerHeight);
     const wob = KIND[kind][4];
     bits.forEach((p, i) => {
@@ -118,7 +132,7 @@ const Dust = (() => {
   }
   addEventListener("resize", size);
   return { set(k, colour) {
-    if (calm.matches) return;
+    if (calm.matches || Lite.on) return;
     if (!w) size();
     kind = k; rgb = colour; bits = Array.from({ length: KIND[k][0] }, () => make(true));
     if (!on) { on = true; requestAnimationFrame(frame); }

@@ -199,8 +199,12 @@ function placeSheet() {
 const SCREENS = { welcome, home: homeView, review, working, result, failed };
 let leave = null; // stops the timers of the screen being left
 
-function go(next) { screen = next; render(); scrollTo(0, 0); }
+function go(next) { // content slides in on a new screen, not when the same screen is drawn again
+  view.classList.remove("enter"); screen = next; render(); scrollTo(0, 0);
+  void view.offsetWidth; view.classList.add("enter");
+}
 function render() {
+  view.classList.remove("enter");
   if (leave) { leave(); leave = null; }
   const start = screen.name === "home" || screen.name === "welcome";
   document.body.dataset.screen = screen.name;
@@ -234,6 +238,7 @@ function photoButtons() {
 }
 
 function homeView() {
+  view.classList.remove("enter");
   Scene.set(S.theme || "any");
   const hist = store.get("history", []).filter((h) => h.result && h.rows);
   const billName = BILL_LANGS.find((l) => l[0] === S.billLang)?.[1] || "English";
@@ -306,6 +311,7 @@ function review(s) {
   Scene.set(S.theme || s.theme || "any");
   view.innerHTML = `${s.thumb ? `<img class="shot" src="${esc(s.thumb)}" alt="">` : ""}
     <div class="sec">${esc(t(s.typed ? "type_it" : "review_title"))}</div>
+    ${s.hint ? `<p class="note" role="alert">${icon("help")}<span>${esc(s.hint)}</span></p>` : ""}
     <section class="card" id="rowsCard"></section>
     <button class="btn" id="go">${icon("check")}${esc(t("check_lines"))}</button>
     <button class="btn ghost" id="over">${esc(t("start_over"))}</button>`;
@@ -507,7 +513,7 @@ async function check(rows, { answers = {}, theme = S.theme, thumb = "" } = {}) {
   catch (e) { if (screen === wait) go({ name: "failed", problem: e.server ? "server" : "network", detail: e.message, rows, thumb }); return; }
   await new Promise((ok) => setTimeout(ok, Math.max(0, 900 - (Date.now() - began)))); // long enough to see what is happening
   if (screen !== wait) return; // the person went back
-  if (!res.lines.length) return go({ name: "failed", problem: "no_text", rows: [] });
+  if (!res.lines.length) return go({ name: "review", rows, thumb, typed: true, hint: t("err_no_price") });
   if (theme) res.theme = theme;
   const s = { name: "result", res, rows, answers, theme, checkId: res.check_id };
   // Lines without a collected price are looked up on the internet, and the verdict is updated when the answer comes.

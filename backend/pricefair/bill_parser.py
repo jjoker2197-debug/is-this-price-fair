@@ -83,7 +83,11 @@ CONSUMABLE_WORDS = (
     "雜項", "耗材", "雑費", "소모품", "vifaa vidogo",
 )
 
-_ROOMS = re.compile(r"(\d)\s*(bhk|rk)\b", re.IGNORECASE)
+_ROOMS = re.compile(r"(\d)\s*(bhk|rk|inch)(?:es)?\b", re.IGNORECASE)  # part of the name: "2 BHK", "55 inch"
+# A model, size or class number, and a tyre size: "iPhone 15", "class 10", "100/90-17". Never a quantity.
+_MODEL = re.compile(r"\b(?:iphone|(?:redmi|galaxy|infinix)\s+note|galaxy|pixel|redmi|realme|oneplus|nord|poco|moto|vivo|oppo|"
+                    r"playstation|ps|xbox|windows|class|grade|standard|std|size|type)\s+\d{1,3}[a-z+]?(?=\s.*\d)"
+                    r"|\b\d{2,3}/\d{2}\s*-?\s*r?\d{2}\b(?=\s.*\d)", re.IGNORECASE)
 _SERIAL = re.compile(r"^\s*\d{1,3}\s*[.)\-:]\s*|^\s*\d{1,3}\s+(?=[^\d\s])")
 _PERCENT = re.compile(r"\d+(?:[.,]\d+)?\s*%")
 _AMOUNT_TOKEN = re.compile(r"(?<![\w.,\-/])\d[\d,.\u00a0]*(?![\w])")
@@ -281,12 +285,12 @@ def parse_rows(rows: list[str], decimal_sep: str = ".") -> ParsedBill:
         original = row.strip()
         if not original:
             continue
-        raw = _ROOMS.sub(r"\1BHK", to_ascii_digits(original))
+        raw = _ROOMS.sub(lambda m: m.group(1) + (m.group(2).upper() if len(m.group(2)) < 4 else "inch"), to_ascii_digits(original))
         if is_not_item(raw):
             bill.skipped_rows.append(original)
             continue
         lead = None if numbered or _strip_serial(raw) == raw else _LEAD.match(raw)
-        body = _PERCENT.sub(" ", _strip_serial(raw))
+        body = _MODEL.sub(" ", _PERCENT.sub(" ", _strip_serial(raw)))
         size, span, count = read_size(body), read_span(body), _COUNT.search(body)
         amounts = amounts_in_text(_SPAN.sub(" ", _SIZE.sub(" ", _COUNT.sub(" ", body))), decimal_sep)
         if not amounts:  # the only number carries a unit ("Taxi 300 km"): better a doubtful price than none

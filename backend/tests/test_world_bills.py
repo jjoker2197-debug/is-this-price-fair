@@ -122,8 +122,21 @@ def test_numbers_in_front_count_lines_or_plates():
     assert [ln.qty for ln in plates.lines] == [2, 1]
 
 
-def test_a_number_in_the_name_is_not_a_quantity():
-    assert parse_rows(["iPhone 15 Black 61000"]).lines[0].qty == 1
+@pytest.mark.parametrize("row", ["iPhone 15 Black 61000", "iPhone 15 61000", "Redmi Note 13 12000", "Class 10 fees 5000",
+                                 "Shirt size 42 999", "Tyre 100/90-17 2400", "TV 55 inch 45000"])
+def test_a_number_in_the_name_is_not_a_quantity(row):
+    line = parse_rows([row]).lines[0]
+    assert line.qty == 1 and line.unit_price_minor == int(row.split()[-1]) * 100
+
+
+def test_screen_size_decides_the_television(client):
+    small, big = check(client, ["Samsung TV 32 inch 14000", "Samsung TV 55 inch 60000"])["lines"]
+    assert "32" in small["plain_name"] and "55" in big["plain_name"]
+
+
+def test_a_bill_far_below_the_usual_price_is_called_cheap_not_fair(client):
+    assert check(client, ["iPhone 15 128GB 4000", "Phone cover 300"])["verdict"] == "too_cheap"
+    assert check(client, ["iPhone 15 128GB 61000", "Phone cover 20"])["verdict"] == "fair"
 
 
 def test_unlisted_dish_gets_a_rough_answer_that_never_accuses(client):

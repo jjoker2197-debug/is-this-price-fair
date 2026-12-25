@@ -70,6 +70,7 @@ def normalise(text: str) -> str:
     t = norm(text)
     t = "".join(ch if (is_word_char(ch) or ch.isspace()) else " " for ch in t)
     t = re.sub(r"\b(\d)\s*(?:bhk|rk)\b", r"\1bhk", t)  # "2 BHK": the number is the thing's name, not a count
+    t = re.sub(r"\b(\d{1,3})\s*inch(?:es)?\b", r"\1inch", t)  # a 55 inch TV is not a 32 inch TV
     return re.sub(r"\s+", " ", t).strip()
 
 

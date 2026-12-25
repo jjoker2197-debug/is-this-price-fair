@@ -485,6 +485,11 @@ def check_bill(conn: sqlite3.Connection, catalogue: Catalogue, explainer: Explai
     if not firm:  # only rough guides: they decide the bill's verdict because nothing better is known
         excess_total = rough_excess
     verdict = engine.bill_verdict(excess_total, bill_total) if priced_any else "unknown"
+    if verdict == "fair":  # when most of what was bought should have cost far more, the bill is "unusually cheap", not fair
+        usual = {v: sum(e["fair"]["typical"] * e["qty"] for e in out_lines if e["fair"] and (v is None or e["verdict"] == v))
+                 for v in (None, "too_cheap")}
+        if usual["too_cheap"] > 0.5 * usual[None]:
+            verdict = "too_cheap"
     flag_money = sum(f["amount_minor"] for f in flags if f["type"] == "duplicate_line")
     flag_money += max(0, next((f["amount_minor"] for f in flags if f["type"] == "total_mismatch"), 0))
     overpay = excess_total + flag_money
