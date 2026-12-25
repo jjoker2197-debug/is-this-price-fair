@@ -25,11 +25,12 @@ owner: they sign in and type any codes themselves. No passwords or keys are stor
 ## What the app does today (v1.0.0)
 - Any kind of bill: 25 kinds (restaurant, groceries, bike, car, fuel, travel, hotel, hospital, phone, appliances, home
   repair, building, utilities, clothes, beauty, jewellery, furniture, school, events, fun, pets, farm, courier, office,
-  rent), about 1,090 items. The whole app takes the look of the bill: photo, video, colour, particles.
+  rent), about 1,180 items. The whole app takes the look of the bill: photo, video, colour, particles.
 - 17 app languages. Photos read in about 55 languages, on the phone. Web and Android share the same screens (`web/`).
 - Any place in the world (OpenStreetMap search via the server). Location only on tap, rounded to about 1 km.
 - Every line says what its range rests on: real, live, shared here, estimate, rough guide (README, section 0).
-  **The guide prices in `world_guide.txt` were written from general knowledge, not collected.** They are a starting point.
+  **The guide prices in `world_guide.txt` were written from general knowledge, not collected.** They are a starting point. The same is true of
+  the item names in `world_names.txt` (67 everyday items in 25 languages): a native speaker should look them over.
 - A line nothing fits shows "Compare online" with a ready-made search, and is researched if the key below is set.
 - Unclear lines ("Battery 5500": bike or car?) ask "Which one?" with one tap.
 
@@ -53,7 +54,7 @@ owner: they sign in and type any codes themselves. No passwords or keys are stor
 git clone https://github.com/jjoker2197-debug/is-this-price-fair
 cd is-this-price-fair/backend
 python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
-.venv/Scripts/python -m pytest -q            # about 215 tests
+.venv/Scripts/python -m pytest -q            # about 235 tests
 .venv/Scripts/python -m uvicorn pricefair.api:app --port 8000
 ```
 - Screens: serve `web/` from any web server; `web/config.json` says where the price server is.

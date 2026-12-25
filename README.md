@@ -30,7 +30,7 @@ tools/     Generators for Android strings, web translations, web icons and graph
     in `backend/data/real_prices.csv` (one row per source, with its link and the date it was checked).
   - *Live*: found on the internet for this bill (`backend/pricefair/research.py`), with links. Loose fruit and
     vegetables come from Open Prices (no key needed, mostly Europe). Everything else needs a free key, see below.
-  - *Estimate*: a guide price. `backend/data/world_guide.txt` holds about 860 items in 25 kinds of bill, as usual
+  - *Estimate*: a guide price. `backend/data/world_guide.txt` holds about 960 items in 25 kinds of bill, as usual
     ranges in India. They were written from general knowledge, not collected from shops, so they are only ever shown as
     estimates. For other countries they are converted with today's exchange rate and the World Bank price level
     (`price_levels.csv`, indicator PA.NUS.PRVT.PP, CC BY 4.0), item by item: a phone costs about the same everywhere,
@@ -118,7 +118,7 @@ There are three separate language features:
 |---|---|---|
 | App screens and server replies (summary, questions, polite message) | 17: English, Hindi, Bengali, Marathi, Tamil, Telugu, Gujarati, Kannada, Malayalam, Punjabi, Urdu, Arabic, Swahili, Indonesian, Spanish, Portuguese, French | `backend/data/i18n/<code>.json` |
 | Reading a bill photo | About 55 languages, any script: ML Kit for Latin, Devanagari, Chinese, Japanese, Korean; Tesseract for Bengali, Tamil, Arabic, Thai, Cyrillic and the rest (pack downloaded once, a few MB) | `web/reader.js`, `android/.../ocr/BillLanguages.kt` |
-| Understanding bill words (total, tax, labour, discount...) | About 40 languages, plus local names for common items in 16 | `backend/pricefair/bill_parser.py`, `backend/data/synonyms.csv` |
+| Understanding bill words (total, tax, labour, discount...) | About 40 languages, plus names of everyday items in 25 (`world_names.txt`) | `backend/pricefair/bill_parser.py`, `backend/data/synonyms.csv` |
 
 Any other language falls back to English, so nothing breaks.
 
