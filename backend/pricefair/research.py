@@ -32,6 +32,12 @@ log = logging.getLogger(__name__)
 MAX_LINES = 8          # lines looked up per bill
 PLAUSIBLE = 8.0        # a found price more than 8 times off the known or charged price is about something else
 MIN_SITES = 2
+# Posts there are copied, undated or adverts, so they do not count as a website that agrees.
+SOCIAL = ("instagram.com", "facebook.com", "tiktok.com", "pinterest.com", "youtube.com", "x.com", "twitter.com", "threads.net")
+# Products sold as numbered models: an iPhone 15 must not get the price of an iPhone 16 or an iPhone 15 Pro.
+_MODEL = re.compile(r"\b(iphone|ipad|note|galaxy|pixel|redmi|realme|oneplus|nord|poco|moto|vivo|oppo|playstation|ps|xbox|windows)"
+                    r"\s?((?:[a-z]{1,2}\s?)?\d{1,3}(?:[a-z]\b|\+)?)(?!\d)((?:\s(?:pro|max|plus|ultra|mini|fe|lite|air|slim)\b)*)",
+                    re.IGNORECASE)
 
 # How prices are written: symbols and words per currency. Shared signs ("$") count for the bill's own currency only.
 SIGNS: dict[str, tuple[str, ...]] = {
@@ -67,31 +73,63 @@ def _price_pattern(currency: str) -> re.Pattern[str]:
                       rf"|(?<![\w.,$]){_NUMBER}(?:\s?({times}))?\s?(?:{alt})(?![\w])", re.IGNORECASE)
 
 
-def prices_in(text: str, currency: str, decimal_sep: str = ".") -> list[float]:
-    """Every price written in this currency in a piece of web text."""
+def _priced(text: str, currency: str, decimal_sep: str) -> list[tuple[int, float]]:
+    """(where it stands, price) for every price written in this currency."""
     out = []
     for m in _price_pattern(currency).finditer(text):
         number, times = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
         value = parse_amount(number.replace(" ", "\u00a0"), decimal_sep)
         if value is not None and value > 0:
-            out.append(float(value * Decimal(str(_TIMES.get((times or "").lower(), 1)))))
+            out.append((m.start(), float(value * Decimal(str(_TIMES.get((times or "").lower(), 1))))))
     return out
 
 
-def range_from(pages: list[dict], currency: str, near: float, decimal_sep: str = ".") -> dict | None:
+def prices_in(text: str, currency: str, decimal_sep: str = ".") -> list[float]:
+    """Every price written in this currency in a piece of web text."""
+    return [price for _, price in _priced(text, currency, decimal_sep)]
+
+
+def _models(text: str) -> list[tuple[int, str, str]]:
+    """(where it stands, series, exact model) for every numbered model named: "iPhone 15 Pro" -> iphone, "15pro"."""
+    return [(m.start(), m.group(1).lower(), re.sub(r"\s", "", (m.group(2) + m.group(3)).lower())) for m in _MODEL.finditer(text)]
+
+
+def _about(item: str, title: str, content: str, currency: str, decimal_sep: str) -> list[float]:
+    """The page's prices, and for a numbered model only the ones written next to that exact model."""
+    text = f"{title}\n{content}"
+    wanted = _models(item)
+    if not wanted:
+        return prices_in(text, currency, decimal_sep)
+    _, series, model = wanted[0]
+    named = [(at, m) for at, kind, m in _models(text) if kind == series]
+    title_only = {m for _, kind, m in _models(title) if kind == series} == {model}
+    out = []
+    for at, price in _priced(text, currency, decimal_sep):
+        before = [m for where, m in named if at - 300 <= where < at]
+        after = [m for where, m in named if at < where <= at + 50]
+        if (before[-1] == model) if before else (after[0] == model) if after else title_only:
+            out.append(price)
+    return out
+
+
+def range_from(pages: list[dict], currency: str, near: float, decimal_sep: str = ".", item: str = "") -> dict | None:
     """A price range from search results [{title, url, content}], or None when too few websites agree.
 
     Each website counts once, by its middle plausible price, so one long price list cannot outvote the others.
+    Most pages give a span ("$35 to $125"), so the range also reaches the usual low and high ends the websites name.
     """
     by_site: dict[str, dict] = {}
+    ends: dict[str, tuple[float, float]] = {}
     for page in pages:
         url = str(page.get("url") or "")
         site = urlsplit(url).netloc.removeprefix("www.")
-        if not url.startswith("https://") or not site or site in by_site:
+        if not url.startswith("https://") or not site or site in by_site or f".{site}".endswith(tuple(f".{d}" for d in SOCIAL)):
             continue
-        found = [p for p in prices_in(f"{page.get('title', '')}\n{page.get('content', '')}", currency, decimal_sep)
-                 if near / PLAUSIBLE <= p <= near * PLAUSIBLE]
+        found = sorted(p for p in _about(item, str(page.get("title") or ""), str(page.get("content") or ""), currency, decimal_sep)
+                       if near / PLAUSIBLE <= p <= near * PLAUSIBLE)
         if found:
+            cut = (len(found) - 1) // 4  # leave out a long list's odd ends
+            ends[site] = found[cut], found[-1 - cut]
             by_site[site] = {"source": site, "url": url, "price": round(statistics.median(found), 2)}
     if len(by_site) < MIN_SITES:
         return None
@@ -100,7 +138,11 @@ def range_from(pages: list[dict], currency: str, near: float, decimal_sep: str =
     if len(kept) < MIN_SITES:
         return None
     prices = sorted(s["price"] for s in kept)
-    return _range(prices, sorted(kept, key=lambda s: abs(math.log(s["price"] / middle))))
+    result = _range(prices, sorted(kept, key=lambda s: abs(math.log(s["price"] / middle))))
+    lows, highs = zip(*(ends[s["source"]] for s in kept))
+    result["low"] = min(result["low"], max(statistics.median(lows), middle / 3))
+    result["high"] = max(result["high"], min(statistics.median(highs), middle * 3))
+    return result
 
 
 def _range(prices: list[float], sources: list[dict]) -> dict:
@@ -152,7 +194,7 @@ class Researcher:
             ok, pages = self._tavily(f"{text} price in {place}" + (f", {country_name}" if country_name not in place else "")
                                      + f" {currency} {date.today().year}", country_name)
             asked = asked or ok
-            found = range_from(pages, currency, near, decimal_sep)
+            found = range_from(pages, currency, near, decimal_sep, text)
             if found:
                 return True, found
         return asked, None
@@ -179,7 +221,8 @@ class Researcher:
         return True, _range(prices, [link])
 
     def _tavily(self, query: str, country_name: str) -> tuple[bool, list[dict]]:
-        body = {"query": query[:380], "search_depth": "basic", "max_results": 10, "topic": "general"}
+        body = {"query": query[:380], "search_depth": "basic", "max_results": 10, "topic": "general",
+                "exclude_domains": list(SOCIAL)}
         if country_name:
             body["country"] = country_name.lower()
         head = {"Authorization": f"Bearer {self.key}"}

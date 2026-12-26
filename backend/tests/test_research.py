@@ -50,6 +50,31 @@ def test_prices_about_something_else_are_ignored():
     assert range_from(odd, "INR", 900) is None
 
 
+def test_another_model_number_is_another_product():
+    pages = [
+        {"title": "iPhone prices in India", "url": "https://a.example/", "content": "iPhone 16: ₹69,900. iPhone 15: ₹54,900. iPhone 15 Pro ₹99,900"},
+        {"title": "iPhone 15 price", "url": "https://b.example/", "content": "Now only ₹52,000 at this shop"},
+        {"title": "iPhone 16 vs iPhone 17", "url": "https://c.example/", "content": "From ₹79,900 to ₹82,900"},
+    ]
+    found = range_from(pages, "INR", 72000, item="iPhone 15 128GB")
+    assert sorted(s["price"] for s in found["sources"]) == [52000, 54900]
+    assert range_from(pages, "INR", 72000, item="iPhone 14") is None  # nobody names it: better the estimate
+
+
+def test_the_range_reaches_the_ends_that_pages_name():
+    pages = [{"url": f"https://{n}.example/", "content": f"Oil change: $35 to $75 for normal oil, $65 to ${top} for full synthetic"}
+             for n, top in (("a", 125), ("b", 110), ("c", 130))]
+    found = range_from(pages, "USD", 60)
+    assert found["low"] <= 40 and found["high"] >= 110 and 60 <= found["typical"] <= 75
+
+
+def test_social_posts_do_not_count_as_websites():
+    pages = [{"url": "https://www.instagram.com/popular/x", "content": "₹900"}, {"url": "https://m.facebook.com/x", "content": "₹900"}, PAGES[2]]
+    assert range_from(pages, "INR", 900) is None
+    shop = {"url": "https://www.fedex.com/x", "content": "₹950"}  # ends in "x.com" but is not X
+    assert range_from([shop, PAGES[2]], "INR", 900) is not None
+
+
 def body(rows, **more):
     return {"rows": rows, "region_id": "geo:city:IN|Goa|Panaji", "currency": "INR", **more}
 
