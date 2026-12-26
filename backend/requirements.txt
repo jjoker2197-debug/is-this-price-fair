@@ -2,4 +2,5 @@ fastapi>=0.115
 uvicorn>=0.32
 httpx>=0.27
 pytest>=8
+redis>=5               # only used when REDIS_URL is set (remembers prices found online while the server sleeps)
 psycopg[binary]>=3.2  # only used when DATABASE_URL is set (keeps shared prices across restarts)

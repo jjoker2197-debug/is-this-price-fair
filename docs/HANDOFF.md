@@ -36,9 +36,10 @@ owner: they sign in and type any codes themselves. No passwords or keys are stor
 
 ## Still to do (most useful first)
 1. **Live research is on since 2026-12-26** (`TAVILY_API_KEY` in Render, free plan: 1,000 searches a month, one per bill
-   line). The daily limit and the remembered answers live on the server, so both start again when the free server sleeps:
-   with many users the month's searches can run out early, and lines then fall back to estimates. Keeping both in the
-   `DATABASE_URL` database would fix that. Watch the use at https://app.tavily.com.
+   line). Found prices and the search count are kept in `pricefair-memory`, a free Render Key Value store made by
+   `render.yaml` (`backend/pricefair/memory.py`), so a sleeping server does not search again. Render may empty it at any
+   time; it then fills again. Never remove `plan: free` there: the default is a paid size. `/health` shows
+   `found_prices_kept` and `searches_this_month`; real use is at https://app.tavily.com.
 2. **Let Android updates install over the old app.** Every release needs the same signing key. On the owner's computer
    (Java needed), and keep the file and password safe, they can never be replaced:
    `keytool -genkeypair -v -keystore pricefair.jks -alias pricefair -keyalg RSA -keysize 2048 -validity 10000`
@@ -56,7 +57,7 @@ owner: they sign in and type any codes themselves. No passwords or keys are stor
 git clone https://github.com/jjoker2197-debug/is-this-price-fair
 cd is-this-price-fair/backend
 python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
-.venv/Scripts/python -m pytest -q            # about 250 tests
+.venv/Scripts/python -m pytest -q            # about 255 tests
 .venv/Scripts/python -m uvicorn pricefair.api:app --port 8000
 ```
 - Screens: serve `web/` from any web server; `web/config.json` says where the price server is.

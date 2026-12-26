@@ -18,6 +18,7 @@ from .guide import keep_fx_fresh, load_guide
 from .i18n import Translations
 from .places import CURRENCY, PlaceSearch, PlaceSearchUnavailable, ensure_area, make_id, place_words
 from .persist import Persist
+from .memory import Memory
 from .research import MAX_LINES, Researcher
 from .seed import seed_all
 from .taxonomy import Catalogue, subcategory_hints
@@ -63,7 +64,8 @@ class OutcomeIn(BaseModel):
 
 
 def create_app(db_path: str | None = None, demo: bool | None = None, place_search: PlaceSearch | None = None,
-               persist: Persist | None = None, researcher: Researcher | None = None) -> FastAPI:
+               persist: Persist | None = None, researcher: Researcher | None = None,
+               memory: Memory | None = None) -> FastAPI:
     db_path = db_path or os.environ.get("PRICEFAIR_DB", str(Path(__file__).resolve().parent.parent / "pricefair.db"))
     demo = demo if demo is not None else os.environ.get("PRICEFAIR_SEED_DEMO", "1") == "1"
 
@@ -80,7 +82,9 @@ def create_app(db_path: str | None = None, demo: bool | None = None, place_searc
     keeper = persist or Persist(os.environ.get("DATABASE_URL"))
     reloaded = keeper.load_into(conn)  # prices people shared before the last restart
 
-    research = researcher or Researcher()
+    memory = memory or Memory(os.environ.get("REDIS_URL"))
+    remembered = memory.load_into(conn)  # prices found online before the server went to sleep
+    research = researcher or Researcher(memory=memory)
 
     def new_rates(rates: dict[str, float]) -> None:
         with lock:
@@ -104,7 +108,8 @@ def create_app(db_path: str | None = None, demo: bool | None = None, place_searc
     def health() -> dict:
         return {"ok": True, "demo_data": demo, "real_prices": seeded["published"] > 0,
                 "countries_estimated": seeded["price_levels"], "shared_prices_kept": keeper.on,
-                "shared_prices": reloaded, "items": len(catalogue.items), "web_search": research.web_search_on}
+                "shared_prices": reloaded, "items": len(catalogue.items), "web_search": research.web_search_on,
+                "found_prices_kept": memory.on, "found_prices_reloaded": remembered, "searches_this_month": research.used_this_month}
 
     @app.get("/v1/languages")
     def languages() -> list[dict]:
@@ -211,14 +216,15 @@ def create_app(db_path: str | None = None, demo: bool | None = None, place_searc
                  "paid": ln["search"]["paid_minor"] / 100, "item_name": ln["search"]["item"], "per_kg": ln["search"]["per_kg"], "decimal_sep": body.decimal_sep}
                 for ln in lines]
         answers = research.look_up_many(jobs) if jobs else []  # outside the lock: other people's checks go on
-        found = 0
+        found, kept = 0, []
         with lock:
             for ln, (asked, price) in zip(lines, answers):
                 if asked:
-                    store.save_live(conn, ln["search"]["key"], country, body.currency, price)
+                    kept.append(store.save_live(conn, ln["search"]["key"], country, body.currency, price))
                     found += price is not None
             conn.commit()
             result = run_check(req) if found else first
+        memory.save(kept)
         result["researched"] = {"asked": sum(1 for a, _ in answers if a), "found": found}
         return result
 

@@ -18,6 +18,7 @@ import os
 import re
 import statistics
 import threading
+from calendar import monthrange
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from decimal import Decimal
@@ -26,12 +27,14 @@ from urllib.parse import urlsplit
 import httpx
 
 from .amounts import parse_amount
+from .memory import Memory
 
 log = logging.getLogger(__name__)
 
 MAX_LINES = 8          # lines looked up per bill
 PLAUSIBLE = 8.0        # a found price more than 8 times off both the known and the charged price is about something else
 MIN_SITES = 2
+MONTHLY_SEARCHES = 950  # of the free plan's 1,000: a few are kept back for searches the count missed
 # Posts there are copied, undated or adverts, so they do not count as a website that agrees.
 SOCIAL = ("instagram.com", "facebook.com", "tiktok.com", "pinterest.com", "youtube.com", "x.com", "twitter.com", "threads.net")
 # Products sold as numbered models: an iPhone 15 must not get the price of an iPhone 16 or an iPhone 15 Pro.
@@ -158,13 +161,16 @@ def _range(prices: list[float], sources: list[dict]) -> dict:
 
 
 class Researcher:
-    def __init__(self, key: str | None = None, daily_limit: int | None = None, client: httpx.Client | None = None):
+    def __init__(self, key: str | None = None, daily_limit: int | None = None, client: httpx.Client | None = None,
+                 memory: Memory | None = None):
         self.key = key if key is not None else os.environ.get("TAVILY_API_KEY", "").strip()
-        # The free plan has 1,000 searches a month: 32 a day never runs out before the month does.
-        self.daily_limit = daily_limit if daily_limit is not None else int(os.environ.get("TAVILY_DAILY_LIMIT", "32"))
+        fixed = os.environ.get("TAVILY_DAILY_LIMIT")
+        self.daily_limit = daily_limit if daily_limit is not None else int(fixed) if fixed else None
+        self.memory = memory or Memory()
         self.http = client or httpx.Client(timeout=12, headers={"User-Agent": "price-check-app/1.0"})
         self._lock = threading.Lock()
-        self._day, self._used = date.today(), 0
+        self._day = date.today()
+        self._used_month, self._used = self.memory.searches(self._day)
 
     @property
     def web_search_on(self) -> bool:
@@ -174,14 +180,36 @@ class Researcher:
         """Whether any source could know this line. The app only says it is searching when this is true."""
         return self.web_search_on or (per_kg and (item_name or "").lower() in OPEN_PRICES_TAGS)
 
+    def _limit(self) -> int:
+        """How many searches may be used today.
+
+        The free plan has 1,000 a month. 32 a day never runs out. When the count is remembered, a busy day may use three
+        times its even share of what is left, so the month still never runs out.
+        """
+        if self.daily_limit is not None:
+            return self.daily_limit
+        if not self.memory.on:
+            return 32
+        left_at_dawn = max(0, MONTHLY_SEARCHES - (self._used_month - self._used))
+        days_left = monthrange(self._day.year, self._day.month)[1] - self._day.day + 1
+        return min(left_at_dawn, math.ceil(3 * left_at_dawn / days_left))
+
     def _may_search(self) -> bool:
         with self._lock:
-            if self._day != date.today():
-                self._day, self._used = date.today(), 0
-            if not self.key or self._used >= self.daily_limit:
+            today = date.today()
+            if self._day != today:
+                self._used_month = self._used_month if self._day.month == today.month else 0
+                self._day, self._used = today, 0
+            if not self.key or self._used >= self._limit():
                 return False
             self._used += 1
-            return True
+            self._used_month += 1
+        self.memory.count_search(today)
+        return True
+
+    @property
+    def used_this_month(self) -> int:
+        return self._used_month
 
     def look_up(self, text: str, place: str, country_code: str, country_name: str, currency: str, near: float,
                 item_name: str | None = None, per_kg: bool = False, decimal_sep: str = ".",

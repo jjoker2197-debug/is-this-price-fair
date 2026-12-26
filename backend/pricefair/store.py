@@ -320,11 +320,18 @@ def set_scales(conn, scales: dict[str, float]) -> None:
     conn.executemany("INSERT OR REPLACE INTO item_scale (item_code, scale) VALUES (?, ?)", list(scales.items()))
 
 
-def save_live(conn, key: str, country: str, currency: str, found: dict | None) -> None:
+def save_live(conn, key: str, country: str, currency: str, found: dict | None) -> dict:
+    """Keep one online answer, also an empty one. Returns what was kept, so it can be remembered elsewhere too."""
     f = found or {}
+    answer = {"key": key, "country": country, "currency": currency, "low": f.get("low"), "typical": f.get("typical"),
+              "high": f.get("high"), "sources": f.get("sources", []), "checked_at": datetime.now(timezone.utc).isoformat()}
+    put_live(conn, answer)
+    return answer
+
+
+def put_live(conn, a: dict) -> None:
     conn.execute("INSERT OR REPLACE INTO live_prices VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                 (key, country, currency, f.get("low"), f.get("typical"), f.get("high"),
-                  json.dumps(f.get("sources", [])), datetime.now(timezone.utc).isoformat()))
+                 (a["key"], a["country"], a["currency"], a["low"], a["typical"], a["high"], json.dumps(a["sources"]), a["checked_at"]))
 
 
 def get_live(conn, key: str, country: str, currency: str, max_age_days: int = 14) -> dict | None:
