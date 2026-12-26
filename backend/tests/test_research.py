@@ -68,6 +68,19 @@ def test_the_range_reaches_the_ends_that_pages_name():
     assert found["low"] <= 40 and found["high"] >= 110 and 60 <= found["typical"] <= 75
 
 
+def test_a_wrong_guess_does_not_hide_the_real_prices():
+    pages = [{"url": f"https://{n}.example/", "content": f"Full synthetic oil change ${p}"} for n, p in (("a", 85), ("b", 99))]
+    assert range_from(pages, "USD", 8) is None
+    assert range_from(pages, "USD", 8, paid=95)["low"] < 85
+
+
+def test_the_model_number_is_searched_for():
+    calls = []
+    client = TestClient(create_app(":memory:", demo=False, researcher=Researcher(key="k", client=web([], calls))))
+    client.post("/v1/research", json=body(["iPhone 15 128GB 72000"]))
+    assert "iPhone 15 128" in json.loads(calls[0].content)["query"]
+
+
 def test_social_posts_do_not_count_as_websites():
     pages = [{"url": "https://www.instagram.com/popular/x", "content": "₹900"}, {"url": "https://m.facebook.com/x", "content": "₹900"}, PAGES[2]]
     assert range_from(pages, "INR", 900) is None

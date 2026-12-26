@@ -30,7 +30,7 @@ from .amounts import parse_amount
 log = logging.getLogger(__name__)
 
 MAX_LINES = 8          # lines looked up per bill
-PLAUSIBLE = 8.0        # a found price more than 8 times off the known or charged price is about something else
+PLAUSIBLE = 8.0        # a found price more than 8 times off both the known and the charged price is about something else
 MIN_SITES = 2
 # Posts there are copied, undated or adverts, so they do not count as a website that agrees.
 SOCIAL = ("instagram.com", "facebook.com", "tiktok.com", "pinterest.com", "youtube.com", "x.com", "twitter.com", "threads.net")
@@ -112,12 +112,15 @@ def _about(item: str, title: str, content: str, currency: str, decimal_sep: str)
     return out
 
 
-def range_from(pages: list[dict], currency: str, near: float, decimal_sep: str = ".", item: str = "") -> dict | None:
+def range_from(pages: list[dict], currency: str, near: float, decimal_sep: str = ".", item: str = "",
+               paid: float | None = None) -> dict | None:
     """A price range from search results [{title, url, content}], or None when too few websites agree.
 
     Each website counts once, by its middle plausible price, so one long price list cannot outvote the others.
+    near is the app's own guess, which may be about the wrong thing, so what was paid also decides what is plausible.
     Most pages give a span ("$35 to $125"), so the range also reaches the usual low and high ends the websites name.
     """
+    least, most = min(near, paid or near) / PLAUSIBLE, max(near, paid or near) * PLAUSIBLE
     by_site: dict[str, dict] = {}
     ends: dict[str, tuple[float, float]] = {}
     for page in pages:
@@ -126,7 +129,7 @@ def range_from(pages: list[dict], currency: str, near: float, decimal_sep: str =
         if not url.startswith("https://") or not site or site in by_site or f".{site}".endswith(tuple(f".{d}" for d in SOCIAL)):
             continue
         found = sorted(p for p in _about(item, str(page.get("title") or ""), str(page.get("content") or ""), currency, decimal_sep)
-                       if near / PLAUSIBLE <= p <= near * PLAUSIBLE)
+                       if least <= p <= most)
         if found:
             cut = (len(found) - 1) // 4  # leave out a long list's odd ends
             ends[site] = found[cut], found[-1 - cut]
@@ -181,7 +184,8 @@ class Researcher:
             return True
 
     def look_up(self, text: str, place: str, country_code: str, country_name: str, currency: str, near: float,
-                item_name: str | None = None, per_kg: bool = False, decimal_sep: str = ".") -> tuple[bool, dict | None]:
+                item_name: str | None = None, per_kg: bool = False, decimal_sep: str = ".",
+                paid: float | None = None) -> tuple[bool, dict | None]:
         """(asked, range). asked is False when no source could be asked, so the line is tried again another day."""
         asked = False
         tag = OPEN_PRICES_TAGS.get((item_name or "").lower()) if per_kg else None
@@ -194,7 +198,7 @@ class Researcher:
             ok, pages = self._tavily(f"{text} price in {place}" + (f", {country_name}" if country_name not in place else "")
                                      + f" {currency} {date.today().year}", country_name)
             asked = asked or ok
-            found = range_from(pages, currency, near, decimal_sep, text)
+            found = range_from(pages, currency, near, decimal_sep, text, paid)
             if found:
                 return True, found
         return asked, None

@@ -39,8 +39,9 @@ tools/     Generators for Android strings, web translations, web icons and graph
   - Bills people share ("I paid this · share these prices") pull every range toward what is really paid there.
 - **Live internet research (optional, free):** make a free account at https://app.tavily.com (1,000 searches a month,
   no card), copy the key, and add it in Render under Environment as `TAVILY_API_KEY`. The server then looks up lines
-  that only have an estimate, at most 32 searches a day, and remembers each answer for two weeks. Only the item's
-  words, the state or country and the currency are sent. `/health` shows `"web_search": true` once it works.
+  that only have an estimate, at most 32 searches a day, and remembers each answer for two weeks or
+  until the server restarts. For a numbered model (iPhone 15) only prices written next to that exact model count, and
+  social posts never count. Only the item's words, the state or country and the currency are sent. `/health` shows `"web_search": true` once it works.
 - **Keeping shared prices:** the free server forgets its disk on every restart. To keep shared prices, create a
   free PostgreSQL database (for example at neon.tech), copy its connection string, and add it in Render under
   Environment as `DATABASE_URL`. Without it the app works the same, but shared prices last only until a restart.

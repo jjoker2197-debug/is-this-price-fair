@@ -137,7 +137,7 @@ Hookah;sheesha | 400 | 1200
 Packing charge;packaging charge;parcel charge;container charge | 5 | 40
 Food delivery fee;delivery fee;delivery charge;delivery partner fee | 20 | 80
 Platform fee | 3 | 20
-Cover charge;table charge;corkage | 200 | 1200
+Cover charge;table charge;corkage;couvert;coperto | 200 | 1200
 
 ## food.percent | percent | fee | none
 Service charge;restaurant service charge | 0 | 10
@@ -288,7 +288,7 @@ Commercial LPG cylinder 19 kg;commercial gas cylinder | 1550 | 2100
 EV charging;electric vehicle charging;ev charge | 10 | 24
 ## fuel.station | job | fee | service
 Air filling;nitrogen air filling;tyre air | 5 | 50
-Pollution certificate;puc certificate;emission test | 60 | 150
+Pollution certificate;puc certificate;emission test;smog check;emissions inspection | 60 | 150
 
 ## travel.ride | km | fee | ride
 Taxi fare per km;taxi per km;cab per km;outstation cab per km | 11 | 22
@@ -529,21 +529,21 @@ Air cooler repair;heater repair | 300 | 1200
 
 ## home.service | job | labour | service
 Handyman visit;handyman;odd jobs | 250 | 900
-Locksmith;key making;duplicate key;lock opening | 80 | 900
+Locksmith;key making;duplicate key;lock opening;key cutting | 80 | 900
 Curtain rod installation;picture hanging;drilling charge;wall drilling | 100 | 500
 Furniture assembly;bed assembly;wardrobe assembly | 400 | 1500
 Glass replacement;window glass;mirror fitting | 400 | 2500
 Mosquito net installation;window mesh | 800 | 4000
-Gardening;gardener;lawn mowing;garden maintenance | 400 | 2500
-Septic tank cleaning;sewage cleaning | 1500 | 6000
+Gardening;gardener;lawn mowing;garden maintenance;hedge trimming;hedge cutting;grass cutting | 400 | 2500
+Septic tank cleaning;sewage cleaning;septic tank pumping | 1500 | 6000
 Carpet cleaning;mattress cleaning;curtain cleaning | 400 | 2500
 Window cleaning | 300 | 2000
-Swimming pool cleaning;pool maintenance | 1500 | 6000
+Swimming pool cleaning;pool maintenance;pool cleaning | 1500 | 6000
 Solar panel cleaning;solar maintenance | 500 | 3000
 Water tanker;water tanker 5000 litre | 600 | 2500
 Rodent control;rat control;cockroach control;bed bug treatment | 800 | 3500
 Storage unit rent;warehouse storage;self storage | 1500 | 8000
-Intercity packers and movers;house shifting intercity;moving company | 15000 | 60000
+Intercity packers and movers;house shifting intercity;moving company;moving service;removal company | 15000 | 60000
 ## home.staff | month | labour | service
 Maid salary;house maid;domestic help;cleaning lady monthly;part time maid | 2000 | 9000
 Cook salary;home cook;monthly cook | 3000 | 13000
@@ -751,8 +751,8 @@ Sofa repair;sofa reupholstery;furniture repair | 1500 | 15000
 ## education.fee | month | fee | expert
 School fees;monthly school fee;tuition fee school;school fee;स्कूल फीस | 1000 | 8000
 Playschool fee;kindergarten fee;daycare;creche fee | 1800 | 9000
-Home tuition;private tutor;tuition classes;coaching monthly | 1000 | 6000
-Music class;dance class;guitar class;drawing class;art class;karate class;yoga class | 700 | 3500
+Home tuition;private tutor;tuition classes;coaching monthly;tutoring | 1000 | 6000
+Music class;dance class;guitar class;piano lesson;music lesson;guitar lesson;singing lesson;drawing class;art class;karate class;yoga class | 700 | 3500
 School bus fee;school transport;van fee | 700 | 3000
 Hostel fee;boarding fee;mess fee;pg with food | 5000 | 16000
 ## education.term | job | fee | expert
@@ -812,7 +812,7 @@ Safari;jungle safari;jeep safari | 800 | 4500
 Gym membership;gym monthly;gym fee;fitness club;जिम | 700 | 3000
 Annual gym membership;gym yearly;12 month gym membership | 6000 | 28000
 Personal trainer;personal training | 4000 | 16000
-Swimming classes;swimming pool membership;badminton court;tennis coaching | 800 | 5000
+Swimming classes;swimming lessons;swim lessons;swimming pool membership;badminton court;tennis coaching | 800 | 5000
 Zumba class;crossfit;pilates;yoga membership | 900 | 5000
 OTT subscription;netflix;prime video;hotstar;spotify;youtube premium;streaming subscription | 99 | 700
 ## fun.goods | piece | part | parts
@@ -834,7 +834,7 @@ Pet blood test;pet x ray | 500 | 2500
 Pet deworming;tick treatment;flea treatment | 100 | 1000
 ## pets.service | job | labour | service
 Dog grooming;pet grooming;cat grooming;dog bath | 600 | 2500
-Dog boarding per day;pet boarding;pet hostel;dog sitting | 400 | 1200
+Dog boarding per day;pet boarding;pet hostel;dog sitting;pet sitting | 400 | 1200
 Dog training;puppy training | 4000 | 15000
 Dog walking | 100 | 400
 ## pets.goods | piece | part | parts
@@ -890,7 +890,7 @@ Company registration;llp registration;business registration;trademark registrati
 Audit fee;ca certificate;chartered accountant fee | 2000 | 40000
 ## office.government | job | fee | service
 Passport fee;passport renewal;पासपोर्ट | 1500 | 3500
-Driving licence;driving license fee;licence renewal;learner licence | 400 | 2500
+Driving licence;driving license fee;licence renewal;learner licence;driving test | 400 | 2500
 Vehicle registration;rc transfer;rto charges;hsrp number plate | 400 | 4500
 PAN card;aadhaar update;voter id;birth certificate;income certificate | 25 | 300
 Marriage registration;marriage certificate | 100 | 2500
@@ -1110,3 +1110,39 @@ Coffin;casket;urn | 3000 | 60000
 ## office.words | job | labour | expert
 Translation;document translation;certified translation;interpreter;typing work;proofreading | 200 | 3000
 Resume writing;content writing;transcription | 300 | 6000
+## vehicle.car | job | labour | parts
+Car oil change;oil change;oil and filter change;full synthetic oil change;synthetic oil change;lube service | 1000 | 3500
+Brake service;brake job;brake pads replacement;brake pad change | 1500 | 6500
+Transmission service;transmission fluid change;gearbox service | 2500 | 9000
+Coolant flush;radiator flush;coolant change | 800 | 3500
+Headlight restoration;headlight polishing | 800 | 2800
+## vehicle.car | job | labour | service
+Tyre rotation;tire rotation | 120 | 400
+## vehicle.two_wheeler | job | labour | parts
+Bike oil change;scooter oil change;motorcycle oil change | 300 | 1200
+## home.service | job | labour | service
+Boiler service;gas boiler service;annual boiler service | 500 | 1300
+Boiler repair;gas boiler repair;furnace repair;heating repair;hvac repair | 900 | 4000
+Furnace service;furnace tune up;hvac tune up;hvac service;heating service | 450 | 1300
+Gas safety certificate;gas safety check;gas certificate | 400 | 1000
+Electrical inspection;electrical safety certificate;wiring inspection | 700 | 2600
+House cleaning;home cleaning;maid service;regular cleaning;cleaner | 400 | 2000
+End of tenancy cleaning;move out cleaning;move in cleaning | 1000 | 3500
+Gutter cleaning;gutter clearing | 500 | 1800
+Chimney sweep;chimney sweeping;fireplace cleaning | 500 | 2000
+Pressure washing;power washing;jet washing;driveway cleaning | 700 | 3000
+Snow removal;snow clearing;snow plowing;snow ploughing | 250 | 1200
+Junk removal;rubbish removal;waste removal;garbage removal;house clearance | 500 | 3000
+Tree removal;tree cutting;tree felling;tree trimming;stump removal | 1200 | 11000
+## build.job | job | labour | service
+Roof repair;roof leak repair;roofing repair | 1800 | 12000
+Painting a room;room painting;bedroom painting;interior painting job | 2000 | 9000
+Tile installation;tiling work;tile fitting job | 2500 | 15000
+Floor sanding;floor refinishing;wood floor polishing | 4000 | 16000
+## health.procedure | job | labour | expert
+Dental checkup;dental exam;dentist visit;dental consultation | 250 | 1000
+Urgent care visit;walk in clinic;urgent care | 400 | 1800
+## electronics.repair | job | labour | service
+Laptop repair;computer repair;pc repair;laptop service | 500 | 3500
+## travel.trip | trip | fee | ride
+Luggage storage;left luggage;baggage storage | 100 | 600

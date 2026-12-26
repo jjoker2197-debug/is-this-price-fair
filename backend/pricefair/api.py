@@ -208,7 +208,7 @@ def create_app(db_path: str | None = None, demo: bool | None = None, place_searc
         lines = lines[:MAX_LINES]
         jobs = [{"text": ln["search"]["text"], "place": place, "country_code": country, "country_name": country_name,
                  "currency": body.currency, "near": (ln["search"]["near_minor"] or ln["search"]["paid_minor"]) / 100,
-                 "item_name": ln["search"]["item"], "per_kg": ln["search"]["per_kg"], "decimal_sep": body.decimal_sep}
+                 "paid": ln["search"]["paid_minor"] / 100, "item_name": ln["search"]["item"], "per_kg": ln["search"]["per_kg"], "decimal_sep": body.decimal_sep}
                 for ln in lines]
         answers = research.look_up_many(jobs) if jobs else []  # outside the lock: other people's checks go on
         found = 0

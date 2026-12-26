@@ -88,6 +88,9 @@ _ROOMS = re.compile(r"(\d)\s*(bhk|rk|inch)(?:es)?\b", re.IGNORECASE)  # part of 
 _MODEL = re.compile(r"\b(?:iphone|(?:redmi|galaxy|infinix)\s+note|galaxy|pixel|redmi|realme|oneplus|nord|poco|moto|vivo|oppo|"
                     r"playstation|ps|xbox|windows|class|grade|standard|std|size|type)\s+\d{1,3}[a-z+]?(?=\s.*\d)"
                     r"|\b\d{2,3}/\d{2}\s*-?\s*r?\d{2}\b(?=\s.*\d)", re.IGNORECASE)
+# The part of _MODEL that is a product's own name; "size 42" and "class 10" are not.
+_SERIES = re.compile(r"\b(?:iphone|(?:redmi|galaxy|infinix)\s+note|galaxy|pixel|redmi|realme|oneplus|nord|poco|moto|vivo|oppo|"
+                     r"playstation|ps|xbox|windows)\s+\d{1,3}[a-z+]?(?=\s.*\d)", re.IGNORECASE)
 _SERIAL = re.compile(r"^\s*\d{1,3}\s*[.)\-:]\s*|^\s*\d{1,3}\s+(?=[^\d\s])")
 _PERCENT = re.compile(r"\d+(?:[.,]\d+)?\s*%")
 _AMOUNT_TOKEN = re.compile(r"(?<![\w.,\-/])\d[\d,.\u00a0]*(?![\w])")
@@ -231,12 +234,18 @@ def _strip_serial(row: str) -> str:
 
 
 def _clean_description(row: str) -> str:
-    text = _strip_serial(row)
+    models: list[str] = []  # "iPhone 15" keeps its number: it is another product than an iPhone 16
+
+    def keep(m: re.Match[str]) -> str:
+        models.append(m.group(0))
+        return chr(0xE000 + len(models) - 1)
+    text = _SERIES.sub(keep, _strip_serial(row))
     text = _COUNT.sub(" ", _SPAN.sub(" ", _SIZE.sub(" ", text)))
     text = strip_currency(text)
     text = _PERCENT.sub(" ", text)
     text = _AMOUNT_TOKEN.sub(" ", text)
     text = re.sub(r"[|:*_=]+", " ", text)
+    text = re.sub("[\ue000-\ue0ff]", lambda m: models[ord(m.group(0)) - 0xE000], text)
     return _SPACES.sub(" ", text).strip(" -.,")
 
 

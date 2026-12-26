@@ -203,3 +203,14 @@ def test_a_currency_code_that_is_also_a_word():
 def test_bills_in_other_languages_get_a_verdict(client, rows, region, currency):
     bill = check(client, rows, region_id=region, currency=currency)
     assert bill["verdict"] == "fair" and all(line["item_code"] and line["fair"] for line in bill["lines"])
+
+
+@pytest.mark.parametrize("row,name", [
+    ("Oil change 95", "Car oil change"), ("Boiler service 120", "Boiler service"), ("Tree removal 700", "Tree removal"),
+    ("Snow removal 80", "Snow removal"), ("Tire rotation 30", "Tyre rotation"), ("House cleaning 150", "House cleaning"),
+    ("Pet sitting 60", "Dog boarding per day"), ("Urgent care visit 200", "Urgent care visit"), ("Gutter cleaning 160", "Gutter cleaning"),
+])
+def test_everyday_services_of_other_countries(row, name):
+    client = TestClient(create_app(":memory:", demo=False))
+    line = client.post("/v1/check", json={"rows": [row], "region_id": "geo:country:US", "currency": "USD"}).json()["lines"][0]
+    assert line["plain_name"] == name and line["verdict"] == "fair"
