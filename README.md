@@ -40,12 +40,13 @@ tools/     Generators for Android strings, web translations, web icons and graph
 - **Live internet research (optional, free):** make a free account at https://app.tavily.com (1,000 searches a month,
   no card), copy the key, and add it in Render under Environment as `TAVILY_API_KEY`. The server then looks up lines
   that only have an estimate, and remembers each answer for two weeks, also while it sleeps (a free Render Key Value
-  store, `backend/pricefair/memory.py`). The searches are spread so that the month's 1,000 do not run out. For a numbered model (iPhone 15) only prices written next to that exact model count, and
-  social posts never count. Only the item's words, the state or country and the currency are sent. `/health` shows `"web_search": true` once it works.
-- **Keeping shared prices:** the free server forgets its disk on every restart. To keep shared prices, create a
-  free PostgreSQL database (for example at neon.tech), copy its connection string, and add it in Render under
-  Environment as `DATABASE_URL`. Without it the app works the same, but shared prices last only until a restart.
-  `/health` shows `"shared_prices_kept": true` once it works.
+  store, `backend/pricefair/memory.py`). The searches are spread so that the month's 1,000 do not run out. For a
+  numbered model (iPhone 15) only prices written next to that exact model count, and social posts never count. Only
+  the item's words, the state or country and the currency are sent. `/health` shows `"web_search": true` once it
+  works.
+- **Keeping shared prices:** prices people share on a clear yes are kept in the same free Render store, which Render
+  may empty at any time. To keep them for good, create a free PostgreSQL database (for example at neon.tech), copy its
+  connection string, and add it in Render under Environment as `DATABASE_URL`. Without it the app works the same.
 - **Places:** people search any country, state, district, city, town or village, or tap "Use my location".
   The server asks Photon (free OpenStreetMap search, `backend/pricefair/places.py`) and caches answers; the phone's
   position is rounded to about 1 km and never stored. A place with no bills borrows prices from its district,

@@ -45,9 +45,9 @@ owner: they sign in and type any codes themselves. No passwords or keys are stor
    `keytool -genkeypair -v -keystore pricefair.jks -alias pricefair -keyalg RSA -keysize 2048 -validity 10000`
    Then in GitHub > Settings > Secrets and variables > Actions add `PRICEFAIR_KEYSTORE_BASE64` (the file as base64) and
    `PRICEFAIR_KEYSTORE_PASSWORD`. Until then each release has its own key, and people must uninstall the old app first.
-3. **Keep shared prices across restarts.** Render's free disk is wiped on restart. The owner creates a free PostgreSQL
+3. **Keep shared prices for good.** They are kept in `pricefair-memory` now, which survives sleep and restarts, but Render
+   may empty that free store at any time. For a lasting copy the owner creates a free PostgreSQL
    database (for example neon.tech) and adds its connection string in Render > Environment as `DATABASE_URL`.
-   `/health` then shows `"shared_prices_kept": true`.
 4. Replace guide prices with collected ones where people use the app most (`real_prices.csv`), first restaurants and groceries.
 5. A native speaker should check each translation (`"reviewed": false` in the files).
 6. Google Play / App Store listing (needs paid developer accounts).
@@ -57,7 +57,7 @@ owner: they sign in and type any codes themselves. No passwords or keys are stor
 git clone https://github.com/jjoker2197-debug/is-this-price-fair
 cd is-this-price-fair/backend
 python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
-.venv/Scripts/python -m pytest -q            # about 255 tests
+.venv/Scripts/python -m pytest -q            # about 260 tests
 .venv/Scripts/python -m uvicorn pricefair.api:app --port 8000
 ```
 - Screens: serve `web/` from any web server; `web/config.json` says where the price server is.

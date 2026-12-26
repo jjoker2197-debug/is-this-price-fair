@@ -9,7 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from pricefair.api import create_app
-from pricefair.memory import KEEP_SECONDS, Memory
+from pricefair.memory import KEEP_SECONDS, KEEP_SHARED_SECONDS, Memory
 from pricefair.research import MONTHLY_SEARCHES, Researcher
 
 PAGES = [{"url": "https://a.example/", "content": "One session ₹800"}, {"url": "https://b.example/", "content": "₹1,000 per session"}]
@@ -89,3 +89,43 @@ def test_the_month_never_runs_out():
         assert r._limit() == today  # using searches does not change today's limit
     assert 32 < Researcher(key="k", memory=Memory(client=FakeStore()))._limit() and total <= MONTHLY_SEARCHES
     assert Researcher(key="k")._limit() == 32  # without a remembered count: the safe number
+
+
+SHARED = {"region_id": "geo:village:IN|Punjab|Sangrur Tahsil|Andheri", "currency": "INR", "rows": ["CBC test 300", "Wheel alignment 550"]}
+
+
+def paid(c, res, **more):
+    return c.post(f"/v1/checks/{res['check_id']}/outcome", json={"paid_as_quoted": True, "device_id": "phone-1", **more}).json()
+
+
+def test_a_shared_price_is_still_known_after_the_server_slept():
+    db = FakeStore()
+    c = server(db, [])
+    res = c.post("/v1/check", json=SHARED).json()
+    assert not [k for k in db.data if k.startswith("shared:")]  # nothing leaves the check without a yes
+    assert paid(c, res, share=True)["shared"] == 2 and paid(c, res, share=True)["shared"] == 0
+    kept = [k for k in db.data if k.startswith("shared:")]
+    assert len(kept) == 1 and db.life[kept[0]] == KEEP_SHARED_SECONDS and "phone-1" not in db.data[kept[0]]
+    awake = server(db, [])
+    health = awake.get("/health").json()
+    assert health["shared_prices_kept"] is True and health["shared_prices"] == 2
+    line = awake.post("/v1/check", json=SHARED).json()["lines"][0]
+    assert line["basis"]["local_points"] == 1 and line["basis"]["kind"] == "local"
+    assert server(db, []).get("/health").json()["shared_prices"] == 2  # waking up again never counts it twice
+
+
+def test_a_quote_that_was_paid_stays_confirmed_after_the_server_slept():
+    db = FakeStore()
+    c = server(db, [])
+    res = c.post("/v1/check", json={**SHARED, "contribute": True, "device_id": "phone-1"}).json()
+    key = next(k for k in db.data if k.startswith("shared:"))
+    assert {p["source_type"] for p in json.loads(db.data[key])} == {"user_quote"}
+    assert paid(c, res)["confirmed_points"] == 2
+    assert {(p["source_type"], p["trust"]) for p in json.loads(db.data[key])} == {("user_bill_confirmed", 1.0)}
+    assert server(db, []).get("/health").json()["shared_prices"] == 2
+
+
+@pytest.mark.parametrize("db", [Down(), Breaks()])
+def test_sharing_works_when_the_store_is_down(db):
+    c = server(db, [])
+    assert paid(c, c.post("/v1/check", json=SHARED).json(), share=True)["shared"] == 2

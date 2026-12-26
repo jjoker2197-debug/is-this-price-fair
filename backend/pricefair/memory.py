@@ -1,11 +1,13 @@
-"""Remember prices found online, and how many searches were used, while the free server sleeps.
+"""Remember prices found online, prices people shared and how many searches were used, while the free server sleeps.
 
 The free server forgets its own disk each time it sleeps. When REDIS_URL is set (a free Render Key Value store, see
 render.yaml), every online answer is also written there and read back at the next start, so the same item is not
 searched twice within two weeks. The store may be emptied by Render at any time: it is a helper, never the only copy
 of something that matters, and without it the app works the same but searches more often.
 
-Kept: the item's words, country, currency, price range, links. Never a photo, a place smaller than the country, or a bill.
+Kept for a found price: the item's words, country, currency, price range, links. Kept for a shared price, only after the
+person's clear yes: what store.price_points holds (item code, area, date, price, one-way contributor hash). Never a photo,
+a name, or the text of a bill.
 """
 
 from __future__ import annotations
@@ -17,10 +19,12 @@ import time
 from datetime import date
 
 from . import store
+from .persist import COLUMNS
 
 log = logging.getLogger("pricefair.memory")
 
 KEEP_SECONDS = 14 * 24 * 3600
+KEEP_SHARED_SECONDS = 190 * 24 * 3600  # a little longer than the 180 days a shared price counts
 MOST_LOADED = 20_000
 
 
@@ -47,20 +51,25 @@ class Memory:
             return 0
         n = 0
         try:
-            names = []
-            for name in self.db.scan_iter(match="live:*", count=500):
-                names.append(name)
-                if len(names) >= MOST_LOADED:
-                    break
-            for i in range(0, len(names), 500):
-                for raw in self.db.mget(names[i:i + 500]):
-                    if raw:
-                        store.put_live(conn, json.loads(raw))
-                        n += 1
+            for answer in self.every("live:*"):
+                store.put_live(conn, answer)
+                n += 1
         except Exception as exc:
             log.error("Could not read remembered prices: %s", type(exc).__name__)
         conn.commit()
         return n
+
+    def every(self, pattern: str):
+        """Everything kept under names like this."""
+        names = []
+        for name in self.db.scan_iter(match=pattern, count=500):
+            names.append(name)
+            if len(names) >= MOST_LOADED:
+                break
+        for i in range(0, len(names), 500):
+            for raw in self.db.mget(names[i:i + 500]):
+                if raw:
+                    yield json.loads(raw)
 
     def save(self, answers: list[dict]) -> None:
         if not self.on:
@@ -91,3 +100,53 @@ class Memory:
                 self.db.expire(name, days * 24 * 3600)
         except Exception as exc:
             log.error("Could not count a search: %s", type(exc).__name__)
+
+
+class SharedMemory:
+    """Keeps shared prices in the same store: what persist.Persist does, for when there is no outside database.
+
+    All prices of one check are kept under one name, so saving a check twice never counts it twice.
+    """
+
+    def __init__(self, memory: Memory):
+        self.memory = memory
+
+    @property
+    def on(self) -> bool:
+        return self.memory.on
+
+    def load_into(self, conn: sqlite3.Connection) -> int:
+        if not self.on:
+            return 0
+        n = 0
+        try:
+            for points in self.memory.every("shared:*"):
+                conn.executemany(f"INSERT INTO price_points ({', '.join(COLUMNS)}) VALUES ({', '.join('?' * len(COLUMNS))})",
+                                 [[p[c] for c in COLUMNS] for p in points])
+                n += len(points)
+        except Exception as exc:
+            log.error("Could not read shared prices: %s", type(exc).__name__)
+        conn.commit()
+        return n
+
+    def save(self, points: list[dict]) -> None:
+        """points: all shared prices of one check (store.points_of_check)."""
+        if not self.on or not points:
+            return
+        try:
+            self.memory.db.set(f"shared:{points[0]['check_id']}", json.dumps(points), ex=KEEP_SHARED_SECONDS)
+        except Exception as exc:
+            log.error("Could not save shared prices: %s", type(exc).__name__)
+
+    def confirm(self, check_id: str, trust: float) -> None:
+        """The person paid what was quoted: that check's prices count fully from now on."""
+        if not self.on:
+            return
+        try:
+            raw = self.memory.db.mget([f"shared:{check_id}"])[0]
+        except Exception as exc:
+            log.error("Could not confirm shared prices: %s", type(exc).__name__)
+            return
+        if raw:
+            self.save([{**p, "source_type": "user_bill_confirmed", "trust": trust} if p["source_type"] == "user_quote" else p
+                       for p in json.loads(raw)])

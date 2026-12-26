@@ -18,7 +18,7 @@ from .guide import keep_fx_fresh, load_guide
 from .i18n import Translations
 from .places import CURRENCY, PlaceSearch, PlaceSearchUnavailable, ensure_area, make_id, place_words
 from .persist import Persist
-from .memory import Memory
+from .memory import Memory, SharedMemory
 from .research import MAX_LINES, Researcher
 from .seed import seed_all
 from .taxonomy import Catalogue, subcategory_hints
@@ -79,10 +79,13 @@ def create_app(db_path: str | None = None, demo: bool | None = None, place_searc
     explainer = Explainer(DATA_DIR, translations)
     places = place_search or PlaceSearch()
     seeded = seed_all(conn, DATA_DIR, demo=demo)  # real prices, price levels and demo placeholders
+    memory = memory or Memory(os.environ.get("REDIS_URL"))
+    # Shared prices go to an outside database when there is one, else to the free store next to the server.
     keeper = persist or Persist(os.environ.get("DATABASE_URL"))
+    if not keeper.on and persist is None:
+        keeper = SharedMemory(memory)
     reloaded = keeper.load_into(conn)  # prices people shared before the last restart
 
-    memory = memory or Memory(os.environ.get("REDIS_URL"))
     remembered = memory.load_into(conn)  # prices found online before the server went to sleep
     research = researcher or Researcher(memory=memory)
 

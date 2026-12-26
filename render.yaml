@@ -1,11 +1,11 @@
 # Render Blueprint: the price server on Render's free plan (https://render.com/docs/blueprint-spec).
 # Free servers sleep after about 15 minutes without visits and take up to a minute to wake.
 # The database lives in /tmp: it is built again from backend/data whenever the server restarts.
-# Prices found online are remembered in pricefair-memory, a free Key Value store (nobody outside can reach it), so a
+# Prices found online and prices people share are remembered in pricefair-memory, a free Key Value store (nobody outside can reach it), so a
 # sleeping server does not search the same item again. Render may empty that store at any time; then it just fills again.
 # Two optional settings, added by the owner in the Render dashboard (Environment), never in this file:
 #   TAVILY_API_KEY  turns on live internet price research (free key from https://app.tavily.com)
-#   DATABASE_URL    keeps the prices people share (free PostgreSQL, for example neon.tech)
+#   DATABASE_URL    keeps the prices people share for good (free PostgreSQL, for example neon.tech)
 services:
   - type: web
     name: pricefair-api
